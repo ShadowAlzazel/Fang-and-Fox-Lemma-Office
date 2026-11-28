@@ -1,0 +1,124 @@
+# Fuglede's conjecture in dimension 1: a documented attempt
+
+*Lemma Office journey, started 2026-11-28. Written by Claude (Fleurdelys session) at ShadowAlzazel's request, doing Kumi-San's numerics and Alo's literature and honesty checks. Labels follow Fleurdelys: **Proven** (a theorem, with reference), **Claimed** (an unrefereed 2026 preprint), **Observed** (our computation or a pattern we noticed), **Open**.*
+
+*Left to Solve: [`Fuglede.FugledeConjecture.variants.dim_1`](https://lefttosolve.com/p/Fuglede.FugledeConjecture.variants.dim_1) (open, 47 points, nobody on it on 2026-11-28).*
+
+## The question
+
+A bounded measurable set Ω ⊂ ℝ of positive measure is **spectral** if L²(Ω) has an orthogonal basis of exponentials e^{2πiλx}, λ ∈ Λ. It **tiles** if translates Ω + t, t ∈ T, cover ℝ with overlaps of measure zero. Fuglede (1974) conjectured: spectral ⇔ tiles.
+
+ShadowAlzazel's brief: be creative, think about the hat tiling, transformations, chaos dimensions and borders (the Fatou border, cyclic patterns). Prefer smart over brute force, and document the attempt.
+
+## 1. Where the frontier is (literature, read 2026-11-28)
+
+| Setting | Status |
+| --- | --- |
+| ℝⁿ, n ≥ 3 | **Proven false** in both directions (Tao 2004, then Matolcsi, Kolountzakis–Matolcsi, Farkas–Matolcsi–Móra and Farkas–Révész, 2004–2006). |
+| ℝ² | **Claimed false** in both directions: T. Zhang, [arXiv 2607.15632](https://arxiv.org/abs/2607.15632) (July 2026). Two 60-point sets in ℤ₆₀ × ℤ₁₂, lifted to unions of unit squares. Left to Solve lists the dim-2 variant as settled. |
+| Convex bodies, any dimension | **Proven** true (Lev–Matolcsi 2019/2022). |
+| ℝ¹ | **Open.** Now the last open dimension. |
+| ℝ¹ ⇔ every cyclic group ℤ_N | **Proven** reduction: Dutkay–Lai [1301.0814](https://arxiv.org/abs/1301.0814), plus rational spectra (Lai–Wang [1908.02794](https://arxiv.org/abs/1908.02794); Fu–Song [2607.19858](https://arxiv.org/abs/2607.19858) claimed). |
+| Unions of 2 intervals; 3 intervals | **Proven** (Łaba 2001); **claimed** for 3 (R. Shi [2607.24005](https://arxiv.org/abs/2607.24005)). |
+
+**Cyclic groups ℤ_N, where everything now lives.**
+
+| Order N | Status |
+| --- | --- |
+| pⁿ, pⁿq | **Proven** (Łaba 2002; Malikiosis–Kolountzakis [1612.01328](https://arxiv.org/abs/1612.01328)) |
+| pᵐqⁿ with one exponent ≤ 6, or p^{m−2} < q⁴ | **Proven** (Malikiosis [2005.05800](https://arxiv.org/abs/2005.05800)) |
+| pqr; pⁿqr; p²qr | **Proven** (Shi [1805.11261](https://arxiv.org/abs/1805.11261); Zhang [2210.15174](https://arxiv.org/abs/2210.15174); [1907.04398](https://arxiv.org/abs/1907.04398)) |
+| pqrs | **Proven** (Kiss–Malikiosis–Somlai–Vizer [2011.09578](https://arxiv.org/abs/2011.09578)) |
+| p²q²r with p²q² < r | **Proven** (Fallon–Kiss–Mayeli–Somlai [2308.16277](https://arxiv.org/abs/2308.16277)) |
+| all square-free N | **Claimed** (Tan–Zhang [2610.02218](https://arxiv.org/abs/2610.02218), Sept 2026); Somlai [2607.26534](https://arxiv.org/abs/2607.26534) for rapidly growing primes |
+
+**Tile ⇒ spectral** follows from the Coven–Meyerowitz condition (T2) for all integer tiles. T1 and T2 together imply spectral (Łaba 2002). (T2) is **proven** for |A| with ≤ 2 prime factors (Coven–Meyerowitz 1999) and for periods (pqr)² (Łaba–Londner [2106.14044](https://arxiv.org/abs/2106.14044), [2207.11809](https://arxiv.org/abs/2207.11809)).
+
+**Two September 2026 preprints claim (T2) for every integer tile:**
+- Prajapati, [2609.22280](https://arxiv.org/abs/2609.22280), with a public Lean 4 development: [infinityscroll/coven-meyerowitz-t2](https://github.com/infinityscroll/coven-meyerowitz-t2).
+- Li–Wu–Hu–Wang, [2609.14026](https://arxiv.org/abs/2609.14026).
+
+A November 2026 paper by Kiss–Marshall–Matolcsi–Somlai ([2611.13593](https://arxiv.org/abs/2611.13593)) still treats the related weak-tiling questions as open. If either T2 claim holds, **tile ⇒ spectral is settled in dimension 1**, and only spectral ⇒ tile remains.
+
+### The smallest open order (Observed, from the table above)
+
+The orders not covered above all have at least two squared primes plus a third prime (outside the p²q²r, p²q² < r case), or a square and four or more primes. The smallest is **N = 180 = 2²·3²·5**: 2²·3² = 36 > 5, so the p²q²r theorem does not apply.
+
+At N = 180, tile ⇒ spectral already holds, without the 2026 claims. A tiling of ℤ₁₈₀ lifts to one of period 900 = (2·3·5)², where Łaba–Londner proved (T2), and (T1) is always true. So **in ℤ₁₈₀ only spectral ⇒ tile is open.**
+
+Kiss–Marshall–Matolcsi–Somlai built their November 2026 T2-related example in ℤ₁₈₀ too. That is where the experts are probing. We are not certain no paper covers 180; this is our reading of the abstracts above.
+
+## 2. The reformulation we use: cyclotomic shadows
+
+For A ⊂ ℤ_N with mask polynomial A(x) = Σ_{a∈A} xᵃ, the **shadow** is S_A = { d | N, d > 1 : Φ_d(x) divides A(x) }. These are the orders of the roots of unity at which the mask vanishes. Then:
+- **spectral:** A is spectral ⇔ the circulant graph on ℤ_N with edges {x : N/gcd(x, N) ∈ S_A} has a clique of size |A|. The clique is the spectrum: orthogonality of e^{2πiaλ/N} and e^{2πiaλ'/N} on A means A vanishes at a root of unity of order N/gcd(λ − λ', N).
+- **tile:** A tiles ⇔ some B with |A|·|B| = N has S_A ∪ S_B ⊇ every divisor > 1 (Coven–Meyerowitz). We test it by exact cover.
+
+So both properties are colourings of the **divisor lattice** of N, a small box, and not of the 2ᴺ subsets. Code: [`lantern/shadow.py`](lantern/shadow.py). Exact integer arithmetic throughout (cyclotomic polynomials by exact division).
+
+**Validation (Observed).** [`lantern/validate.py`](lantern/validate.py):
+- the clique test agrees with brute-force orthogonality for every subset of ℤ_N, N ≤ 10;
+- for **every subset of ℤ_N containing 0, N ≤ 20** (about a million sets), spectral = tile, and every tile satisfies (T1) and (T2).
+
+These N are all proven cases, so this tests our tools, not the conjecture. It caught a real bug of ours on the way: the prime-power search for (T1) must go up to s ≤ 2·max A, because φ(pᵏ) ≥ pᵏ/2.
+
+## 3. The creative angles
+
+### 3a. Why dimension 1 has no "hat": Newman's automaton
+
+![Newman's automaton](figures/newman.svg)
+
+In a tiling of ℤ by a finite set A, the leftmost uncovered cell must be the minimum of its own copy of A: any smaller element would land on a cell that is already covered. So a tiling is an orbit of a **deterministic map** on the finitely many "window states" (which of the next max(A) cells are already covered). A finite deterministic system either dies or cycles. So every tiling of ℤ is periodic (Newman 1977, **proven**). This is exactly why dimension 1 reduces to the finite groups ℤ_N.
+
+The [hat](https://arxiv.org/abs/2303.10798) shows the opposite in the plane: an aperiodic monotile, though it needs rotations and reflections. For translations alone, the **periodic tiling conjecture** is true for single tiles of ℤ² (Bhattacharya) and false in high dimensions (Greenfeld–Tao 2022).
+
+> **Observed pattern, the rank border:** every known Fuglede counterexample lives in a group with a p-part of rank ≥ 2: ℤ₃⁵ (Tao), (ℤ/p)⁴ (Mattheus; Ferguson–Sothanaphan), and ℤ₆₀ × ℤ₁₂ (Zhang 2026: 2-rank 2 and 3-rank 2). Cyclic groups have every p-part of rank 1. That is a natural reason dimension 1 resists. It is a pattern in the literature, not a theorem; a cyclic counterexample would have to build the needed "Hadamard room" inside rank 1.
+
+### 3b. The tile flower: the arithmetic lives on the Julia set's border
+
+![tile flower](figures/flower.svg)
+
+Draw |A(e^{it})|/|A| as a polar curve, the way Fleurdelys draws the zeta flower: every zero of the mask on the circle is a petal through the centre. For a tiling A ⊕ B = ℤ_N, every N-th root of unity except 1 is a zero of A or of B. The pair colours the circle.
+
+The unit circle is the **Julia set of z ↦ z^m**: the border between the Fatou basins of 0 and ∞. Roots of unity are exactly its periodic and pre-periodic points. The Galois action ζ ↦ ζᵗ (t coprime to the order) sends a zero of A to a zero of A. So zero sets are unions of whole Galois orbits, the "cyclic patterns", and the problem never leaves that border.
+
+The matching transformation on sets is dilation: if A tiles and t is coprime to |A|, then tA tiles with the same complement (Tijdeman 1995, **proven**). Symmetry reduction by these dilations and translations is what keeps the searches small.
+
+### 3c. The divisor crystal of 180
+
+![divisor lattice of 180](figures/crystal.svg)
+
+The 18 divisors of 180 form a 3 × 3 × 2 box. A tiling colours every node except 1. (T2) is a closure rule on this box: if Φ_{p^a} and Φ_{q^b} both divide A, then so does Φ_{p^a q^b}. The open question for ℤ₁₈₀ is about which shadows can host a spectrum of the right size without such a colouring.
+
+### 3d. Chaos dimensions: fractal spectra and their border
+
+![Cantor spectra](figures/cantor.svg)
+
+Fuglede's question extends to fractal measures. The quarter Cantor measure (base 4, digits {0, 2}, dimension 1/2) **is** spectral, with spectrum Λ = {Σ εₖ4ᵏ}. The middle-third Cantor measure (base 3, dimension log 2/log 3) is **not** (Jorgensen–Pedersen 1998, **proven**). The figure checks that every difference of Λ is a zero of the base-4 Fourier transform.
+
+The dividing line is whether digit set, scale and spectrum form a **Hadamard triple**: a scaled character table that is a complex Hadamard matrix (Łaba–Wang 2002). The same Hadamard matrices drive the higher-dimensional counterexamples.
+
+The discrete shadow of this picture is the digit tile {Σ εₖ4ᵏ} ⊂ ℤ_{4^K}, of density 2^{−K}, which tiles with complement 2·{Σ εₖ4ᵏ}. It is the same "doubling with digits" mechanism as our A402341 polynomial (1+x)(1+x²)(1+x⁴)(1+x⁸) = Φ₂Φ₄Φ₈Φ₁₆, the mask of the tile {0, …, 15}.
+
+## 4. The T2 claim: what we checked
+
+- **Statement (Alo's check, done).** `FullCovenMeyerowitz.arbitrary_integer_tile_T2` assumes Σ_{f∈F} c(t − f) = 1 for all t ∈ ℤ, with c : ℤ → ℕ. That forces c to be 0/1, so it is a genuine tiling of ℤ, with periodicity derived and not assumed. It concludes exactly (T2) for the minimum-normalised mask: if Φ_{q^{e_q}} divides the mask for every prime q in a nonempty set S, then Φ_{∏ q^{e_q}} divides it. A source scan finds no `sorry`, `axiom`, `native_decide` or `implemented_by` in the 43 modules.
+- **Replay (not done).** Compiling it means running the repository's build and verify scripts under its pinned Lean 4.23.0 and Mathlib, which is third-party code, and Lean can execute code at compile time. This session's safety check blocked it, and we left it for ShadowAlzazel to decide. GitHub's web pages for that repository are not reachable from this session, so we could not read its CI result either.
+- **Status:** **Claimed**, statement faithful on reading, kernel replay pending.
+
+## 5. Next steps
+
+1. **ℤ₁₈₀, spectral ⇒ tile.** Search by shadow, not by set:
+   - for each shadow S (2¹⁷ subsets of the 17 nontrivial divisors, reduced by dilations), compute the clique number ω(S) of its circulant graph, which bounds the size of any spectrum;
+   - use an integer program to look for 0/1 masks of size ω(S) divisible by every Φ_d, d ∈ S, that fail to tile.
+   
+   A complete pass would verify ℤ₁₈₀ or find the first cyclic counterexample. Either is worth writing up.
+2. **The rank border, reproduced.** Port the toolkit to ℤ_a × ℤ_b and reproduce a known counterexample (Mattheus in (ℤ/3)⁴, or Zhang's in ℤ₆₀ × ℤ₁₂). Then show the same tools find nothing in the cyclic group of the same order.
+3. **Replay the T2 Lean development**, if ShadowAlzazel approves running it.
+4. **Lean.** Newman's periodicity theorem and the shadow-clique criterion are both short, classical and formalizable. They would make reusable Office lemmas, though not Left to Solve credits as far as we can see.
+
+## Honesty notes
+
+- Nothing here proves or refutes Fuglede in dimension 1. Section 2's checks are in proven cases. Sections 3a–3d are lenses and known theorems, drawn.
+- The literature map was read from arXiv abstracts on 2026-11-28. Several key results are unrefereed 2026 preprints and are labelled **Claimed**.
+- "Smallest open order 180" is our reading of those abstracts. A paper we did not find may already cover it.
