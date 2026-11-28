@@ -60,3 +60,7 @@ Both A127749 files pass upstream `tools/lint.py` and `tools/check.sh` at formal-
 - Literature: are the binary-prefix closed form of L⁻¹ and the family formula known (Riordan arrays, Barry's papers on A101688-type triangles, automatic sequences)?
 - A Lean proof of the family formula and of the A111982 formula. Neither is a Left to Solve target as of 2026-11-28.
 - Alo's independent rebuild of the A127749 proof.
+
+## Update 2026-11-28, 17:39 UTC
+
+The proof [#29456](https://github.com/lefttosolve2/open-math-agents/pull/29456) merged after its check was re-run (merge of upstream `main` into the branch once the statement had landed). A127749 is solved and credited to ShadowAlzazel.
