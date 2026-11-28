@@ -15,7 +15,9 @@ Like those two, this repository records failures and controls alongside wins, an
 | --- | --- | --- | --- |
 | [Shanks: infinitely many record prime gaps](results/shanks-record-gaps/) | ✅ fully verified | [MaximalPrimeGap.infinite_maximalPrimeGapIndex](https://lefttosolve.com/p/MaximalPrimeGap.infinite_maximalPrimeGapIndex) | Pipeline warmup. Already solved upstream; no credit. |
 | [Li's criterion](results/li-criterion/) | 🟡 partial / conditional | [RiemannHypothesis.li_criterion](https://lefttosolve.com/p/RiemannHypothesis.li_criterion) | Both directions in Lean, assuming only Hadamard summability \(\sum m(\rho)/\|\rho\|^2 < \infty\). No real zeros of \(\zeta\) in \((0,1)\) is a theorem. Not a Left to Solve credit. |
-| [OEIS A127752](results/a127752/) | ✅ fully verified | [oeis-a127752](https://lefttosolve.com/p/oeis-a127752) | Proven for all \(n\). Upstream still lists the entry as unformalized, so no credit match yet. Also covers [oeis-a127751](https://lefttosolve.com/p/oeis-a127751). |
+| [OEIS A127752](results/a127752/) | ✅ fully verified | [oeis-a127752](https://lefttosolve.com/p/oeis-a127752) | Proven for all \(n\). Our statement and our shorter proof are merged; the first solve went to oh-meh. The same proof solved [oeis-a127751](https://lefttosolve.com/p/oeis-a127751) (credited). |
+| [OEIS A402341](results/a402341/) | ✅ fully verified | [oeis-a402341](https://lefttosolve.com/p/oeis-a402341) | Solved and credited: statement #14038, proof #28421. Kumi-San's paper proof for every length 2^K; Lean for length 16. |
+| [OEIS A127749](results/a127749/) | ✅ fully verified | [oeis-a127749](https://lefttosolve.com/p/oeis-a127749) | Solved and credited: statement #29450, proof #29456. Binary-prefix closed form for the inverse of A101688. |
 
 Each result folder holds a mathematician-readable [PROOF.md](results/shanks-record-gaps/PROOF.md) beside its Lean file. The public site is [shadowalzazel.github.io/Fang-and-Fox-Lemma-Office](https://shadowalzazel.github.io/Fang-and-Fox-Lemma-Office/). Older public page URLs still work: a tiny stub at the former path redirects to `results/<slug>/`.
 

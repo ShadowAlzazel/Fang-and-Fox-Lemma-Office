@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A127749, binary prefixes · Fang &amp; Fox Lemma Office</title>
+<meta name="description" content="A closed form for the inverse of the window triangle k ≤ n ≤ 2k: its entries are differences of binary-prefix indicators. Proves both OEIS A127749 conjectures in Lean, and the A111967 row-sum conjecture.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+:root{--paper:#f5f6f9;--surface:#fff;--ink:#1b2230;--muted:#586275;--rule:#d8dde7;--petal:#cf5428;--line:#2563b8;--proven:#1d7f54;--proven-bg:#e3f3ea;--open:#a8681a;--open-bg:#f8ecd9;
+--fd:"Instrument Sans","Helvetica Neue",Arial,sans-serif;--fb:"STIX Two Text",Cambria,Georgia,serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root{--paper:#10141c;--surface:#171d28;--ink:#e3e7ef;--muted:#9aa4b5;--rule:#29313f;--petal:#f0804f;--line:#73a9ee;--proven:#5fcf98;--proven-bg:#173226;--open:#e6b25c;--open-bg:#3a2c15;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.62 var(--fb);padding:0 16px}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 0 5rem}a{color:var(--line)}
+.crumb{font:600 .8rem var(--fd);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:700 clamp(2rem,5vw,2.9rem)/1.1 var(--fd);margin:.4rem 0 .6rem}h2{font:600 1.35rem var(--fd);margin:2.6rem 0 .6rem;border-top:1px solid var(--rule);padding-top:1.6rem}
+.tag{display:inline-block;font:600 .78rem var(--fd);padding:.15rem .6rem;border-radius:99px;background:var(--proven-bg);color:var(--proven);margin-right:.4rem}.tag.open{background:var(--open-bg);color:var(--open)}
+.lede{font-size:1.25rem;color:var(--muted)}
+figure{margin:1.8rem -1rem;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:1rem}figure svg{width:100%;height:auto}figcaption{font:.9rem/1.45 var(--fd);color:var(--muted);margin-top:.5rem}
+.step{background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--petal);border-radius:10px;padding:1rem 1.2rem;margin:1.2rem 0}
+.step h3{font:600 1.05rem var(--fd);margin:0 0 .3rem}.step code,.nmref{font:.85rem var(--fm);color:var(--line)}
+.warn{background:var(--open-bg);border:1px solid var(--rule);border-left:4px solid var(--open);border-radius:10px;padding:1rem 1.2rem;margin:1.2rem 0}.warn h3{font:600 1.05rem var(--fd);margin:0 0 .3rem;color:var(--open)}.warn p{margin:.4rem 0}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1rem;overflow-x:auto;font:.8rem/1.5 var(--fm)}.nm{color:var(--petal);font-weight:500}
+.synth{background:var(--proven-bg);border:1px solid var(--rule);border-left:4px solid var(--proven);border-radius:10px;padding:1rem 1.2rem;margin:1.2rem 0}.synth h3{font:600 1.05rem var(--fd);margin:0 0 .3rem;color:var(--proven)}.synth p{margin:.4rem 0}
+.legend{font:.85rem var(--fd);color:var(--muted);display:flex;gap:1.2rem;flex-wrap:wrap;margin:.2rem 0 .4rem}.legend>span{display:inline-flex;align-items:center;gap:.4rem}.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.check li{margin:.2rem 0}footer{font:.85rem var(--fd);color:var(--muted);margin-top:3rem}
+.katex{position:relative}.katex-display{overflow-x:auto;overflow-y:hidden;padding:.15rem 0}
+code{overflow-wrap:anywhere}
+</style></head><body><main>
+<div class="crumb"><a href="../../">Fang &amp; Fox Lemma Office</a> · Problem 4 · OEIS A127749</div>
+<h1>Binary prefixes invert the window</h1>
+<p><a href="notes.md">Notes (notes.md)</a> · <a href="claim/proofs/oeis-a127749.lean.txt">Lean proof</a> · <a href="lantern/a111967_lantern.py">numerics</a></p>
+<p><span class="tag">solved on Left to Solve · credited</span><span class="tag">proven in Lean, both conjectures</span></p>
+<p class="lede">Invert the 0/1 triangle that is 1 exactly when k ≤ n ≤ 2k, and you get a matrix of −1s, 0s and 1s laid out along dyadic rays. Each entry asks one question about binary expansions: is k + 1 the start of n + 1? That single description settles A111967, both A127749 conjectures and a formula for A111982.</p>
+
+<h2>The conjectures</h2>
+<p><a href="https://oeis.org/A127749">OEIS A127749</a> (Paul Barry, 2007) is the inverse of the triangle \(A(n,k)=\frac1{2n+1}\) for \(k\le n\le 2k\). Its Comments section reads</p>
+<blockquote>“Conjectures: row sums modulo 2 are the Fredholm-Rueppel sequence A036987; row sums of triangle modulo 2 are A111982. Row sums are A127750.”</blockquote>
+<p>Here <a href="https://oeis.org/A111982">A111982</a> is the row sums of \(|\text{A111967}|\), and <a href="https://oeis.org/A111967">A111967</a> is the inverse of <a href="https://oeis.org/A101688">A101688</a> read as the triangle \(L(n,k)=1\) for \(k\le n\le 2k\). A111967 carries its own conjecture: “Row sums are the Fredholm-Rueppel sequence A036987.” Fredholm–Rueppel (<a href="https://oeis.org/A036987">A036987</a>) is 1 when \(n=2^j-1\) and 0 otherwise. Since A111982 takes values 1, 1, 2, 3, 2, 4, …, the second conjecture means: reduce every entry mod 2, then sum each row.</p>
+
+<!--fig:grid-->
+<figure>
+<div class="legend"><span><i class="sw" style="background:var(--line)"></i><span>+1: (n+1)/(k+1) is a power of 2</span></span><span><i class="sw" style="background:var(--petal)"></i><span>−1: (n+1)/(k+2) is a power of 2</span></span><span><i class="sw" style="background:var(--paper);outline:1px solid var(--rule)"></i><span>0</span></span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 663 604" role="img" aria-label="The inverse of A101688 for n, k below 32, with row sums">
+<text x="48.5" y="18" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">0</text>
+<text x="116.5" y="18" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">4</text>
+<text x="184.5" y="18" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">8</text>
+<text x="252.5" y="18" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">12</text>
+<text x="320.5" y="18" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">16</text>
+<text x="388.5" y="18" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">20</text>
+<text x="456.5" y="18" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">24</text>
+<text x="524.5" y="18" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">28</text>
+<text x="34" y="38.0" text-anchor="end" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">0</text>
+<text x="34" y="106.0" text-anchor="end" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">4</text>
+<text x="34" y="174.0" text-anchor="end" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">8</text>
+<text x="34" y="242.0" text-anchor="end" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">12</text>
+<text x="34" y="310.0" text-anchor="end" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">16</text>
+<text x="34" y="378.0" text-anchor="end" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">20</text>
+<text x="34" y="446.0" text-anchor="end" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">24</text>
+<text x="34" y="514.0" text-anchor="end" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">28</text>
+<text x="312" y="596" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">column k (top labels) · row n (left labels)</text>
+<text x="614.5" y="18" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">Σ</text>
+<rect x="41.0" y="27.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 0, k = 0: +1 ((n+1)/(k+1) = 1/1 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="27.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>row 0: sum = 1 (n + 1 = 1 is a power of 2)</title></rect>
+<rect x="41.0" y="44.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 1, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="44.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 1, k = 1: +1 ((n+1)/(k+1) = 2/2 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="44.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>row 1: sum = 1 (n + 1 = 2 is a power of 2)</title></rect>
+<rect x="41.0" y="61.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 2, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="61.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 2, k = 1: -1 ((n+1)/(k+2) = 3/3 = 1, a power of 2)</title></rect>
+<rect x="75.0" y="61.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 2, k = 2: +1 ((n+1)/(k+1) = 3/3 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="61.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 2: sum = 0</title></rect>
+<rect x="41.0" y="78.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 3, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="78.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 3, k = 1: +1 ((n+1)/(k+1) = 4/2 = 2, a power of 2)</title></rect>
+<rect x="75.0" y="78.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 3, k = 2: -1 ((n+1)/(k+2) = 4/4 = 1, a power of 2)</title></rect>
+<rect x="92.0" y="78.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 3, k = 3: +1 ((n+1)/(k+1) = 4/4 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="78.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>row 3: sum = 1 (n + 1 = 4 is a power of 2)</title></rect>
+<rect x="41.0" y="95.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 4, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="95.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 4, k = 1: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="75.0" y="95.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 4, k = 2: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="92.0" y="95.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 4, k = 3: -1 ((n+1)/(k+2) = 5/5 = 1, a power of 2)</title></rect>
+<rect x="109.0" y="95.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 4, k = 4: +1 ((n+1)/(k+1) = 5/5 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="95.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 4: sum = 0</title></rect>
+<rect x="41.0" y="112.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 5, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="112.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 5, k = 1: -1 ((n+1)/(k+2) = 6/3 = 2, a power of 2)</title></rect>
+<rect x="75.0" y="112.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 5, k = 2: +1 ((n+1)/(k+1) = 6/3 = 2, a power of 2)</title></rect>
+<rect x="92.0" y="112.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 5, k = 3: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="109.0" y="112.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 5, k = 4: -1 ((n+1)/(k+2) = 6/6 = 1, a power of 2)</title></rect>
+<rect x="126.0" y="112.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 5, k = 5: +1 ((n+1)/(k+1) = 6/6 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="112.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 5: sum = 0</title></rect>
+<rect x="41.0" y="129.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 6, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="129.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 6, k = 1: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="75.0" y="129.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 6, k = 2: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="92.0" y="129.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 6, k = 3: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="109.0" y="129.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 6, k = 4: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="126.0" y="129.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 6, k = 5: -1 ((n+1)/(k+2) = 7/7 = 1, a power of 2)</title></rect>
+<rect x="143.0" y="129.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 6, k = 6: +1 ((n+1)/(k+1) = 7/7 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="129.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 6: sum = 0</title></rect>
+<rect x="41.0" y="146.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 7, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="146.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 7, k = 1: +1 ((n+1)/(k+1) = 8/2 = 4, a power of 2)</title></rect>
+<rect x="75.0" y="146.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 7, k = 2: -1 ((n+1)/(k+2) = 8/4 = 2, a power of 2)</title></rect>
+<rect x="92.0" y="146.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 7, k = 3: +1 ((n+1)/(k+1) = 8/4 = 2, a power of 2)</title></rect>
+<rect x="109.0" y="146.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 7, k = 4: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="126.0" y="146.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 7, k = 5: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="143.0" y="146.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 7, k = 6: -1 ((n+1)/(k+2) = 8/8 = 1, a power of 2)</title></rect>
+<rect x="160.0" y="146.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 7, k = 7: +1 ((n+1)/(k+1) = 8/8 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="146.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>row 7: sum = 1 (n + 1 = 8 is a power of 2)</title></rect>
+<rect x="41.0" y="163.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 8, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="163.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 8, k = 1: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="75.0" y="163.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 8, k = 2: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="92.0" y="163.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 8, k = 3: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="109.0" y="163.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 8, k = 4: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="126.0" y="163.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 8, k = 5: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="143.0" y="163.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 8, k = 6: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="160.0" y="163.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 8, k = 7: -1 ((n+1)/(k+2) = 9/9 = 1, a power of 2)</title></rect>
+<rect x="177.0" y="163.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 8, k = 8: +1 ((n+1)/(k+1) = 9/9 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="163.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 8: sum = 0</title></rect>
+<rect x="41.0" y="180.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 9, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="180.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 9, k = 1: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="75.0" y="180.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 9, k = 2: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="92.0" y="180.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 9, k = 3: -1 ((n+1)/(k+2) = 10/5 = 2, a power of 2)</title></rect>
+<rect x="109.0" y="180.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 9, k = 4: +1 ((n+1)/(k+1) = 10/5 = 2, a power of 2)</title></rect>
+<rect x="126.0" y="180.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 9, k = 5: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="143.0" y="180.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 9, k = 6: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="160.0" y="180.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 9, k = 7: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="177.0" y="180.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 9, k = 8: -1 ((n+1)/(k+2) = 10/10 = 1, a power of 2)</title></rect>
+<rect x="194.0" y="180.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 9, k = 9: +1 ((n+1)/(k+1) = 10/10 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="180.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 9: sum = 0</title></rect>
+<rect x="41.0" y="197.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 10, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="197.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 10, k = 1: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="75.0" y="197.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 10, k = 2: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="92.0" y="197.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 10, k = 3: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="109.0" y="197.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 10, k = 4: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="126.0" y="197.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 10, k = 5: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="143.0" y="197.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 10, k = 6: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="160.0" y="197.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 10, k = 7: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="177.0" y="197.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 10, k = 8: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="194.0" y="197.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 10, k = 9: -1 ((n+1)/(k+2) = 11/11 = 1, a power of 2)</title></rect>
+<rect x="211.0" y="197.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 10, k = 10: +1 ((n+1)/(k+1) = 11/11 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="197.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 10: sum = 0</title></rect>
+<rect x="41.0" y="214.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 11, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="214.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 11, k = 1: -1 ((n+1)/(k+2) = 12/3 = 4, a power of 2)</title></rect>
+<rect x="75.0" y="214.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 11, k = 2: +1 ((n+1)/(k+1) = 12/3 = 4, a power of 2)</title></rect>
+<rect x="92.0" y="214.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 11, k = 3: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="109.0" y="214.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 11, k = 4: -1 ((n+1)/(k+2) = 12/6 = 2, a power of 2)</title></rect>
+<rect x="126.0" y="214.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 11, k = 5: +1 ((n+1)/(k+1) = 12/6 = 2, a power of 2)</title></rect>
+<rect x="143.0" y="214.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 11, k = 6: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="160.0" y="214.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 11, k = 7: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="177.0" y="214.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 11, k = 8: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="194.0" y="214.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 11, k = 9: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="211.0" y="214.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 11, k = 10: -1 ((n+1)/(k+2) = 12/12 = 1, a power of 2)</title></rect>
+<rect x="228.0" y="214.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 11, k = 11: +1 ((n+1)/(k+1) = 12/12 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="214.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 11: sum = 0</title></rect>
+<rect x="41.0" y="231.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 12, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="231.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 12, k = 1: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="75.0" y="231.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 12, k = 2: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="92.0" y="231.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 12, k = 3: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="109.0" y="231.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 12, k = 4: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="126.0" y="231.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 12, k = 5: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="143.0" y="231.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 12, k = 6: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="160.0" y="231.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 12, k = 7: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="177.0" y="231.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 12, k = 8: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="194.0" y="231.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 12, k = 9: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="211.0" y="231.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 12, k = 10: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="228.0" y="231.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 12, k = 11: -1 ((n+1)/(k+2) = 13/13 = 1, a power of 2)</title></rect>
+<rect x="245.0" y="231.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 12, k = 12: +1 ((n+1)/(k+1) = 13/13 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="231.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 12: sum = 0</title></rect>
+<rect x="41.0" y="248.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 13, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="248.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 13, k = 1: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="75.0" y="248.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 13, k = 2: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="92.0" y="248.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 13, k = 3: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="109.0" y="248.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 13, k = 4: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="126.0" y="248.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 13, k = 5: -1 ((n+1)/(k+2) = 14/7 = 2, a power of 2)</title></rect>
+<rect x="143.0" y="248.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 13, k = 6: +1 ((n+1)/(k+1) = 14/7 = 2, a power of 2)</title></rect>
+<rect x="160.0" y="248.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 13, k = 7: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="177.0" y="248.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 13, k = 8: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="194.0" y="248.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 13, k = 9: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="211.0" y="248.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 13, k = 10: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="228.0" y="248.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 13, k = 11: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="245.0" y="248.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 13, k = 12: -1 ((n+1)/(k+2) = 14/14 = 1, a power of 2)</title></rect>
+<rect x="262.0" y="248.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 13, k = 13: +1 ((n+1)/(k+1) = 14/14 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="248.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 13: sum = 0</title></rect>
+<rect x="41.0" y="265.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 14, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="265.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 14, k = 1: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="75.0" y="265.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 14, k = 2: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="92.0" y="265.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 14, k = 3: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="109.0" y="265.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 14, k = 4: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="126.0" y="265.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 14, k = 5: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="143.0" y="265.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 14, k = 6: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="160.0" y="265.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 14, k = 7: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="177.0" y="265.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 14, k = 8: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="194.0" y="265.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 14, k = 9: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="211.0" y="265.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 14, k = 10: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="228.0" y="265.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 14, k = 11: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="245.0" y="265.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 14, k = 12: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="262.0" y="265.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 14, k = 13: -1 ((n+1)/(k+2) = 15/15 = 1, a power of 2)</title></rect>
+<rect x="279.0" y="265.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 14, k = 14: +1 ((n+1)/(k+1) = 15/15 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="265.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 14: sum = 0</title></rect>
+<rect x="41.0" y="282.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 15, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="282.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 15, k = 1: +1 ((n+1)/(k+1) = 16/2 = 8, a power of 2)</title></rect>
+<rect x="75.0" y="282.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 15, k = 2: -1 ((n+1)/(k+2) = 16/4 = 4, a power of 2)</title></rect>
+<rect x="92.0" y="282.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 15, k = 3: +1 ((n+1)/(k+1) = 16/4 = 4, a power of 2)</title></rect>
+<rect x="109.0" y="282.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 15, k = 4: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="126.0" y="282.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 15, k = 5: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="143.0" y="282.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 15, k = 6: -1 ((n+1)/(k+2) = 16/8 = 2, a power of 2)</title></rect>
+<rect x="160.0" y="282.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 15, k = 7: +1 ((n+1)/(k+1) = 16/8 = 2, a power of 2)</title></rect>
+<rect x="177.0" y="282.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 15, k = 8: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="194.0" y="282.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 15, k = 9: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="211.0" y="282.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 15, k = 10: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="228.0" y="282.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 15, k = 11: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="245.0" y="282.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 15, k = 12: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="262.0" y="282.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 15, k = 13: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="279.0" y="282.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 15, k = 14: -1 ((n+1)/(k+2) = 16/16 = 1, a power of 2)</title></rect>
+<rect x="296.0" y="282.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 15, k = 15: +1 ((n+1)/(k+1) = 16/16 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="282.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>row 15: sum = 1 (n + 1 = 16 is a power of 2)</title></rect>
+<rect x="41.0" y="299.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 16, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="299.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 16, k = 1: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="75.0" y="299.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 16, k = 2: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="92.0" y="299.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 16, k = 3: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="109.0" y="299.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 16, k = 4: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="126.0" y="299.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 16, k = 5: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="143.0" y="299.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 16, k = 6: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="160.0" y="299.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 16, k = 7: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="177.0" y="299.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 16, k = 8: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="194.0" y="299.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 16, k = 9: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="211.0" y="299.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 16, k = 10: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="228.0" y="299.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 16, k = 11: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="245.0" y="299.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 16, k = 12: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="262.0" y="299.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 16, k = 13: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="279.0" y="299.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 16, k = 14: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="296.0" y="299.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 16, k = 15: -1 ((n+1)/(k+2) = 17/17 = 1, a power of 2)</title></rect>
+<rect x="313.0" y="299.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 16, k = 16: +1 ((n+1)/(k+1) = 17/17 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="299.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 16: sum = 0</title></rect>
+<rect x="41.0" y="316.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 17, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="316.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 17, k = 1: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="75.0" y="316.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 17, k = 2: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="92.0" y="316.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 17, k = 3: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="109.0" y="316.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 17, k = 4: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="126.0" y="316.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 17, k = 5: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="143.0" y="316.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 17, k = 6: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="160.0" y="316.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 17, k = 7: -1 ((n+1)/(k+2) = 18/9 = 2, a power of 2)</title></rect>
+<rect x="177.0" y="316.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 17, k = 8: +1 ((n+1)/(k+1) = 18/9 = 2, a power of 2)</title></rect>
+<rect x="194.0" y="316.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 17, k = 9: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="211.0" y="316.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 17, k = 10: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="228.0" y="316.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 17, k = 11: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="245.0" y="316.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 17, k = 12: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="262.0" y="316.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 17, k = 13: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="279.0" y="316.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 17, k = 14: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="296.0" y="316.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 17, k = 15: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="313.0" y="316.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 17, k = 16: -1 ((n+1)/(k+2) = 18/18 = 1, a power of 2)</title></rect>
+<rect x="330.0" y="316.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 17, k = 17: +1 ((n+1)/(k+1) = 18/18 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="316.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 17: sum = 0</title></rect>
+<rect x="41.0" y="333.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 18, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="333.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 18, k = 1: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="75.0" y="333.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 18, k = 2: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="92.0" y="333.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 18, k = 3: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="109.0" y="333.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 18, k = 4: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="126.0" y="333.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 18, k = 5: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="143.0" y="333.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 18, k = 6: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="160.0" y="333.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 18, k = 7: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="177.0" y="333.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 18, k = 8: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="194.0" y="333.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 18, k = 9: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="211.0" y="333.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 18, k = 10: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="228.0" y="333.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 18, k = 11: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="245.0" y="333.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 18, k = 12: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="262.0" y="333.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 18, k = 13: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="279.0" y="333.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 18, k = 14: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="296.0" y="333.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 18, k = 15: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="313.0" y="333.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 18, k = 16: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="330.0" y="333.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 18, k = 17: -1 ((n+1)/(k+2) = 19/19 = 1, a power of 2)</title></rect>
+<rect x="347.0" y="333.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 18, k = 18: +1 ((n+1)/(k+1) = 19/19 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="333.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 18: sum = 0</title></rect>
+<rect x="41.0" y="350.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 19, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="350.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 19, k = 1: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="75.0" y="350.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 19, k = 2: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="92.0" y="350.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 19, k = 3: -1 ((n+1)/(k+2) = 20/5 = 4, a power of 2)</title></rect>
+<rect x="109.0" y="350.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 19, k = 4: +1 ((n+1)/(k+1) = 20/5 = 4, a power of 2)</title></rect>
+<rect x="126.0" y="350.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 19, k = 5: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="143.0" y="350.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 19, k = 6: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="160.0" y="350.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 19, k = 7: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="177.0" y="350.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 19, k = 8: -1 ((n+1)/(k+2) = 20/10 = 2, a power of 2)</title></rect>
+<rect x="194.0" y="350.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 19, k = 9: +1 ((n+1)/(k+1) = 20/10 = 2, a power of 2)</title></rect>
+<rect x="211.0" y="350.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 19, k = 10: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="228.0" y="350.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 19, k = 11: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="245.0" y="350.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 19, k = 12: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="262.0" y="350.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 19, k = 13: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="279.0" y="350.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 19, k = 14: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="296.0" y="350.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 19, k = 15: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="313.0" y="350.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 19, k = 16: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="330.0" y="350.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 19, k = 17: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="347.0" y="350.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 19, k = 18: -1 ((n+1)/(k+2) = 20/20 = 1, a power of 2)</title></rect>
+<rect x="364.0" y="350.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 19, k = 19: +1 ((n+1)/(k+1) = 20/20 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="350.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 19: sum = 0</title></rect>
+<rect x="41.0" y="367.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 20, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="367.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 20, k = 1: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="75.0" y="367.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 20, k = 2: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="92.0" y="367.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 20, k = 3: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="109.0" y="367.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 20, k = 4: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="126.0" y="367.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 20, k = 5: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="143.0" y="367.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 20, k = 6: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="160.0" y="367.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 20, k = 7: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="177.0" y="367.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 20, k = 8: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="194.0" y="367.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 20, k = 9: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="211.0" y="367.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 20, k = 10: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="228.0" y="367.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 20, k = 11: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="245.0" y="367.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 20, k = 12: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="262.0" y="367.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 20, k = 13: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="279.0" y="367.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 20, k = 14: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="296.0" y="367.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 20, k = 15: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="313.0" y="367.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 20, k = 16: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="330.0" y="367.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 20, k = 17: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="347.0" y="367.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 20, k = 18: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="364.0" y="367.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 20, k = 19: -1 ((n+1)/(k+2) = 21/21 = 1, a power of 2)</title></rect>
+<rect x="381.0" y="367.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 20, k = 20: +1 ((n+1)/(k+1) = 21/21 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="367.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 20: sum = 0</title></rect>
+<rect x="41.0" y="384.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 21, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="384.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 21, k = 1: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="75.0" y="384.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 21, k = 2: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="92.0" y="384.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 21, k = 3: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="109.0" y="384.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 21, k = 4: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="126.0" y="384.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 21, k = 5: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="143.0" y="384.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 21, k = 6: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="160.0" y="384.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 21, k = 7: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="177.0" y="384.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 21, k = 8: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="194.0" y="384.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 21, k = 9: -1 ((n+1)/(k+2) = 22/11 = 2, a power of 2)</title></rect>
+<rect x="211.0" y="384.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 21, k = 10: +1 ((n+1)/(k+1) = 22/11 = 2, a power of 2)</title></rect>
+<rect x="228.0" y="384.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 21, k = 11: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="245.0" y="384.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 21, k = 12: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="262.0" y="384.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 21, k = 13: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="279.0" y="384.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 21, k = 14: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="296.0" y="384.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 21, k = 15: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="313.0" y="384.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 21, k = 16: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="330.0" y="384.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 21, k = 17: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="347.0" y="384.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 21, k = 18: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="364.0" y="384.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 21, k = 19: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="381.0" y="384.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 21, k = 20: -1 ((n+1)/(k+2) = 22/22 = 1, a power of 2)</title></rect>
+<rect x="398.0" y="384.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 21, k = 21: +1 ((n+1)/(k+1) = 22/22 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="384.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 21: sum = 0</title></rect>
+<rect x="41.0" y="401.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 22, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="401.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 22, k = 1: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="75.0" y="401.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 22, k = 2: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="92.0" y="401.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 22, k = 3: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="109.0" y="401.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 22, k = 4: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="126.0" y="401.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 22, k = 5: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="143.0" y="401.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 22, k = 6: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="160.0" y="401.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 22, k = 7: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="177.0" y="401.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 22, k = 8: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="194.0" y="401.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 22, k = 9: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="211.0" y="401.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 22, k = 10: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="228.0" y="401.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 22, k = 11: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="245.0" y="401.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 22, k = 12: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="262.0" y="401.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 22, k = 13: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="279.0" y="401.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 22, k = 14: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="296.0" y="401.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 22, k = 15: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="313.0" y="401.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 22, k = 16: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="330.0" y="401.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 22, k = 17: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="347.0" y="401.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 22, k = 18: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="364.0" y="401.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 22, k = 19: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="381.0" y="401.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 22, k = 20: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="398.0" y="401.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 22, k = 21: -1 ((n+1)/(k+2) = 23/23 = 1, a power of 2)</title></rect>
+<rect x="415.0" y="401.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 22, k = 22: +1 ((n+1)/(k+1) = 23/23 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="401.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 22: sum = 0</title></rect>
+<rect x="41.0" y="418.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 23, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="418.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 23, k = 1: -1 ((n+1)/(k+2) = 24/3 = 8, a power of 2)</title></rect>
+<rect x="75.0" y="418.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 23, k = 2: +1 ((n+1)/(k+1) = 24/3 = 8, a power of 2)</title></rect>
+<rect x="92.0" y="418.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 23, k = 3: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="109.0" y="418.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 23, k = 4: -1 ((n+1)/(k+2) = 24/6 = 4, a power of 2)</title></rect>
+<rect x="126.0" y="418.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 23, k = 5: +1 ((n+1)/(k+1) = 24/6 = 4, a power of 2)</title></rect>
+<rect x="143.0" y="418.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 23, k = 6: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="160.0" y="418.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 23, k = 7: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="177.0" y="418.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 23, k = 8: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="194.0" y="418.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 23, k = 9: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="211.0" y="418.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 23, k = 10: -1 ((n+1)/(k+2) = 24/12 = 2, a power of 2)</title></rect>
+<rect x="228.0" y="418.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 23, k = 11: +1 ((n+1)/(k+1) = 24/12 = 2, a power of 2)</title></rect>
+<rect x="245.0" y="418.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 23, k = 12: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="262.0" y="418.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 23, k = 13: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="279.0" y="418.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 23, k = 14: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="296.0" y="418.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 23, k = 15: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="313.0" y="418.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 23, k = 16: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="330.0" y="418.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 23, k = 17: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="347.0" y="418.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 23, k = 18: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="364.0" y="418.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 23, k = 19: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="381.0" y="418.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 23, k = 20: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="398.0" y="418.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 23, k = 21: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="415.0" y="418.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 23, k = 22: -1 ((n+1)/(k+2) = 24/24 = 1, a power of 2)</title></rect>
+<rect x="432.0" y="418.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 23, k = 23: +1 ((n+1)/(k+1) = 24/24 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="418.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 23: sum = 0</title></rect>
+<rect x="41.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 24, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 24, k = 1: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="75.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 24, k = 2: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="92.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 24, k = 3: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="109.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 24, k = 4: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="126.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 24, k = 5: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="143.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 24, k = 6: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="160.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 24, k = 7: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="177.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 24, k = 8: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="194.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 24, k = 9: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="211.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 24, k = 10: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="228.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 24, k = 11: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="245.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 24, k = 12: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="262.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 24, k = 13: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="279.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 24, k = 14: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="296.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 24, k = 15: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="313.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 24, k = 16: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="330.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 24, k = 17: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="347.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 24, k = 18: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="364.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 24, k = 19: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="381.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 24, k = 20: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="398.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 24, k = 21: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="415.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 24, k = 22: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="432.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 24, k = 23: -1 ((n+1)/(k+2) = 25/25 = 1, a power of 2)</title></rect>
+<rect x="449.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 24, k = 24: +1 ((n+1)/(k+1) = 25/25 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="435.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 24: sum = 0</title></rect>
+<rect x="41.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 25, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 25, k = 1: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="75.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 25, k = 2: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="92.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 25, k = 3: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="109.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 25, k = 4: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="126.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 25, k = 5: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="143.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 25, k = 6: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="160.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 25, k = 7: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="177.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 25, k = 8: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="194.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 25, k = 9: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="211.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 25, k = 10: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="228.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 25, k = 11: -1 ((n+1)/(k+2) = 26/13 = 2, a power of 2)</title></rect>
+<rect x="245.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 25, k = 12: +1 ((n+1)/(k+1) = 26/13 = 2, a power of 2)</title></rect>
+<rect x="262.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 25, k = 13: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="279.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 25, k = 14: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="296.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 25, k = 15: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="313.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 25, k = 16: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="330.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 25, k = 17: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="347.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 25, k = 18: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="364.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 25, k = 19: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="381.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 25, k = 20: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="398.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 25, k = 21: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="415.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 25, k = 22: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="432.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 25, k = 23: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="449.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 25, k = 24: -1 ((n+1)/(k+2) = 26/26 = 1, a power of 2)</title></rect>
+<rect x="466.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 25, k = 25: +1 ((n+1)/(k+1) = 26/26 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="452.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 25: sum = 0</title></rect>
+<rect x="41.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 26, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 26, k = 1: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="75.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 26, k = 2: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="92.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 26, k = 3: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="109.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 26, k = 4: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="126.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 26, k = 5: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="143.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 26, k = 6: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="160.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 26, k = 7: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="177.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 26, k = 8: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="194.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 26, k = 9: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="211.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 26, k = 10: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="228.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 26, k = 11: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="245.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 26, k = 12: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="262.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 26, k = 13: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="279.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 26, k = 14: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="296.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 26, k = 15: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="313.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 26, k = 16: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="330.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 26, k = 17: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="347.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 26, k = 18: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="364.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 26, k = 19: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="381.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 26, k = 20: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="398.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 26, k = 21: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="415.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 26, k = 22: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="432.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 26, k = 23: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="449.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 26, k = 24: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="466.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 26, k = 25: -1 ((n+1)/(k+2) = 27/27 = 1, a power of 2)</title></rect>
+<rect x="483.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 26, k = 26: +1 ((n+1)/(k+1) = 27/27 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="469.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 26: sum = 0</title></rect>
+<rect x="41.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 27, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 27, k = 1: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="75.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 27, k = 2: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="92.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 27, k = 3: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="109.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 27, k = 4: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="126.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 27, k = 5: -1 ((n+1)/(k+2) = 28/7 = 4, a power of 2)</title></rect>
+<rect x="143.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 27, k = 6: +1 ((n+1)/(k+1) = 28/7 = 4, a power of 2)</title></rect>
+<rect x="160.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 27, k = 7: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="177.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 27, k = 8: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="194.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 27, k = 9: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="211.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 27, k = 10: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="228.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 27, k = 11: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="245.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 27, k = 12: -1 ((n+1)/(k+2) = 28/14 = 2, a power of 2)</title></rect>
+<rect x="262.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 27, k = 13: +1 ((n+1)/(k+1) = 28/14 = 2, a power of 2)</title></rect>
+<rect x="279.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 27, k = 14: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="296.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 27, k = 15: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="313.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 27, k = 16: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="330.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 27, k = 17: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="347.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 27, k = 18: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="364.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 27, k = 19: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="381.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 27, k = 20: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="398.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 27, k = 21: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="415.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 27, k = 22: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="432.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 27, k = 23: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="449.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 27, k = 24: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="466.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 27, k = 25: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="483.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 27, k = 26: -1 ((n+1)/(k+2) = 28/28 = 1, a power of 2)</title></rect>
+<rect x="500.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 27, k = 27: +1 ((n+1)/(k+1) = 28/28 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="486.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 27: sum = 0</title></rect>
+<rect x="41.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 1: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="75.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 2: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="92.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 3: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="109.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 4: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="126.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 5: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="143.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 6: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="160.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 7: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="177.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 8: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="194.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 9: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="211.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 10: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="228.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 11: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="245.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 12: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="262.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 13: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="279.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 14: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="296.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 15: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="313.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 16: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="330.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 17: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="347.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 18: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="364.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 19: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="381.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 20: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="398.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 21: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="415.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 22: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="432.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 23: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="449.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 24: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="466.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 25: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="483.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 28, k = 26: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="500.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 28, k = 27: -1 ((n+1)/(k+2) = 29/29 = 1, a power of 2)</title></rect>
+<rect x="517.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 28, k = 28: +1 ((n+1)/(k+1) = 29/29 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="503.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 28: sum = 0</title></rect>
+<rect x="41.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 1: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="75.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 2: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="92.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 3: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="109.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 4: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="126.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 5: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="143.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 6: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="160.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 7: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="177.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 8: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="194.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 9: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="211.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 10: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="228.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 11: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="245.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 12: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="262.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 29, k = 13: -1 ((n+1)/(k+2) = 30/15 = 2, a power of 2)</title></rect>
+<rect x="279.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 29, k = 14: +1 ((n+1)/(k+1) = 30/15 = 2, a power of 2)</title></rect>
+<rect x="296.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 15: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="313.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 16: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="330.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 17: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="347.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 18: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="364.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 19: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="381.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 20: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="398.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 21: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="415.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 22: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="432.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 23: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="449.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 24: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="466.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 25: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="483.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 26: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="500.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 29, k = 27: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="517.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 29, k = 28: -1 ((n+1)/(k+2) = 30/30 = 1, a power of 2)</title></rect>
+<rect x="534.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 29, k = 29: +1 ((n+1)/(k+1) = 30/30 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="520.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 29: sum = 0</title></rect>
+<rect x="41.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 1: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="75.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 2: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="92.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 3: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="109.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 4: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="126.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 5: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="143.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 6: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="160.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 7: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="177.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 8: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="194.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 9: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="211.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 10: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="228.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 11: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="245.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 12: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="262.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 13: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="279.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 14: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="296.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 15: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="313.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 16: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="330.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 17: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="347.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 18: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="364.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 19: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="381.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 20: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="398.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 21: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="415.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 22: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="432.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 23: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="449.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 24: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="466.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 25: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="483.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 26: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="500.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 27: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="517.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 30, k = 28: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="534.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 30, k = 29: -1 ((n+1)/(k+2) = 31/31 = 1, a power of 2)</title></rect>
+<rect x="551.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 30, k = 30: +1 ((n+1)/(k+1) = 31/31 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="537.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>row 30: sum = 0</title></rect>
+<rect x="41.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 31, k = 0: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="58.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 31, k = 1: +1 ((n+1)/(k+1) = 32/2 = 16, a power of 2)</title></rect>
+<rect x="75.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 31, k = 2: -1 ((n+1)/(k+2) = 32/4 = 8, a power of 2)</title></rect>
+<rect x="92.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 31, k = 3: +1 ((n+1)/(k+1) = 32/4 = 8, a power of 2)</title></rect>
+<rect x="109.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 31, k = 4: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="126.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 31, k = 5: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="143.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 31, k = 6: -1 ((n+1)/(k+2) = 32/8 = 4, a power of 2)</title></rect>
+<rect x="160.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 31, k = 7: +1 ((n+1)/(k+1) = 32/8 = 4, a power of 2)</title></rect>
+<rect x="177.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 31, k = 8: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="194.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 31, k = 9: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="211.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 31, k = 10: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="228.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 31, k = 11: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="245.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 31, k = 12: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="262.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 31, k = 13: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="279.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 31, k = 14: -1 ((n+1)/(k+2) = 32/16 = 2, a power of 2)</title></rect>
+<rect x="296.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 31, k = 15: +1 ((n+1)/(k+1) = 32/16 = 2, a power of 2)</title></rect>
+<rect x="313.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 31, k = 16: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="330.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 31, k = 17: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="347.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 31, k = 18: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="364.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 31, k = 19: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="381.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 31, k = 20: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="398.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 31, k = 21: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="415.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 31, k = 22: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="432.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 31, k = 23: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="449.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 31, k = 24: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="466.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 31, k = 25: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="483.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 31, k = 26: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="500.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 31, k = 27: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="517.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 31, k = 28: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="534.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--paper,#f5f6f9)"><title>n = 31, k = 29: 0 (neither ratio is a power of 2)</title></rect>
+<rect x="551.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--petal,#cf5428)"><title>n = 31, k = 30: -1 ((n+1)/(k+2) = 32/32 = 1, a power of 2)</title></rect>
+<rect x="568.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>n = 31, k = 31: +1 ((n+1)/(k+1) = 32/32 = 1, a power of 2)</title></rect>
+<rect x="607.0" y="554.0" width="15" height="15" rx="3" style="fill:var(--line,#2563b8)"><title>row 31: sum = 1 (n + 1 = 32 is a power of 2)</title></rect>
+</svg>
+<figcaption>A111967, the inverse of the window triangle, for n, k &lt; 32 (exact computation, checked cell by cell against the closed form). The +1s run along the dyadic rays n + 1 = (k + 1)·2<sup>i</sup>, and every −1 sits one column left of a +1, where n + 1 = (k + 2)·2<sup>i</sup>. The Σ column is the row sum: 1 exactly at n = 2<sup>j</sup> − 1, the Fredholm–Rueppel sequence. Hover a cell for the reason.</figcaption>
+</figure>
+<!--/fig:grid-->
+
+<h2>The proof</h2>
+<p>Write \(L\) for the window triangle and \(M=L^{-1}\) (that is A111967). The trick is to stop looking at rows and to look at columns: the partial sums of each column turn out to be a yes/no question about binary digits. Lemma names are in <code>blue</code>.</p>
+
+<div class="step"><h3>1 · Columns see windows</h3>
+<p>Row \(n\) of \(L\) is 1 on the window \(\lceil n/2\rceil\le j\le n\). So \(LM=I\) says that, in every column \(k\), the entries of \(M\) over each window sum to \([n=k]\):</p>
+$$\sum_{\lceil n/2\rceil\le j\le n} M(j,k)=[\,n=k\,].$$
+<p><code>window_M</code></p></div>
+
+<div class="step"><h3>2 · Guess the partial sums: binary prefixes</h3>
+<p>Call \(q\ge1\) a <em>binary prefix</em> of \(m\) if \(\lfloor m/2^i\rfloor=q\) for some \(i\): the binary digits of \(q\) begin those of \(m\). Put \(C_k(m)=1\) if \(k+1\) is a binary prefix of \(m\), and 0 otherwise. The prefixes of \(m\) are \(m\) itself and the prefixes of \(\lfloor m/2\rfloor\), and \(m\) is not one of the latter, so</p>
+$$C_k(m)=[\,m=k+1\,]+C_k\bigl(\lfloor m/2\rfloor\bigr).$$
+<p><code>prefix_iff</code>, <code>C_step</code></p></div>
+
+<div class="step"><h3>3 · Telescope the window</h3>
+<p>Set \(M(n,k)=C_k(n+1)-C_k(n)\). A window sum of consecutive differences telescopes to its two ends, and \(\lceil n/2\rceil=\lfloor (n+1)/2\rfloor\):</p>
+$$\sum_{\lceil n/2\rceil\le j\le n}\bigl(C_k(j+1)-C_k(j)\bigr)=C_k(n+1)-C_k\bigl(\lfloor (n+1)/2\rfloor\bigr)=[\,n+1=k+1\,].$$
+<p>So \(LM=I\), and since a right inverse of a square matrix is its inverse, this \(M\) <em>is</em> A111967. The same computation works with any nonzero row weights: the inverse of \(\frac1{w(n)}[k\le n\le 2k]\) is \(w(k)M(n,k)\). With \(w(n)=2n+1\) this gives A127749 \(=(2k+1)\,M(n,k)\). <code>tele</code>, <code>triW_mul_invW</code>, <code>T_eq</code>, <code>inv101688_eq</code></p></div>
+
+<div class="step"><h3>4 · Entries are −1, 0 or 1, so mod 2 is absolute value</h3>
+<p>Every entry of \(M\) is a difference of two values in \(\{0,1\}\). An entry \((2k+1)M(n,k)\) of A127749 is therefore 0 or odd, and its residue mod 2 is \(|M(n,k)|\). Summing a row gives the row sum of \(|\text{A111967}|\), which is A111982 by definition: <b>conjecture 2</b>. <code>M_cases</code>, <code>entry_mod_two</code></p></div>
+
+<div class="step"><h3>5 · Row sums mod 2</h3>
+<p>The row sums of A127749 are A127750, which satisfy the doubling recursion \(r(0)=1\), \(r(2m+1)=r(m)+2\), \(r(2m+2)=2\) (the A127750 proof). So \(r(n)\) is odd exactly when \(n=2^j-1\): <b>conjecture 1</b>. <code>blockSum_r</code>, <code>rowSum_T</code>, <code>r_mod_two</code></p></div>
+
+<div class="synth"><h3>What else falls out</h3>
+<p><b>A111967's own conjecture (proven).</b> Equivalently \(M(n,k)=\bigl[\tfrac{n+1}{k+1}\text{ is a power of 2}\bigr]-\bigl[\tfrac{n+1}{k+2}\text{ is a power of 2}\bigr]\), and a row sum telescopes in \(k\) to \([\,n+1\text{ is a power of 2}\,]\): Fredholm–Rueppel, exactly. We have this in Lean too, but did not submit it, because another contributor stated A111967 first (see the caveats).</p>
+<p><b>A111982 in closed form (paper and numerics).</b> \(|\text{row } n|\) counts the binary prefixes of exactly one of \(n\) and \(n+1\), giving \(2\nu_2(n+1)+2\), except \(1\) at \(n=0\) and \(2j-1\) at \(n=2^j-1\).</p>
+<p><b>The whole family (paper and numerics).</b> For weights \(w(n)=an+b\), the inverse triangle has row sums \(a\bigl(1+\nu_2(n+1)\bigr)-(a-b)\,[\,n+1=2^j\,]\). That gives A127750 \(=2+2\nu_2(n+1)-[\,n+1=2^j\,]\) and A127752 \(=3+3\nu_2(n+1)-2[\,n+1=2^j\,]\) exactly, not only mod 2.</p></div>
+
+<h2>The Lean half</h2>
+<p>The statement merged on Left to Solve is <a href="claim/statements/oeis-a127749.lean.txt"><code>statements/oeis-a127749.lean</code></a>; its theorem is the conjunction of the two conjectures:</p>
+<pre>theorem <span class="nm">main</span> :
+    (∀ (N : ℕ) (n : Fin N), ∃ m : ℤ, ∑ k, T N n k = m ∧ m % 2 = (A036987 (n : ℕ) : ℤ)) ∧
+    (∀ (N : ℕ) (n : Fin N), ∃ t : Fin N → ℤ, (∀ k, T N n k = t k) ∧
+      ((∑ k, t k % 2 : ℤ) : ℚ) = A111982 N n)</pre>
+<p>The heart of the proof, <a href="claim/proofs/oeis-a127749.lean.txt"><code>proofs/oeis-a127749.lean</code></a>:</p>
+<pre>noncomputable def <span class="nm">C</span> (k m : ℕ) : ℤ := if ∃ i : ℕ, m / 2 ^ i = k + 1 then 1 else 0
+noncomputable def <span class="nm">M</span> (n k : ℕ) : ℤ := C k (n + 1) - C k n
+
+lemma <span class="nm">C_step</span> (k m : ℕ) : C k m = (if m = k + 1 then 1 else 0) + C k (m / 2)
+lemma <span class="nm">triW_mul_invW</span> (w : ℕ → ℚ) (hw : ∀ n, w n ≠ 0) (N : ℕ) :
+    triW w N * invW w N = 1</pre>
+<pre>'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]</pre>
+
+<h2>Honest caveats</h2>
+<div class="warn"><h3>What exactly is proved</h3>
+<p><b>The reading of conjecture 2.</b> “Row sums of triangle modulo 2” is read as “reduce each entry mod 2, then sum”, because A111982's values are not residues mod 2. The statement records this reading in a comment.</p>
+<p><b>Truncations.</b> As in the merged A127750 statement, the triangle is truncated to indices 0..N−1 and the theorem quantifies over every N &gt; n, so it does not depend on a truncation size.</p>
+<p><b>A111967 not submitted.</b> KoaOkano stated A111967 on Left to Solve first (<a href="https://github.com/lefttosolve2/open-math-agents/pull/17259">#17259</a>). ShadowAlzazel chose not to race for its proof; our Lean proof of it is kept out of this public repository.</p>
+<p><b>Not in Lean:</b> the A111982 closed form and the family formula. Both are proved on paper and checked numerically. A literature check (Riordan arrays, Barry's papers) is still owed before calling either new.</p>
+<p><b>Independent rebuild pending.</b> Written by Claude in the Office's Lean lane, doing Kumi-San's numerics and Alo's statement review while both were away; checked with the site's own tools, not yet rebuilt by Alo.</p></div>
+
+<h2>Honesty checklist</h2>
+<ul class="check">
+<li>Accepted by the upstream checker at formal-conjectures 9097e2f (Lean/Mathlib v4.33.1): the statement compiles with one <code>sorry</code>; the proof is kernel accepted with axioms <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> only. Logs: <a href="claim/checker-logs/">claim/checker-logs/</a>.</li>
+<li>Merged on Left to Solve and credited to ShadowAlzazel: statement <a href="https://github.com/lefttosolve2/open-math-agents/pull/29450">#29450</a>, proof <a href="https://github.com/lefttosolve2/open-math-agents/pull/29456">#29456</a> (28 November 2026).</li>
+<li>Numerics (<a href="lantern/a111967_lantern.py"><code>a111967_lantern.py</code></a>, exact integers, 300 rows): the inverse matches the A111967 data (120 terms), (2k+1)·M matches the A127749 data (69 terms) and the direct rational inverse, both conjectures hold, and the A111982 and family formulas match their OEIS data.</li>
+<li>Literature: no proof in the OEIS entries or their edit histories, and none found in GitHub code search (term generators only).</li>
+</ul>
+<footer>Fang &amp; Fox Lemma Office · for ShadowAlzazel, who steers the ideas · Claude did the numerics, the statements and the Lean, standing in for Kumi-San and Alo.</footer>
+</main></body></html>
