@@ -4407,3 +4407,6 @@
 {"k": 18, "m": 85282, "result": "exact_infeasible"}
 {"k": 18, "m": 85538, "result": "exact_infeasible"}
 {"k": 18, "m": 87078, "result": "exact_infeasible"}
+{"k": 18, "m": 87090, "result": "exact_infeasible"}
+{"k": 18, "m": 87138, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
+{"k": 18, "m": 87202, "result": "exact_infeasible"}

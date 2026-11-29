@@ -552,3 +552,25 @@
 {"k": 12, "m": 5767, "result": "exact_infeasible"}
 {"k": 12, "m": 5779, "result": "exact_infeasible"}
 {"k": 12, "m": 5782, "result": "exact_infeasible"}
+{"k": 12, "m": 5809, "result": "exact_infeasible"}
+{"k": 12, "m": 5812, "result": "exact_infeasible"}
+{"k": 12, "m": 5830, "result": "exact_infeasible"}
+{"k": 12, "m": 5857, "result": "exact_infeasible"}
+{"k": 12, "m": 5907, "result": "exact_infeasible"}
+{"k": 12, "m": 6022, "result": "exact_infeasible"}
+{"k": 12, "m": 6231, "result": "exact_infeasible"}
+{"k": 12, "m": 6355, "result": "exact_infeasible"}
+{"k": 12, "m": 6423, "result": "exact_infeasible"}
+{"k": 12, "m": 6483, "result": "exact_infeasible"}
+{"k": 12, "m": 6547, "result": "exact_infeasible"}
+{"k": 12, "m": 6679, "result": "exact_infeasible"}
+{"k": 12, "m": 6739, "result": "exact_infeasible"}
+{"k": 12, "m": 6791, "result": "exact_infeasible"}
+{"k": 12, "m": 6803, "result": "exact_infeasible"}
+{"k": 12, "m": 6806, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
+{"k": 12, "m": 6833, "result": "exact_infeasible"}
+{"k": 12, "m": 6836, "result": "exact_infeasible"}
+{"k": 12, "m": 6854, "result": "exact_infeasible"}
+{"k": 12, "m": 6881, "result": "exact_infeasible"}
+{"k": 12, "m": 6931, "result": "exact_infeasible"}
+{"k": 12, "m": 7046, "result": "exact_infeasible"}
