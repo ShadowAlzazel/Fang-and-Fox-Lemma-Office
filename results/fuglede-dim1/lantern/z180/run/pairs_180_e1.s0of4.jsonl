@@ -4,3 +4,4 @@
 {"k": 30, "m": 87322, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 900.0}
 {"k": 30, "m": 87834, "masks": [87834], "result": "forced_divisor", "d": 12}
 {"k": 60, "m": 89435, "masks": [89435, 122203], "result": "forced_divisor", "d": 12}
+{"k": 60, "m": 106447, "masks": [106447], "result": "forced_divisor", "d": 60}
