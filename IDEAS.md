@@ -47,7 +47,19 @@ Each entry is a picture from our earlier work and the problem it might illuminat
 - *Why it's here:* it is the model of a geometric argument that uses the Euler product, which the Davenport–Heilbronn test says any RH-adjacent proof must do. Black Swan already uses the same identity as its boost field.
 - *Use:* the honesty filter in METHOD.md step 5, and a template for the "where do the primes enter" step in every write-up.
 
-## Source for items 9–14: a 2026 discrete-log preprint
+## 9. Seams carry the hard part (Spectre)
+
+- *Observed (exact generator, levels 3–7):* every star triple is born on a seam between two children, never three. The seam counts are Lucas/Fibonacci closed forms, for example (L(3k−1) − 11)/2 major triples on the seams of S_k.
+- *Picture:* tiles grow by 4 + √15 per level and boundaries by 2 + √5. The denominator (1 − x)(1 − 8x + x²)(1 − 4x − x²) is "constants × area × boundary".
+- *Bridge:* the same split, bulk by a 2×2 matrix and boundary by a 1D substitution, should apply to any local pattern count in a substitution tiling, including the hat and Black Swan's quasicrystals.
+
+## 10. Shadows turn Fuglede into a finite lattice problem
+
+- *Proven:* in ℤ_N, A is spectral ⇔ the clique number of its shadow graph equals |A|. Tiling is decided by T1/T2 on the same shadow, wherever T2 is known for tiles.
+- *Observed (ℤ₁₂ … ℤ₉₀):* most shadows are "suspicious" (their clique number disagrees with T1/T2), yet none is ever realized by a set of the right size. Something structural forbids them.
+- *Open question worth a story:* *why* do suspicious shadows never occur? A short list of forbidden shadow patterns could give a human-readable proof for ℤ₁₈₀, and hints for every N.
+
+## Source for items 11–16: a 2026 discrete-log preprint
 
 Items 9–14 come from reading S. Liu, B. Zhang and K. Ren, "A Deterministic Subexponential-time Algorithm for the Discrete Logarithm Problem" (Zhejiang University, dated 23 November 2026), next to our own pictures.
 
@@ -56,7 +68,7 @@ Items 9–14 come from reading S. Liu, B. Zhang and K. Ren, "A Deterministic Sub
 - *Even granting the premise,* 2^{o(n)} time is not polynomial time, so nothing here bears on P versus NP.
 - *What we take* is the toolkit, which is classical and checkable without the premise.
 
-## 9. One doubling story (A402341, A127752, Feigenbaum)
+## 11. One doubling story (A402341, A127752, Feigenbaum)
 
 - *Statement (proven, Frobenius and Lucas):* (1 + z)² ≡ 1 + z² (mod 2), so (1 + z)^y ≡ Π_i (1 + z^{2^i})^{y_i} (mod 2), where y_i are the binary digits of y. Equivalently, C(y, k) is odd exactly when the 1-bits of k are among those of y.
 - *Statement (proven identity):* the same product is A402341's polynomial, 1 + x + ⋯ + x^{2^K−1} = Π_{j<K} (1 + x^{2^j}).
@@ -70,7 +82,7 @@ Items 9–14 come from reading S. Liu, B. Zhang and K. Ren, "A Deterministic Sub
   Period doubling, Frobenius, Lucas and Kummer carries, and the Chebyshev doubling orbit are one mechanism: doubling writes base-2 digit structure (ν₂, s₂) into a sequence.
 - *First step:* one picture-first page that walks from the period-doubling cascade to ν₂ mod 2, then to Lucas, P_K(x) and the jewel lemma. It makes no new claims, only shows the shared mechanism. Check automatic-sequence references (Allouche–Shallit) before calling any link new.
 
-## 10. Lean-sized lemmas inside the discrete-log paper
+## 12. Lean-sized lemmas inside the discrete-log paper
 
 Each of these is **proven** and elementary, and holds whether or not the paper's headline premise does:
 
@@ -81,14 +93,14 @@ Each of these is **proven** and elementary, and holds whether or not the paper's
 - *Positivity filter:* Q(X) = Π_{j=−w}^{w} (X − 1 − jM)² ≥ 0, and for |X| < (w + 1)M, Q(X) = 0 exactly when X ≡ 1 (mod M). So a sum of Q over all candidate pairs is 0 exactly when no counterexample exists. That is a "for all" check done by one sum, the same move as item 8.
 - *First step:* check Left to Solve for matching targets before writing Lean (honesty checklist). Without a match, these are warm-up stories or Mathlib contributions, not credits. For the positivity step, Mathlib's `Finset.sum_eq_zero_iff_of_nonneg` should apply; confirm the name at the pinned Mathlib.
 
-## 11. The second-moment method (Pisot orbits, Koksma)
+## 13. The second-moment method (Pisot orbits, Koksma)
 
 - *Picture:* the paper's Stage I bounds the expected value of a potential over a random seed by a variance and a collision energy. It then fixes the seed bit by bit with conditional expectations.
 - *Statement (proven, Koksma):* for almost every ξ, the sequence ξαⁿ is equidistributed mod 1 (α > 1). The usual proof bounds the mean square of Weyl sums over the parameter, then applies Borel–Cantelli along a sparse subsequence.
 - *Bridge:* both arguments are the same second-moment computation: bound an average of squares, then make a good choice exist.
 - *First step:* state the variance lemma on its own in Lean before the metric theorem. It is the reusable piece.
 
-## 12. Terras' bijection: counting Collatz by relabeling (A153330)
+## 14. Terras' bijection: counting Collatz by relabeling (A153330)
 
 - *Statement (proven, Terras 1976):* for T(n) = n/2 (n even) or (3n + 1)/2 (n odd), the parity vector of the first k steps of n depends only on n mod 2^k. The map from residues mod 2^k to parity vectors of length k is a bijection.
 - *Bridge:* this is a count-preserving relabeling, exactly what the discrete-log paper demands of its gadgets ("parsimonious" encodings).
@@ -96,14 +108,14 @@ Each of these is **proven** and elementary, and holds whether or not the paper's
   - Those counts can be computed exactly by prefix pinning: fix one bit at a time and keep counts. That is the paper's way of turning counting into search.
 - *First step:* tabulate the A153330 quantity by residue class mod 2^k for k ≤ 20. See whether the density claim reduces to a parity-vector count, together with the 8k+4 / 8k+5 merge lemma of item 5.
 
-## 13. "Lean-verified" and conditional (a claim-kit lesson)
+## 15. "Lean-verified" and conditional (a claim-kit lesson)
 
 - *Observed:* the paper's AI disclosure says all its theorems and lemmas passed Lean verification, yet its main theorem assumes the outside contraction theorem.
 - *Lesson:* a kernel check of a conditional theorem certifies only the implication. Our checklist question "did we prove what the site states?" applies. In claim kits, name every hypothesis in the statement and in the pull-request text, as the Li page does with Hadamard summability.
 
-## 14. SAT-side angles (Black Swan Experiment 05)
+## 16. SAT-side angles (Black Swan Experiment 05)
 
-The SAT-side ideas are being explored in Black Swan, `experiments/05_counting_jewels/` (in progress on the session branch `claude/black-swan-repo-connect-eqsvs3`). Numbers measured so far, all **observed**:
+These ideas were explored in Black Swan's [Experiment 05](https://github.com/ShadowAlzazel/black-swan-jeweled-math/blob/main/experiments/05_counting_jewels/README.md), now on `main`. All numbers are **observed**:
 
 - *Count instead of search.* Give every clause the weight z: Z(z) = Σ_k N_k z^k, where N_k counts assignments that violate k clauses.
   - For `missed_sat_instance_35.cnf` (18 variables), N = 9, 94, 538, 2248, …. Contraction evaluated at 77 points on the unit circle, followed by interpolation, matches brute force exactly.
@@ -119,3 +131,23 @@ The SAT-side ideas are being explored in Black Swan, `experiments/05_counting_je
   - Tovey's occurrence splitting preserves the count but raises the elimination width from 13 to 56 (min-degree). A definitional extension keeps width 13 and count 9.
 - *Look-alike test,* our Davenport–Heilbronn rule applied to SAT. Planted 3-XOR-SAT with one equation per variable is solved instantly by Gaussian elimination. WalkSAT's median steps grow 180 → 3,948 → 12,384 at n = 20, 40, 60, while planted 3-SAT with the same 4n clauses needs 12 → 91 → 238.
 - *Positivity as a detector:* the paper's filter, Black Swan's boost 2(1 + cos a)² and item 8's 3 + 4 cos a + cos 2a are one move. A sum of non-negative terms is zero only if every term is.
+
+## 17. Weights from idempotents (a Gelfand–Graev lemma, checked)
+
+- *Checked:* Lemma 14.33 (idempotent weights are ≥ 0 and sum to 1) and Proposition 14.34 (squarefree labels have weight 1/Π(q^{d_i} − 1)) hold on GL₂(F_q) for q = 2, 3, 5, 7, against full character tables.
+- *Correction:* the proof's degree χ_{s,reg}(1) = [Γ:C(s)]_{g′} misses a Steinberg factor |C(s)|_g. It fails on labels (X − a)²; without the factor the weights sum to q/(q + 1).
+- *Proven, new:* with the factor, the weights sum to 1 for every N. The generating function telescopes to 1/(1 − t) by Euler's q-exponential identity. The uncorrected sums repeat in pairs and tend to 1/((p;p)_∞(−p;p)_∞²) with p = 1/q, by Euler's distinct-equals-odd partitions.
+- *Lean candidate:* the lemma itself is short once each weight is written as a squared norm. Write-up: [IDEMPOTENT_WEIGHTS.md](https://github.com/ShadowAlzazel/black-swan-jeweled-math/blob/main/docs/IDEMPOTENT_WEIGHTS.md).
+
+## 18. Where a landscape keeps its hint (Black Swan Experiment 07)
+
+- *Proven:* a 3-SAT clause's dip at a hidden solution splits over Walsh levels 1–3 as (−Σs, Σss, −sss)/8. The XOR look-alike's whole dip sits on level 3 under any positive clause weights.
+- *Proven, a golden surprise:* weighting clauses by q^t (t true literals) cancels the level-1 hint exactly when q² + q − 1 = 0, so q = 1/φ. Jia, Moore and Strain (2005) found this balance point; it hides solutions rather than revealing them.
+- *Observed:* Johnson's starts help only when level 1 carries a hint, and WalkSAT's difficulty orders by the lowest usable level (planted < two-hidden < golden-hidden < XOR).
+- *Proven:* the XOR energy polynomial is a signed weight enumerator of the equations' dependencies, an instance of the MacWilliams identity. Report: [Experiment 07](https://github.com/ShadowAlzazel/black-swan-jeweled-math/blob/main/experiments/07_fourier_levels/README.md).
+
+## 19. Roughness is a mean level (Black Swan Experiment 09)
+
+- *Proven:* on the cube {0,1}ⁿ the Walsh characters are the Laplacian's eigenvectors (eigenvalue 2|S|). So a function's Dirichlet energy over twice its variance is its mean Fourier level, which the Boolean-analysis literature calls total influence over variance.
+- *Proven:* for 3-CNF energies that mean is at most 3, with equality exactly on level 3. The XOR look-alike is the roughest 3-CNF landscape there is.
+- *Observed:* planted, golden-hidden and random 3-SAT all sit near 1.6–1.7, with very different difficulty. Equal roughness, different structure: the lesson of Experiment 09's crystals, which hold variance fixed while changing the pattern on rings, the hat and pinwheel graphs, and Legendre spheres. Report: [Experiment 09](https://github.com/ShadowAlzazel/black-swan-jeweled-math/blob/main/experiments/09_spectral_crystals/README.md).

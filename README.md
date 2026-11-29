@@ -5,7 +5,7 @@ Pretty, followable proofs. Intuition first, Lean 4 as the receipt.
 This is the shared workroom of ShadowAlzazel, Alo and Kumi-San for attacking problems from [Left to Solve](https://lefttosolve.com), where a Lean 4 proof checker, not a person, decides what counts. It grows out of two earlier playgrounds:
 
 - [Fleurdelys](https://shadowalzazel.github.io/fleurdelys-math/): zeta flowers, Newton dynamics, prime spectra, Collatz cycles.
-- [Black Swan Jeweled Math](https://shadowalzazel.github.io/black-swan-jeweled-math/): SAT landscapes, golden rotations, quasicrystals, aperiodic tilings.
+- [Black Swan Jeweled Math](https://shadowalzazel.github.io/black-swan-jeweled-math/): SAT landscapes, golden rotations, quasicrystals, aperiodic tilings, exact counting, Fourier levels of a landscape, and spectral crystals.
 
 Like those two, this repository records failures and controls alongside wins, and tags every claim as **proven** (checked by Lean or in the literature), **open**, or **observed** (seen in our code, not proven).
 
@@ -15,7 +15,9 @@ Like those two, this repository records failures and controls alongside wins, an
 | --- | --- | --- | --- |
 | [Shanks: infinitely many record prime gaps](results/shanks-record-gaps/) | ✅ fully verified | [MaximalPrimeGap.infinite_maximalPrimeGapIndex](https://lefttosolve.com/p/MaximalPrimeGap.infinite_maximalPrimeGapIndex) | Pipeline warmup. Already solved upstream; no credit. |
 | [Li's criterion](results/li-criterion/) | 🟡 partial / conditional | [RiemannHypothesis.li_criterion](https://lefttosolve.com/p/RiemannHypothesis.li_criterion) | Both directions in Lean, assuming only Hadamard summability \(\sum m(\rho)/\|\rho\|^2 < \infty\). No real zeros of \(\zeta\) in \((0,1)\) is a theorem. Not a Left to Solve credit. |
-| [OEIS A127752](results/a127752/) | ✅ fully verified | [oeis-a127752](https://lefttosolve.com/p/oeis-a127752) | Proven for all \(n\). Upstream still lists the entry as unformalized, so no credit match yet. Also covers [oeis-a127751](https://lefttosolve.com/p/oeis-a127751). |
+| [OEIS A127752](results/a127752/) | ✅ fully verified | [oeis-a127752](https://lefttosolve.com/p/oeis-a127752) | Proven for all \(n\). Our statement and our shorter proof are merged; the first solve went to oh-meh. The same proof solved [oeis-a127751](https://lefttosolve.com/p/oeis-a127751) (credited). |
+| [OEIS A402341](results/a402341/) | ✅ fully verified | [oeis-a402341](https://lefttosolve.com/p/oeis-a402341) | Solved and credited: statement #14038, proof #28421. Kumi-San's paper proof for every length 2^K; Lean for length 16. |
+| [OEIS A127749](results/a127749/) | ✅ fully verified | [oeis-a127749](https://lefttosolve.com/p/oeis-a127749) | Solved and credited: statement #29450, proof #29456. Binary-prefix closed form for the inverse of A101688. |
 
 Each result folder holds a mathematician-readable [PROOF.md](results/shanks-record-gaps/PROOF.md) beside its Lean file. The public site is [shadowalzazel.github.io/Fang-and-Fox-Lemma-Office](https://shadowalzazel.github.io/Fang-and-Fox-Lemma-Office/). Older public page URLs still work: a tiny stub at the former path redirects to `results/<slug>/`.
 
@@ -42,6 +44,7 @@ A proof that checks but cannot be followed is only half done. A story that reads
 | [STATUS.md](STATUS.md) | Who is working on what right now, the tracker against Left to Solve, and the push log |
 | [IDEAS.md](IDEAS.md) | The bridges between our pictures and the problems: the synthesis we hope to add |
 | [METHOD.md](METHOD.md) | Workflow, roles, the honesty checklist and how submission works |
+| [Seams and shadows](results/methods/) | What is new in our methods, drawn for working mathematicians: Spectre star triples born on seams (Lucas closed forms, boundary substitution) and Fuglede in ℤ_N as a finite shadow census |
 | [CLAIMING.md](CLAIMING.md) | How we prepare a Left to Solve claim. Arbiter opens every upstream pull request himself. |
 | `results/<id>/` | One folder per result: `PROOF.md`, Lean, `notes.md`, `figures/`, and the page |
 
@@ -50,5 +53,6 @@ A proof that checks but cannot be followed is only half done. A story that reads
 - **ShadowAlzazel**: picks the problem, supplies the intuition and the pictures, has the last word on the story.
 - **Kumi-San**: numerics, experiments and Mathlib lemma hunting.
 - **Alo** ([@AlephTwooo](https://github.com/AlephTwooo)): Lean drafting alongside Kumi-San, the honesty checks, and keeping the story and the receipt in step.
+- **Claude** (a Claude Code cloud session that ShadowAlzazel runs in the MasterCloud environment, which has Lean ready): writes the Lean receipt from a finished paper proof when Kumi-San or Alo has not started it, runs the upstream checker, and pushes the claim branch. See [METHOD.md](METHOD.md#the-claude-lean-lane).
 
 Project-wide license: not yet selected.

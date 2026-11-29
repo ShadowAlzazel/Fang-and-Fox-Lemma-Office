@@ -1,0 +1,32 @@
+{"N": 180, "pairs": 11401, "already_decided": 0}
+k=2: 122 shadows; decided 122; solver calls 137; 2s
+k=3: 211 shadows; decided 211; solver calls 257; 7s
+k=4: 3639 shadows; decided 3639; solver calls 5735; 339s
+k=9: 2739 shadows; decided 2739; solver calls 8364; 611s
+UNKNOWN 18 [3, 4, 9, 10, 30, 90] UNKNOWN UNKNOWN
+UNKNOWN 18 [3, 9, 10, 18, 30, 90] OPTIMAL UNKNOWN
+UNKNOWN 18 [2, 3, 9, 10, 18, 30, 90] OPTIMAL UNKNOWN
+UNKNOWN 18 [3, 6, 9, 10, 18, 30, 90] OPTIMAL UNKNOWN
+UNKNOWN 18 [3, 9, 10, 12, 18, 30, 90] OPTIMAL UNKNOWN
+UNKNOWN 18 [3, 9, 10, 15, 18, 30, 90] OPTIMAL UNKNOWN
+UNKNOWN 18 [3, 6, 9, 10, 20, 30, 90] OPTIMAL UNKNOWN
+UNKNOWN 18 [3, 9, 10, 18, 20, 30, 90] OPTIMAL UNKNOWN
+UNKNOWN 18 [3, 9, 10, 18, 30, 60, 90] OPTIMAL UNKNOWN
+UNKNOWN 18 [3, 9, 10, 20, 36, 60, 180] OPTIMAL UNKNOWN
+UNKNOWN 18 [2, 3, 9, 10, 12, 18, 30, 90] OPTIMAL UNKNOWN
+UNKNOWN 18 [3, 6, 9, 10, 12, 18, 30, 90] OPTIMAL UNKNOWN
+UNKNOWN 18 [2, 3, 9, 10, 15, 18, 30, 90] OPTIMAL UNKNOWN
+UNKNOWN 18 [3, 6, 9, 10, 15, 18, 30, 90] OPTIMAL UNKNOWN
+UNKNOWN 18 [3, 9, 10, 12, 15, 18, 30, 90] OPTIMAL UNKNOWN
+{"N": 180, "pairs": 11401, "already_decided": 9042}
+k=2: 122 shadows; decided 122; solver calls 0; 0s
+k=3: 211 shadows; decided 211; solver calls 0; 0s
+k=4: 3639 shadows; decided 3639; solver calls 0; 0s
+k=9: 2739 shadows; decided 2739; solver calls 0; 0s
+UNKNOWN 18 [3, 4, 9, 10, 30, 90] UNKNOWN UNKNOWN
+UNKNOWN 18 [3, 9, 10, 20, 36, 60, 180] OPTIMAL UNKNOWN
+UNKNOWN 18 [3, 4, 9, 10, 20, 36, 60, 180] OPTIMAL UNKNOWN
+UNKNOWN 18 [3, 9, 10, 12, 20, 36, 60, 180] OPTIMAL UNKNOWN
+k=18: 4660 shadows; decided 4656; solver calls 1694; 2339s
+k=27: 30 shadows; decided 30; solver calls 1720; 2340s
+INCOMPLETE {"N": 180, "shard": "3/4", "pairs": 11401, "decided": {"exact_infeasible": 4350, "relaxed_infeasible": 4847, "forced_divisor": 2200}, "undecided": 4, "seconds_this_run": 2340}

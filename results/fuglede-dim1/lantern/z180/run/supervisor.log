@@ -1,0 +1,17 @@
+2026-11-29T01:47:18Z supervisor started
+2026-11-29T02:23:19Z no clique run alive and no output: starting omega_ckpt (resumes from om_180.ckpt if present)
+2026-11-29T04:22:21Z supervisor (pairs) started: 45580 pairs
+2026-11-29T04:22:21Z pass 1: 4 shards x 1 worker, limit 120 s
+2026-11-29T05:27:34Z restarting with forced-divisor propagation (resume from journals)
+2026-11-29T05:27:34Z supervisor (pairs) started: 45580 pairs
+2026-11-29T05:27:34Z pass 1: 4 shards x 1 worker, limit 120 s
+2026-11-29T06:33:03Z supervisor C started (pooling the remaining pairs): {"pairs": 45580, "decided": {"exact_infeasible": 7179, "relaxed_infeasible": 20066, "forced_divisor": 16403}, "undecided": 1932, "of_which_unknown_so_far": 31, "candidates": 0}
+2026-11-29T06:33:03Z round 1: 1932 pairs, 4 shards x 1 workers, limit 120 s
+2026-11-29T07:35:00Z supervisor D started (pooling, big groups split across shards): {"pairs": 45580, "decided": {"exact_infeasible": 7198, "relaxed_infeasible": 20172, "forced_divisor": 17716}, "undecided": 494, "of_which_unknown_so_far": 57, "candidates": 0}
+2026-11-29T07:35:00Z round 1: 494 pairs, 4 shards x 1 workers, limit 120 s
+2026-11-29T08:33:26Z round 2: 62 pairs, 4 shards x 1 workers, limit 600 s
+2026-11-29T09:50:55Z supervisor E started (fiber lemma first; forced divisors get a third of the limit): {"pairs": 45580, "decided": {"exact_infeasible": 7221, "relaxed_infeasible": 20405, "fiber_lemma": 19, "forced_divisor": 17912}, "undecided": 23, "of_which_unknown_so_far": 23, "candidates": 0}
+2026-11-29T09:50:55Z round 1: 23 pairs, 4 shards x 1 workers, limit 900 s
+2026-11-29T10:52:33Z round 2: 5 pairs, 2 shards x 2 workers, limit 3600 s
+2026-11-29T11:37:47Z twisted-coset lemma (twist_lemma.py, validated by validate_twist.py) closes the last 5 pairs; final audit: {"pairs": 45580, "decided": {"exact_infeasible": 7221, "relaxed_infeasible": 20405, "fiber_lemma": 19, "forced_divisor": 17930, "twist_lemma": 5}, "undecided": 0, "of_which_unknown_so_far": 0, "candidates": 0}
+2026-11-29T11:42:08Z supervisor finished (census complete: 45,580 of 45,580 decided, 0 candidates)

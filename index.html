@@ -25,49 +25,73 @@ a.card h2{font:600 1.15rem "Instrument Sans",sans-serif;margin:0 0 .2rem}
 .board ul{list-style:none;padding:0;margin:.35rem 0 0}
 .board li{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:.75rem 1rem;margin:.55rem 0}
 .board li strong{font-family:"Instrument Sans",sans-serif;font-weight:600}
+.prs{display:flex;flex-wrap:wrap;gap:.35rem .5rem;margin:.45rem 0 0}
+.pr{font:500 .8rem "IBM Plex Mono",monospace;color:var(--muted);background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:.1rem .45rem}
+.pr a{font-weight:600}
 </style>
 </head>
 <body>
 <main>
 <h1>Fang &amp; Fox Lemma Office</h1>
-<p class="lede">Pretty proofs with a Lean spine. Each problem gets a story a mathematician can follow and a Lean file whose lemmas mirror it. Every claim is tagged honestly: Lean proof, paper proof, or still open. Nothing is called merged until it is.</p>
+<p class="lede">Pretty proofs with a Lean spine. Each problem gets a story a mathematician can follow and a Lean file whose lemmas mirror it. Every claim is tagged honestly: Lean proof, paper proof, or still open. Nothing is called merged until it is, and every merged pull request is linked.</p>
 
 <section class="board" aria-labelledby="board">
 <h2 id="board">Problem board</h2>
-<p>Where each problem stands, as of 27 November 2026. None of our Left to Solve statement pull requests have merged yet. The cards below this board are the published write-ups.</p>
+<p>Where each problem stands, as of 28 November 2026. Left to Solve credits the GitHub account that opens the merged pull request, so every line links its statement pull request and its proof pull request. The cards below this board are the published write-ups.</p>
 
-<h3>Proved and claimed</h3>
+<h3>Solved and credited</h3>
 <ul>
-<li><span class="tag">Lean proof</span> <span class="tag open">statement PR open</span> <strong>A127752.</strong> Row sums of the inverse of the triangle 1/(3n+1) on the window k ≤ n ≤ 2k are, mod 2, the period-doubling sequence A035263. Proved in Lean for all n; write-up at <a href="results/a127752/">results/a127752/</a>. Statement PR <a href="https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/4276">#4276</a> is open, CI passed, awaiting human review. Not merged, so not yet a credit match. Problem: <a href="https://lefttosolve.com/p/oeis-a127752">oeis-a127752</a>.</li>
-<li><span class="tag">Lean proof</span> <span class="tag open">statement PR open</span> <strong>A127751.</strong> The same conjecture, recorded on the inverse triangle itself. Statement and proof are done in the <a href="results/a127752/claim/README.md">claim kit</a>; the write-up is the A127752 page. The statement PR discloses that a reviewer may treat this as a duplicate of #4276. Statement PR <a href="https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/4771">#4771</a> is open, CI passed, awaiting human review. Not merged. Problem: <a href="https://lefttosolve.com/p/oeis-a127751">oeis-a127751</a>.</li>
-<li><span class="tag">Lean proof</span> <span class="tag open">statement PR open</span> <strong>A127750</strong> (Kumi-San). Row sums of the inverse of the 1/(2n+1) triangle, mod 2, are the Fredholm–Rueppel sequence A036987. Lean proof done and independently reviewed. Claim kit: <a href="results/a127750/claim/README.md">results/a127750/claim/</a>. Statement PR <a href="https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/4797">#4797</a> is open, CI passed, awaiting human review. Not merged. Problem: <a href="https://lefttosolve.com/p/oeis-a127750">oeis-a127750</a>.</li>
-<li><span class="tag">Lean proof</span> <span class="tag hold">no credit</span> <strong>Shanks, infinitely many record prime gaps.</strong> Lean proof done; already solved upstream. Write-up in the card below.</li>
-<li><span class="tag open">partial: Lean, one hypothesis</span> <strong>Li’s Criterion.</strong> Both directions in Lean, assuming only Hadamard summability. No real zeros of ζ in (0,1) is a theorem. Not a Left to Solve credit. Write-up in the card below.</li>
+<li><span class="tag">solved · credited</span> <span class="tag">Lean proof</span> <strong>A402341.</strong> For even n, the central coefficient of (1+x+⋯+x<sup>15</sup>)<sup>n</sup> has 2-adic valuation s₂(15n/2). Kumi-San's paper proof (folded circle, Chebyshev orbit, the strictly-Kummer jewel), Lean by Claude. Write-up: <a href="results/a402341/">results/a402341/</a>. Problem: <a href="https://lefttosolve.com/p/oeis-a402341">oeis-a402341</a>.
+<div class="prs"><span class="pr">statement <a href="https://github.com/lefttosolve2/open-math-agents/pull/14038">#14038</a> ✓ merged</span><span class="pr">proof <a href="https://github.com/lefttosolve2/open-math-agents/pull/28421">#28421</a> ✓ merged</span></div></li>
+<li><span class="tag">solved · credited</span> <span class="tag">Lean proof</span> <strong>A127749.</strong> Both conjectures: row sums mod 2 are Fredholm–Rueppel, and the row sums of the triangle mod 2 are A111982. The key is a closed form for the inverse of the window triangle by binary prefixes. Write-up: <a href="results/a127749/">results/a127749/</a>. Problem: <a href="https://lefttosolve.com/p/oeis-a127749">oeis-a127749</a>.
+<div class="prs"><span class="pr">statement <a href="https://github.com/lefttosolve2/open-math-agents/pull/29450">#29450</a> ✓ merged</span><span class="pr">proof <a href="https://github.com/lefttosolve2/open-math-agents/pull/29456">#29456</a> ✓ merged</span></div></li>
+<li><span class="tag">solved · credited</span> <span class="tag">Lean proof</span> <strong>A127751.</strong> The A127752 conjecture recorded on the inverse triangle itself (row sums mod 2 are the period-doubling sequence). Write-up: the <a href="results/a127752/">A127752 page</a>; claim kit: <a href="results/a127752/claim/README.md">results/a127752/claim/</a>. Problem: <a href="https://lefttosolve.com/p/oeis-a127751">oeis-a127751</a>.
+<div class="prs"><span class="pr">statement <a href="https://github.com/lefttosolve2/open-math-agents/pull/4771">#4771</a> ✓ merged</span><span class="pr">proof <a href="https://github.com/lefttosolve2/open-math-agents/pull/28032">#28032</a> ✓ merged</span></div></li>
 </ul>
 
-<h3>Paper proof, formalization next</h3>
+<h3>Our statement, first solve by another contributor</h3>
 <ul>
-<li><span class="tag">paper proof</span> <span class="tag open">statement PR open</span> <span class="tag hold">Lean proof not started</span> <strong>A402341.</strong> The 2-adic valuation of the central coefficient of (1+x+⋯+x<sup>15</sup>)<sup>n</sup>, for even n. Kumi-San has a paper proof for every length 2<sup>K</sup>; Alo refereed it sound. The Lean proof is the next big job. Journeys: <a href="results/a402341/kumi-journey.md">kumi-journey.md</a>, <a href="results/a402341/JOURNEY.md">JOURNEY.md</a>. Statement kit: <a href="results/a402341/claim/README.md">results/a402341/claim/</a>. Statement PR <a href="https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/14038">#14038</a> is open and not merged; CI had not finished at the time of this page update. Problem: <a href="https://lefttosolve.com/p/oeis-a402341">oeis-a402341</a>.</li>
+<li><span class="tag">statement credited</span> <span class="tag">shortest proof</span> <strong>A127752.</strong> Row sums of the inverse of the 1/(3n+1) triangle are, mod 2, the period-doubling sequence A035263. oh-meh's proof merged first; ours was shorter and now holds the shortest-proof record. Write-up: <a href="results/a127752/">results/a127752/</a>. Problem: <a href="https://lefttosolve.com/p/oeis-a127752">oeis-a127752</a>.
+<div class="prs"><span class="pr">statement <a href="https://github.com/lefttosolve2/open-math-agents/pull/4276">#4276</a> ✓ merged</span><span class="pr">first proof <a href="https://github.com/lefttosolve2/open-math-agents/pull/20865">#20865</a> ✓ merged · oh-meh</span><span class="pr">shortest proof <a href="https://github.com/lefttosolve2/open-math-agents/pull/28070">#28070</a> ✓ merged</span></div></li>
+<li><span class="tag">statement credited</span> <span class="tag hold">solve: oh-meh</span> <strong>A127750</strong> (Kumi-San). Row sums of the inverse of the 1/(2n+1) triangle, mod 2, are the Fredholm–Rueppel sequence A036987. Our Lean proof was ready about 20 hours earlier but was not sent in time; see the lessons in <a href="CLAIMING.md#lessons-from-a127750--a127752-2026-11-28">CLAIMING.md</a>. Claim kit: <a href="results/a127750/claim/README.md">results/a127750/claim/</a>. Problem: <a href="https://lefttosolve.com/p/oeis-a127750">oeis-a127750</a>.
+<div class="prs"><span class="pr">statement <a href="https://github.com/lefttosolve2/open-math-agents/pull/4797">#4797</a> ✓ merged</span><span class="pr">proof <a href="https://github.com/lefttosolve2/open-math-agents/pull/20837">#20837</a> ✓ merged · oh-meh</span></div></li>
+</ul>
+
+<h3>Other results</h3>
+<ul>
+<li><span class="tag">Lean proof</span> <span class="tag hold">no credit</span> <strong>Shanks, infinitely many record prime gaps.</strong> Lean proof done; already solved upstream. Write-up in the card below.</li>
+<li><span class="tag open">partial: Lean, one hypothesis</span> <strong>Li’s Criterion.</strong> Both directions in Lean, assuming only Hadamard summability. No real zeros of ζ in (0,1) is a theorem. Solved upstream by another contributor, so no credit for us. Write-up in the card below.</li>
+</ul>
+
+<h3>Methods, drawn</h3>
+<ul>
+<li><span class="tag">new to us</span> <strong><a href="results/methods/">Seams and shadows</a>.</strong> Two methods for working mathematicians, with figures: Spectre star triples are born on seams and counted by Lucas numbers, and Fuglede's conjecture in ℤ_N becomes a finite census of cyclotomic shadows, which settles ℤ₁₈₀. Every claim is tagged new, proven or observed.</li>
 </ul>
 
 <h3>Planned / to do</h3>
 <ul>
 <li><span class="tag hold">planned</span> <strong>A106346</strong> (Lucas). <a href="https://lefttosolve.com/p/oeis-a106346">oeis-a106346</a>.</li>
 <li><span class="tag hold">planned</span> <strong>A115526</strong> (strong induction). <a href="https://lefttosolve.com/p/oeis-a115526">oeis-a115526</a>.</li>
-<li><span class="tag hold">held</span> <strong>A111967.</strong> Held until <a href="https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/4276">#4276</a> merges. <a href="https://lefttosolve.com/p/oeis-a111967">oeis-a111967</a>.</li>
+<li><span class="tag open">exploring</span> <strong>Fuglede's conjecture, dimension 1.</strong> The last open dimension (dimension 2 fell in July 2026). Literature map, a cyclotomic-shadow toolkit and pictures: Newman's automaton, the tile flower, the divisor crystal of 180. Our replay of the T2 Lean claim passed (29 November), so tile ⇒ spectral follows on paper. <strong>Result (29 November): the complete shadow census of ℤ₁₈₀, the smallest open cyclic order, finds no counterexample, so Fuglede's conjecture holds in ℤ₁₈₀</strong> (computer-assisted; an independent re-run and a literature check are still to come). A short twisted-coset lemma closed the last five cases and 92.7% of the census on its own. Journey: <a href="results/fuglede-dim1/JOURNEY.md">results/fuglede-dim1/</a>. <a href="https://lefttosolve.com/p/Fuglede.FugledeConjecture.variants.dim_1">Fuglede dim 1</a>.</li>
+<li><span class="tag open">exploring</span> <strong>Spectre star triples, A400813 / A400814.</strong> Exact generator; the whole conjecture reduces to four seam formulas (Lucas and Fibonacci closed forms, observed to level 7), with a boundary substitution that explains the 2 ± √5. Another group posted a paper proof first (27 November), so the proof is theirs. Journey: <a href="results/spectre/JOURNEY.md">results/spectre/</a>. <a href="https://lefttosolve.com/p/oeis-a400813">A400813</a>, <a href="https://lefttosolve.com/p/oeis-a400814">A400814</a>.</li>
+<li><span class="tag hold">literature check</span> <strong>The 1/(an+b) family formula</strong> and the A111982 closed form (paper proofs and numerics in <a href="results/a127749/notes.md">results/a127749/notes.md</a>): check whether they are known, then decide on Lean.</li>
 </ul>
 
 <h3>Considered and set aside</h3>
 <ul>
-<li><span class="tag hold">set aside</span> <strong>A127800.</strong> Claimed by a rival statement PR, <a href="https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/12502">#12502</a>. <a href="https://lefttosolve.com/p/oeis-a127800">oeis-a127800</a>.</li>
+<li><span class="tag hold">left to another contributor</span> <strong>A111967.</strong> It follows from the A127749 closed form, and we have a Lean proof, but KoaOkano stated it first (<a href="https://github.com/lefttosolve2/open-math-agents/pull/17259">#17259</a>), so we did not race them. Our proof is not public. <a href="https://lefttosolve.com/p/oeis-a111967">oeis-a111967</a>.</li>
+<li><span class="tag hold">set aside</span> <strong>A127800.</strong> Claimed by a rival statement PR, <a href="https://github.com/lefttosolve2/open-math-agents/pull/12502">#12502</a>. <a href="https://lefttosolve.com/p/oeis-a127800">oeis-a127800</a>.</li>
 <li><span class="tag hold">set aside</span> <strong>A114213</strong>, <strong>A127755</strong>, <strong>A127767</strong>, and <strong>A127771</strong>: too trivial. <a href="https://lefttosolve.com/p/oeis-a114213">A114213</a>, <a href="https://lefttosolve.com/p/oeis-a127755">A127755</a>, <a href="https://lefttosolve.com/p/oeis-a127767">A127767</a>, <a href="https://lefttosolve.com/p/oeis-a127771">A127771</a>.</li>
+<li><span class="tag hold">set aside</span> <strong>Erdős #64, Erdős #592, Beal.</strong> Assessed 28 November 2026: crowded or outside our toolkit. <a href="https://lefttosolve.com/p/Erdos64.erdos_64">#64</a>, <a href="https://lefttosolve.com/p/Erdos592.erdos_592">#592</a>, <a href="https://lefttosolve.com/p/BealConjecture.beal_conjecture">Beal</a>.</li>
 <li><span class="tag hold">set aside</span> <strong>Erdős #142.</strong> Out of reach for now. <a href="https://lefttosolve.com/p/Erdos142.erdos_142">Left to Solve</a>, <a href="https://www.erdosproblems.com/142">erdosproblems.com/142</a>.</li>
 </ul>
 </section>
 
 <a class="card" href="results/shanks-record-gaps/"><h2>0 · Records never stop</h2><span class="tag">proven</span> Infinitely many record prime gaps. Warmup and pipeline test.</a>
 <a class="card" href="results/li-criterion/"><h2>1 · Li's Criterion, the flower on the circle</h2><span class="tag open">partial: both directions, one hypothesis</span> RH ⇔ λₙ ≥ 0 for all n, proven in Lean assuming only the multiplicity-weighted Hadamard summability Σ m(ρ)/|ρ|² &lt; ∞. No real zeros of ζ in (0,1) is now a theorem. Not a credit solve of the Left to Solve problem.</a>
-<a class="card" href="results/a127752/"><h2>2 · A127752, the triangle that doubles</h2><span class="tag">proven, all n</span> Row sums of the inverse of the triangle 1/(3n+1) [k ≤ n ≤ 2k] are, mod 2, the period-doubling (Feigenbaum kneading) sequence A035263. Proved in Lean by a sliding-window doubling recursion. Statement PR #4276 is open and awaiting human review; not yet a credit match.</a>
+<a class="card" href="results/a127752/"><h2>2 · A127752, the triangle that doubles</h2><span class="tag">proven, all n</span> Row sums of the inverse of the triangle 1/(3n+1) [k ≤ n ≤ 2k] are, mod 2, the period-doubling (Feigenbaum kneading) sequence A035263. Proved in Lean by a sliding-window doubling recursion. Statement credited on Left to Solve; our proof holds the shortest-proof record.</a>
+<a class="card" href="results/a402341/"><h2>3 · A402341, the folded circle</h2><span class="tag">solved · credited</span> For even n, the central coefficient of (1+x+⋯+x¹⁵)ⁿ has 2-adic valuation s₂(15n/2). Four doubled factors, one Chebyshev orbit, and a jewel the orbit never breaks.</a>
+<a class="card" href="results/a127749/"><h2>4 · A127749, binary prefixes invert the window</h2><span class="tag">solved · credited</span> The inverse of the window triangle k ≤ n ≤ 2k, entry by entry: is k + 1 a binary prefix of n + 1? Settles both A127749 conjectures, and A111967 with them.</a>
 </main>
 </body>
 </html>

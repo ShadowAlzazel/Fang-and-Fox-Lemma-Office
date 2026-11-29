@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seams and shadows · Fang &amp; Fox Lemma Office</title>
+<meta name="description" content="Two methods, drawn: Spectre star triples are born on seams, and their counts are Lucas numbers; Fuglede's conjecture in a cyclic group as a finite census of cyclotomic shadows.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+:root{--paper:#f5f6f9;--surface:#fff;--ink:#1b2230;--muted:#586275;--rule:#d8dde7;--petal:#cf5428;--line:#2563b8;--proven:#1d7f54;--proven-bg:#e3f3ea;--open:#a8681a;--open-bg:#f8ecd9;--s1:#2563b8;--s2:#cf5428;--s3:#00b894;--s4:#f2a600;
+--fd:"Instrument Sans","Helvetica Neue",Arial,sans-serif;--fb:"STIX Two Text",Cambria,Georgia,serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root{--paper:#10141c;--surface:#171d28;--ink:#e3e7ef;--muted:#9aa4b5;--rule:#29313f;--petal:#f0804f;--line:#73a9ee;--proven:#5fcf98;--proven-bg:#173226;--open:#e6b25c;--open-bg:#3a2c15;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.62 var(--fb);padding:0 16px}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 0 5rem}a{color:var(--line)}
+.crumb{font:600 .8rem var(--fd);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:700 clamp(2rem,5vw,2.9rem)/1.1 var(--fd);margin:.4rem 0 .6rem}h2{font:600 1.35rem var(--fd);margin:2.6rem 0 .6rem;border-top:1px solid var(--rule);padding-top:1.6rem}
+.tag{display:inline-block;font:600 .78rem var(--fd);padding:.15rem .6rem;border-radius:99px;background:var(--proven-bg);color:var(--proven);margin-right:.4rem}.tag.open{background:var(--open-bg);color:var(--open)}
+.lede{font-size:1.25rem;color:var(--muted)}
+figure{margin:1.8rem -1rem;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:1rem}figure svg{width:100%;height:auto}figcaption{font:.9rem/1.45 var(--fd);color:var(--muted);margin-top:.5rem}
+.step{background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--petal);border-radius:10px;padding:1rem 1.2rem;margin:1.2rem 0}
+.step h3{font:600 1.05rem var(--fd);margin:0 0 .3rem}.step code,.nmref{font:.85rem var(--fm);color:var(--line)}
+.warn{background:var(--open-bg);border:1px solid var(--rule);border-left:4px solid var(--open);border-radius:10px;padding:1rem 1.2rem;margin:1.2rem 0}.warn h3{font:600 1.05rem var(--fd);margin:0 0 .3rem;color:var(--open)}.warn p{margin:.4rem 0}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1rem;overflow-x:auto;font:.8rem/1.5 var(--fm)}.nm{color:var(--petal);font-weight:500}
+.synth{background:var(--proven-bg);border:1px solid var(--rule);border-left:4px solid var(--proven);border-radius:10px;padding:1rem 1.2rem;margin:1.2rem 0}.synth h3{font:600 1.05rem var(--fd);margin:0 0 .3rem;color:var(--proven)}.synth p{margin:.4rem 0}
+.legend{font:.85rem var(--fd);color:var(--muted);display:flex;gap:1.2rem;flex-wrap:wrap;margin:.2rem 0 .4rem}.legend>span{display:inline-flex;align-items:center;gap:.4rem}.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.check li{margin:.2rem 0}footer{font:.85rem var(--fd);color:var(--muted);margin-top:3rem}
+.katex{position:relative}.katex-display{overflow-x:auto;overflow-y:hidden;padding:.15rem 0}
+code{overflow-wrap:anywhere}
+
+.tag.new{background:color-mix(in srgb,var(--line) 14%,transparent);color:var(--line)}
+table{border-collapse:collapse;width:100%;font:.92rem/1.4 var(--fd);margin:1rem 0}th,td{border-bottom:1px solid var(--rule);padding:.45rem .5rem;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-family:var(--fm);font-size:.85rem}.tablewrap{overflow-x:auto}
+.ok{color:var(--proven);font-weight:600}
+.panels{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-start;justify-content:center}.panels>svg{flex:1 1 300px;max-width:100%}.panels.three>svg{flex:1 1 200px;max-width:330px}
+th.num{font-family:var(--fd);font-size:.85rem}
+</style></head><body><main>
+<div class="crumb"><a href="../../">Fang &amp; Fox Lemma Office</a> · Methods</div>
+<h1>Seams and shadows</h1>
+<p><span class="tag new">new to us</span><span class="tag">proven</span><span class="tag open">observed</span> tags mark every claim below.</p>
+<p class="lede">Two methods from our November 2026 sessions, drawn for working mathematicians. One turns a two-dimensional tiling count into one-dimensional boundary data. The other turns Fuglede's conjecture in a cyclic group into a finite census. Both came from asking where the hard part of a count actually lives.</p>
+
+<div class="synth"><h3>What is new here, as far as we know</h3>
+<p>We searched the OEIS entries, arXiv abstracts and GitHub on 28–29 November 2026. That is not a full literature search.</p>
+<ul>
+<li><b>Spectre.</b> Star triples in the Spectre tiling are born on seams. Their seam counts are four closed forms in Fibonacci and Lucas numbers, which give the conjectured recurrences of A400813 and A400814 by pure algebra. The supertile boundary follows a four-letter substitution whose eigenvalues explain the \(2\pm\sqrt5\) in those recurrences.</li>
+<li><b>Fuglede.</b> In \(\mathbb Z_N\), spectrality and tiling both depend only on a set's size and its cyclotomic shadow. So the conjecture in \(\mathbb Z_N\) is a finite census over \(2^{d(N)-1}\) shadows. Where it is proven, every shadow that could break it (2,022 checked) dies in one of three simple ways, and a short fiber lemma explains the hardest ones. In \(\mathbb Z_{180}\), the smallest open order, the census finds no counterexample (computer-assisted): all 45,580 cases die, and one twisted coset count kills 92.7% of them in seconds.</li>
+</ul></div>
+
+<h2>I. Star triples are born on seams</h2>
+<p>The Spectre is the chiral aperiodic monotile of Smith, Myers, Kaplan and Goodman-Strauss. A <em>star triple</em> is three tiles related by a rotation through 120° about a common boundary point. Horvat's OEIS entries <a href="https://oeis.org/A400813">A400813</a> and <a href="https://oeis.org/A400814">A400814</a> count the two kinds, major and minor, in the level-\(n\) supertile. They conjecture the order-5 recurrence \(a(n)=13a(n-1)-44a(n-2)+28a(n-3)+5a(n-4)-a(n-5)\), found empirically.</p>
+
+<!--fig:seams-->
+<figure>
+<div class="legend"><span><i class="sw" style="background:var(--s2)"></i><span>major star triple</span></span><span><i class="sw" style="background:var(--s1)"></i><span>minor star triple</span></span><span><span>large dot: born on an ink seam (level 4) · small dot: born one level earlier</span></span></div>
+{{FIG_SEAMS}}
+<figcaption>The level-4 supertile, 4401 tiles in exact \(\mathbb Z[\zeta_{12}]\) arithmetic. The 8 children are shaded, with ink outlines; the 63 grandchildren have thin outlines. Every star triple sits on a seam: 94 major and 57 minor on the ink seams between children, 142 and 79 on older seams inside them. Totals 236 and 136 match the OEIS terms.</figcaption>
+</figure>
+
+<div class="step"><h3>Step 1: sort every triple by its birth level <span class="tag">proven</span></h3>
+<p>A triple's birth level is the smallest level at which one supertile contains all three of its tiles. At that level its tiles lie in different children. A level-\(n\) supertile \(S_n\) has 7 non-Mystic children and 1 Mystic child \(G_{n-1}\); \(G_n\) has 6 and 1. So</p>
+$$N^S_n=7N^S_{n-1}+N^G_{n-1}+s_n,\qquad N^G_n=6N^S_{n-1}+N^G_{n-1}+g_n,$$
+<p>where \(s_n,g_n\) count the triples whose tiles are not all in one child. The child matrix \(\begin{pmatrix}7&1\\6&1\end{pmatrix}\) has characteristic polynomial \(x^2-8x+1\), with roots \(4\pm\sqrt{15}\): that is the area part of the recurrence.</p></div>
+
+<div class="step"><h3>Step 2: the seams are Lucas numbers <span class="tag new">new to us</span> <span class="tag open">observed, k = 3–7</span></h3>
+<p>At levels 3 to 7 (up to 2.1 million tiles), every seam triple straddles exactly two children, never three. Its counts fit four closed forms. In each, three constants were fitted at \(k=3,4,5\) and then checked at \(k=6\) and \(k=7\). With \(F\) the Fibonacci and \(L\) the Lucas numbers:</p>
+<div class="tablewrap"><table>
+<tr><th>seam count</th><th>closed form</th><th class="num">k = 3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th><th class="num">7</th></tr>
+<tr><td>\(s_k\), major</td><td>\(\tfrac12\big(L(3k-1)-11\big)\)</td><td class="num">18</td><td class="num">94</td><td class="num">416</td><td class="num">1780</td><td class="num">7558</td></tr>
+<tr><td>\(g_k\), major</td><td>\(F(3k-1)-5\)</td><td class="num">16</td><td class="num">84</td><td class="num">372</td><td class="num">1592</td><td class="num">6760</td></tr>
+<tr><td>\(s_k\), minor</td><td>\(\tfrac12\big(3F(3k+1)-4F(3k)-9\big)\)</td><td class="num">10</td><td class="num">57</td><td class="num">256</td><td class="num">1099</td><td class="num">4670</td></tr>
+<tr><td>\(g_k\), minor</td><td>\(F(3k-2)-4\)</td><td class="num">9</td><td class="num">51</td><td class="num">229</td><td class="num">983</td><td class="num">4177</td></tr>
+</table></div>
+<p>All 20 counts are exact matches. Fed into Step 1, the four forms reproduce every listed OEIS term of both sequences (n ≤ 11). They also give the conjectured generating functions, with denominator</p>
+$$(1-x)\,(1-8x+x^2)\,(1-4x-x^2):\qquad \text{constants}\times\text{area}\times\text{boundary}.$$
+<p>The last step is algebra <span class="tag">proven</span>; we also checked it exactly to \(n=39\).</p></div>
+
+<!--fig:subst-->
+<figure>
+<div class="legend"><span><i class="sw" style="background:var(--s1)"></i><span>arc a</span></span><span><i class="sw" style="background:var(--s2)"></i><span>arc b</span></span><span><i class="sw" style="background:var(--s3)"></i><span>arc c</span></span><span><i class="sw" style="background:var(--s4)"></i><span>arc d</span></span></div>
+{{FIG_SUBST}}
+<figcaption>Why \(2+\sqrt5\). The four quad points cut a supertile's boundary into arcs a, b, c, d (left: \(S_2\)). One level up (right: \(S_3\)), each arc is a chain of <em>whole</em> child arcs, coloured and lettered by type. Different scales.</figcaption>
+</figure>
+
+<div class="step"><h3>Step 3: the boundary is a one-dimensional substitution <span class="tag new">new to us</span> <span class="tag open">observed, levels 2–6</span></h3>
+<p>The rule \(a\to bcb,\ b\to abc,\ c\to bcbabcb,\ d\to adc\) holds unchanged at levels 2 to 5. On \((a,b,c)\) it has matrix \(\left(\begin{smallmatrix}0&2&1\\1&1&1\\1&4&2\end{smallmatrix}\right)\) and characteristic polynomial \((x+1)(x^2-4x-1)\); \(d\) adds the eigenvalue 1. So the arc lengths are Fibonacci and Lucas numbers, checked at levels 0–6: \(|a|=|b|=F(3k+3)\), \(|c|=L(3k+3)\), \(|d|=F(3k+3)+4\).</p>
+<p>Tiles multiply by \(4+\sqrt{15}\) per level while boundaries multiply by \(2+\sqrt5\). The limiting boundary is a fractal curve of growth-rate dimension \(2\log(2+\sqrt5)/\log(4+\sqrt{15})\approx1.40\). The \(-1\) is the period-2 wobble visible in single seams: the seam between children 1 and 3 carries \(F(3k-5)-[k\text{ even}]\) major triples.</p></div>
+
+<div class="warn"><h3>Not a proof by itself, and the full proof is someone else's</h3>
+<p>Internal seams do not run from quad point to quad point. They start and end at triple points inside arcs, at offsets like \(F(3k+1)\pm2\). To prove the four seam formulas for every \(k\), one needs an edge labelling whose pieces glue whole to whole, such as Smith et al.'s marked hexagons.</p>
+<p>A complete computer-assisted proof of the recurrences along those lines was posted first by <a href="https://github.com/kolinhuang0427/open-math-results/blob/main/targets/oeis-A400812/PROOF.md">kolinhuang0427</a> on 27 November 2026 (a 143-state transfer matrix). What we add is the explicit seam formulas and the boundary picture: the shortest path we know from the tiling to the \(\sqrt5\). Horvat's tables, cited by the OEIS, may contain equivalent growth rules; we have not read them.</p></div>
+
+<h2>II. Fuglede, one cyclic group at a time</h2>
+<p>Fuglede's conjecture says a set tiles by translations exactly when it has an orthogonal basis of exponentials. It is false in dimension 3 and up, claimed false in dimension 2 (July 2026), and open on the line. On the line it reduces to every cyclic group \(\mathbb Z_N\) (Dutkay–Lai, with rational spectra). It is known for many shapes of \(N\). By our reading of the literature, the smallest open order is \(N=180=2^2\cdot3^2\cdot5\).</p>
+
+<!--fig:shadow-->
+<figure>
+<div class="legend"><span><i class="sw" style="background:var(--s2)"></i><span>the set A</span></span><span><i class="sw" style="background:var(--s3)"></i><span>its shadow</span></span><span><i class="sw" style="background:var(--s1)"></i><span>a largest clique: a spectrum</span></span></div>
+{{FIG_SHADOW}}
+<figcaption>The objects, on a toy example. The <em>shadow</em> of \(A\subseteq\mathbb Z_N\) is the set of divisors \(d>1\) of \(N\) with \(\Phi_d\) dividing the mask \(A(X)=\sum_{a\in A}X^a\). The shadow graph joins \(x,y\) when the order of \(x-y\) lies in the shadow. Here its largest clique \(\{0,4,8\}\) has \(3=|A|\) vertices, so \(A\) is spectral. \(\Phi_3(1)=3=|A|\) is (T1), so \(A\) also tiles: \(A\oplus\{0,3,6,9\}=\mathbb Z_{12}\).</figcaption>
+</figure>
+
+<div class="step"><h3>Step 1: both sides depend only on (|A|, shadow) <span class="tag">proven</span></h3>
+<p><b>Spectral.</b> A spectrum of \(A\) is exactly a clique of the shadow graph \(G_{S_A}\) with \(|A|\) vertices. No clique can be bigger: the exponentials indexed by a clique are pairwise orthogonal nonzero vectors in \(\mathbb C^{A}\). Hence \(A\) is spectral \(\iff \omega(G_{S_A})=|A|\). (The clique form is classical; the point is to use it as the <em>only</em> thing to check.)</p>
+<p><b>Tiling.</b> Coven–Meyerowitz's (T1) reads \(|A|=\prod_{p^j\in S_A}p\). (T2) says products of prime powers from distinct primes in \(S_A\) are again in \(S_A\). Together they imply tiling. In \(\mathbb Z_{180}\) the converse holds too: (T1) holds for every tile, and every tile has (T2) by Łaba–Londner's theorem for period \((2\cdot3\cdot5)^2=900\).</p></div>
+
+<div class="step"><h3>Step 2: a finite census <span class="tag new">new to us</span></h3>
+<p>Fuglede in \(\mathbb Z_N\) becomes a statement about the \(2^{d(N)-1}\) possible shadows (131,072 for \(N=180\)):</p>
+<ol>
+<li>compute the clique number \(\omega_S\) of every shadow graph;</li>
+<li>call \(S\) <em>suspicious</em> if \((\omega_S,S)\) fails (T1) or (T2);</li>
+<li>decide exactly whether some set has size \(\omega_S\) and shadow exactly \(S\). That is a 0/1 integer model with one linear equation per coordinate of \(A(X)\bmod\Phi_d\).</li>
+</ol>
+<p>A realized suspicious shadow is a spectral set that does not tile: a counterexample on the line. If there is none, the conjecture holds in \(\mathbb Z_N\). The pipeline passed brute force over every subset of \(\mathbb Z_{12},\dots,\mathbb Z_{20}\), negative controls where Fuglede is proven, a positive control, and second implementations.</p></div>
+
+<!--fig:mech-->
+<figure>
+<div class="legend"><span><i class="sw" style="background:var(--s1)"></i><span>no set of that size exists</span></span><span><i class="sw" style="background:var(--s2)"></i><span>a missing prime power is forced (repairs T1)</span></span><span><i class="sw" style="background:var(--s3)"></i><span>a missing T2 product is forced (repairs T2)</span></span></div>
+{{FIG_MECH}}
+<figcaption>Every suspicious shadow that passes the divisibility test, by how it dies. "Forced" means every set of size \(\omega_S\) vanishing on \(S\) also vanishes at that extra divisor, so its true shadow is not \(S\). Every case is one of the three kinds. In \(\mathbb Z_{90}\), 8 of the forced prime powers needed the fiber lemma below, because the solver alone timed out.</figcaption>
+<div class="tablewrap"><table>
+<tr><th>order</th><th class="num">checked</th><th class="num">no set of that size</th><th class="num">forced prime power</th><th class="num">forced T2 product</th><th class="num">realized</th></tr>
+{{MECH_TABLE}}
+</table></div>
+</figure>
+
+<div class="step"><h3>Step 3: three ways to die <span class="tag new">new to us</span> <span class="tag open">observed</span></h3>
+<p>The smallest instance of each, in \(\mathbb Z_{36}\):</p>
+<ul>
+<li><b>No set of that size.</b> \(S=\{12,18\}\), \(\omega_S=2\). A pair \(\{0,a\}\) would need \(a\equiv6\pmod{12}\), so \(a\) even, and \(a\equiv9\pmod{18}\), so \(a\) odd.</li>
+<li><b>A forced prime power.</b> \(S=\{6\}\), \(\omega_S=2\), but (T1) wants size 1. Any pair with \(\Phi_6\mid1+X^a\) has \(a\equiv3\pmod6\), so \(a\) is odd and \(\Phi_2\) divides too. The true shadow is \(\{2,6\}\), where (T1) holds.</li>
+<li><b>A forced T2 product.</b> \(S=\{2,3,18\}\), \(\omega_S=6=2\cdot3\), so (T1) holds but (T2) wants 6. Every 6-element set with \(\Phi_2\Phi_3\Phi_{18}\mid A(X)\) also has \(\Phi_6\mid A(X)\).</li>
+</ul>
+<p>So at the spectral size, a shadow completes itself into (T1)/(T2) shape, one divisor at a time. A human proof of the spectral ⇒ tile half for a given \(N\) would handle these mechanisms by lemma. The census hands over exactly the case list.</p></div>
+
+<div class="step"><h3>Step 4: a fiber lemma explains the near misses <span class="tag new">our use</span> <span class="tag">proven</span></h3>
+<p>Write \(N=p^aM\) with \(p\nmid M\). Suppose \(p^j\) is missing from the shadow of \(A\), but \(p^j d'\) is in it for every divisor \(d'>1\) of \(M\). Then \(|A|\ge M\).</p>
+<p><i>Proof.</i> For a character \(\varepsilon\) of order \(p^j\) of \(\mathbb Z_{p^a}\), the function \(h(x)=\sum_r\varepsilon(r)\,1_A(r,x)\) on \(\mathbb Z_M\) has zero Fourier transform at every nontrivial character, so it is constant. Since \(p^j\) is missing, that constant is nonzero, so every fiber \(\{(r,x)\}\) meets \(A\).</p>
+<p>If only some \(p^jd'\) are present, averaging \(h\) over the cosets of a small subgroup still gives a bound.</p>
+<p>The hardest near misses are exactly this. In \(\mathbb Z_{90}\), a 30-element set whose shadow contains 6, 10, 18, 30 and 90 but not 2 would need at least 45 elements. Fibering arguments like this are standard (Coven–Meyerowitz, Łaba–Londner); what is ours is using the lemma as a filter inside the census. In \(\mathbb Z_{180}\) it closed 19 of the last 42 hard cases instantly. We checked that its bound never exceeds the true size on any realized shadow of \(\mathbb Z_{12}\), \(\mathbb Z_{18}\) and \(\mathbb Z_{20}\).</p></div>
+
+<div class="step"><h3>Step 5: one twisted count closes most of the census <span class="tag new">our use</span> <span class="tag">proven</span></h3>
+<p>The fiber lemma is the simplest case of a counting argument that goes much further. Fix a frequency \(\xi_0\) whose order \(d\) is missing from the shadow \(S\), and a subgroup \(H=m\mathbb Z_N\). Sum \(1_A\) over each coset of \(H\), twisted by the character of \(\xi_0\):</p>
+$$T(a)=\sum_{x\in a+H}1_A(x)\,e^{-2\pi i x\xi_0/N}.$$
+<p>These sums see only the Fourier coefficients of \(1_A\) at \(\xi_0+H^\perp\), and most of those vanish, because their orders lie in \(S\). Let \(\Sigma\) be the \(\eta\in H^\perp\) whose \(\xi_0+\eta\) has order outside \(S\), let \(g=\gcd(N,\Sigma)\), and let \(K=(N/g)\mathbb Z_N\). Then \(T\) is constant on each coset of \(K\), and the \(T(a)\) add up to \(\widehat{1_A}(\xi_0)\neq0\). So on some coset of \(K\), all \(q=|K|/|H|\) cosets of \(H\) have the same nonzero twisted sum, and every one of them meets \(A\).</p>
+<p>When every divisor \(e>1\) of \(N/g\) is in \(S\), \(A\) has exactly \(k|K|/N\) points in each coset of \(K\), and two things follow:</p>
+<ul>
+<li><b>Counting.</b> \(k|K|/N\ge q\), that is, \(|A|\ge m\).</li>
+<li><b>Congruence.</b> If \(d=p^j\), a sum of \(p\)-power roots of unity is congruent to its number of terms modulo \(1-\zeta\). So the \(q\) counts in that coset agree mod \(p\), each is at least 1, and they add up to \(k|K|/N\).</li>
+</ul>
+<p>With \(\Sigma=\{0\}\) this is the fiber lemma. Fibering and congruences modulo \(1-\zeta\) are standard tools; the packaging as a census filter is ours.</p></div>
+
+<!--fig:twist-->
+<figure>
+<div class="legend"><span><i class="sw" style="background:var(--s1)"></i><span>cosets of H that must meet A</span></span></div>
+{{FIG_TWIST}}
+<figcaption>Two of the last five cases of \(\mathbb Z_{180}\), which the solver had not decided in 900 s each. <b>Left</b> (counting): \(d=4\), \(H=45\mathbb Z\). The order-4 twisted sum over a fiber \(j+45\mathbb Z\) depends only on \(j \bmod 3\), since the other coefficients it sees have orders 20, 36, 60 and 180, which are in \(S\). The three values add up to \(A(i)\neq0\), because 4 is not in \(S\). <b>Right</b> (congruence): \(d=2\), \(H=15\mathbb Z\). The signed count is the same in all 15 cosets, since the orders 6, 10 and 30 are in \(S\). In polynomial form: \(A(-X)\) vanishes at every 15th root of unity except 1, so \(15\mid A(-1)\). Also \(A(-1)\equiv|A|=20 \pmod 2\) and \(|A(-1)|\le 20\), so \(A(-1)=0\), and 2 is in the shadow after all.</figcaption>
+</figure>
+
+<p>Run alone, the lemma closes 42,231 of the 45,580 cases of \(\mathbb Z_{180}\) in under 3 seconds. Wherever the solver had also decided a case, it agrees. We tested it for soundness. It excludes none of the 1,889 realized (shadow, size) pairs found by enumerating every subset of \(\mathbb Z_{12},\dots,\mathbb Z_{36}\) exactly. It excludes none of 16,000 structured sets up to \(\mathbb Z_{180}\) either. It does have teeth: on \(\mathbb Z_{36}\) it forbids 3,123 (shadow, size) pairs, where the fiber bound forbids 257.</p>
+
+<!--fig:cover-->
+<figure>
+<div class="legend"><span><i class="sw" style="background:var(--s1)"></i><span>the twisted-coset lemma closes it too</span></span><span><i class="sw" style="background:var(--muted);opacity:.45"></i><span>only the solver decides it</span></span></div>
+{{FIG_COVER}}
+<figcaption>Every case of the \(\mathbb Z_{180}\) census, grouped by how it was decided, and whether the lemma alone also closes it. The solver's three verdicts (no set of that size, a forced divisor, an infeasible exact model) come from CP-SAT. On the cases both decide, the two methods are independent and agree. The 3,349 grey cases rest on the solver alone.</figcaption>
+<div class="tablewrap"><table>
+<tr><th>decided by</th><th class="num">pairs</th><th class="num">lemma also closes</th><th class="num">solver only</th></tr>
+{{COVER_TABLE}}
+</table></div>
+</figure>
+
+<div class="synth"><h3>Result, 29 November 2026: no counterexample in \(\mathbb Z_{180}\)</h3>
+<p>All 45,580 (shadow, size) cases of \(\mathbb Z_{180}\) die; none is realized. So every spectral subset of \(\mathbb Z_{180}\) tiles, and with Step 1, <b>Fuglede's conjecture holds in \(\mathbb Z_{180}\)</b>, in both directions. It rests on refereed theorems (Coven–Meyerowitz, Łaba, Łaba–Londner) and on our computation: 45,556 solver verdicts, 42,207 of them confirmed independently by the lemma, and 24 decided by the lemmas alone.</p>
+<p>It is computer-assisted and not refereed, it is not in Lean, and it does not settle the line, which needs every \(N\). Before we call it new, it needs an independent re-run of the 3,349 cases that rest on the solver alone and of the clique-number stage, plus a literature check. Details are in the <a href="../fuglede-dim1/JOURNEY.md">Fuglede journey</a> (§6, the result).</p></div>
+
+<h2>What is new, and what is not</h2>
+<div class="tablewrap"><table>
+<tr><th>claim</th><th>status</th><th>source</th></tr>
+<tr><td>Star triples are born on seams between exactly two children</td><td><span class="tag open">observed</span> levels 3–7</td><td>ours</td></tr>
+<tr><td>The four seam closed forms (Lucas and Fibonacci)</td><td><span class="tag new">new to us</span><span class="tag open">observed</span> k = 3–7</td><td>ours</td></tr>
+<tr><td>Seam forms + child recursion ⇒ the A400813/A400814 conjectures</td><td><span class="tag">proven</span> algebra</td><td>ours</td></tr>
+<tr><td>Boundary substitution a → bcb, b → abc, c → bcbabcb, d → adc; Fibonacci/Lucas arc lengths</td><td><span class="tag new">new to us</span><span class="tag open">observed</span></td><td>ours</td></tr>
+<tr><td>The A400812–A400814 recurrences, proved</td><td>claimed, audited by its authors</td><td>kolinhuang0427, 27 Nov 2026</td></tr>
+<tr><td>Spectral ⇔ \(\omega(G_{S_A})=|A|\) in \(\mathbb Z_N\)</td><td><span class="tag">proven</span> classical</td><td>clique form of spectra; linear algebra</td></tr>
+<tr><td>Tile ⇔ (T1) ∧ (T2) in \(\mathbb Z_{180}\)</td><td><span class="tag">proven</span></td><td>Coven–Meyerowitz 1999; Łaba–Londner 2023</td></tr>
+<tr><td>Fuglede in \(\mathbb Z_N\) as a census of \(2^{d(N)-1}\) shadows</td><td><span class="tag new">new to us</span> method</td><td>ours</td></tr>
+<tr><td>Suspicious shadows die by size, a forced prime power or a forced T2 product (all 2,022 in ℤ₃₆–ℤ₉₀; 8 of the forcings use the fiber lemma)</td><td><span class="tag new">new to us</span><span class="tag open">observed</span> ℤ₃₆–ℤ₉₀</td><td>ours</td></tr><tr><td>Fiber lemma: \(p^j\) missing but every \(p^jd\) present ⇒ \(|A|\ge M\); used as a census filter</td><td><span class="tag">proven</span> (standard fibering; our use)</td><td>Coven–Meyerowitz, Łaba–Londner style</td></tr>
+<tr><td>Twisted-coset lemma: counting and a congruence mod \(p\); closes 92.7% of the \(\mathbb Z_{180}\) census</td><td><span class="tag">proven</span> (standard tools; our packaging and use)</td><td>ours; fibering as in Coven–Meyerowitz, Łaba–Londner</td></tr>
+<tr><td>Fuglede in \(\mathbb Z_{180}\): no counterexample among 45,580 cases</td><td><span class="tag new">new to us</span><span class="tag open">computer-assisted</span> re-run and literature check pending</td><td>ours</td></tr>
+</table></div>
+
+<h2>Reproduce</h2>
+<p>Spectre: <code>results/spectre/lantern/</code> (<code>spectre_exact.py</code>, <code>seams_fast.py</code>, <code>arc_rules.py</code>, <code>seam_formulas.py</code>). Fuglede: <code>results/fuglede-dim1/lantern/z180/</code> (the census, its controls and its run scripts; <code>run/</code> holds the run data, <code>remaining.py</code> re-audits it, <code>twist_lemma.py</code> is the lemma and <code>validate_twist.py</code> its soundness test). This page: <code>python3 build.py</code> in <code>results/methods/</code>.</p>
+<footer>Fang &amp; Fox Lemma Office · written by Claude (Fleurdelys session) for Arbiter · 29 November 2026</footer>
+</main></body></html>
