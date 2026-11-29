@@ -10,18 +10,21 @@
 #include <string.h>
 #include <omp.h>
 #include <unistd.h>
-#define MAXN 256
-#define W 4
+#ifndef W
+#define W 4            /* bitset words: N <= 64*W (W=4: N <= 256; W=12: N <= 768) */
+#endif
+#define MAXN (64 * W)
 typedef struct { uint64_t w[W]; } bs;
 static int N, nd, divs[64], ordidx[MAXN];
-static unsigned char dd[MAXN][MAXN];
+static unsigned char dd[MAXN][MAXN];  /* order index of a - b */
 
 static int gcd(int a, int b) { while (b) { int t = a % b; a = b; b = t; } return a; }
 static inline int empty(const bs *a) { for (int i = 0; i < W; i++) if (a->w[i]) return 0; return 1; }
 static inline int first(const bs *a) { for (int i = 0; i < W; i++) if (a->w[i]) return i * 64 + __builtin_ctzll(a->w[i]); return -1; }
 static inline void clr(bs *a, int v) { a->w[v >> 6] &= ~(1ULL << (v & 63)); }
 static inline void set(bs *a, int v) { a->w[v >> 6] |= 1ULL << (v & 63); }
-static void expand(bs P, int size, const bs *adj, int *best) {
+static void expand(bs P, int size, const bs *adj, int *best, int ub) {
+    if (*best >= ub) return;
     int order[MAXN], color[MAXN], cnt = 0, k = 0;
     bs U = P;
     while (!empty(&U)) {
@@ -39,12 +42,14 @@ static void expand(bs P, int size, const bs *adj, int *best) {
         int v = order[i];
         bs NP; for (int j = 0; j < W; j++) NP.w[j] = P.w[j] & adj[v].w[j];
         if (empty(&NP)) { if (size + 1 > *best) *best = size + 1; }
-        else expand(NP, size + 1, adj, best);
+        else expand(NP, size + 1, adj, best, ub);
+        if (*best >= ub) return;
         clr(&P, v);
     }
 }
 int main(int argc, char **argv) {
     N = atoi(argv[1]);
+    if (N < 2 || N > MAXN) { fprintf(stderr, "N must be in [2, %d]; rebuild with -DW=<words>\n", MAXN); return 1; }
     nd = 0;
     for (int d = 2; d <= N; d++) if (N % d == 0) divs[nd++] = d;
     for (int t = 1; t < N; t++) { int o = N / gcd(t, N); for (int i = 0; i < nd; i++) if (divs[i] == o) ordidx[t] = i; }
@@ -74,8 +79,15 @@ int main(int argc, char **argv) {
             }
             bs P; memset(&P, 0, sizeof P);
             for (int i = 0; i < nv; i++) set(&P, i);
+            int ub = nv;                                   /* clique inside N(0) has at most nv vertices */
+            long full = M - 1, cm = full ^ m;
+            if (__builtin_popcountl(cm) < pc && om[cm] > 0) {  /* complement level already done */
+                int u = N / om[cm] - 1;                    /* omega(G_S) * omega(G_{S^c}) <= N  (vertex-transitive) */
+                if (u < ub) ub = u;
+            }
             best = lb - 1;
-            expand(P, 0, adj, &best);
+            if (best > ub) { fprintf(stderr, "BOUND VIOLATION at mask %ld: lb %d > ub %d\n", m, lb, ub + 1); exit(3); }
+            if (best < ub) expand(P, 0, adj, &best, ub);
             om[m] = (unsigned char)(best + 1);
         }
         FILE *f = fopen(ckt, "wb"); fwrite(om, 1, M, f); fflush(f); fsync(fileno(f)); fclose(f); rename(ckt, ck);
