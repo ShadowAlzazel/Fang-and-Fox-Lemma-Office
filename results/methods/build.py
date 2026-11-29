@@ -264,7 +264,7 @@ MECH = [  # (order, size, forced prime power, forced T2 product, forced other di
     ("36", 12, 59, 7, 0, 0),
     ("60", 184, 377, 86, 0, 0),
     ("72", 192, 428, 45, 0, 0),
-    ("90", 134, 381, 109, 7, 1),
+    ("90", 134, 389, 109, 0, 0),  # 8 near misses: 2 is forced via the fiber lemma (the solver alone had timed out)
 ]
 MECH_NAMES = ["no set of that size exists", "a missing prime power is forced", "a missing T2 product is forced",
               "another divisor is forced", "two divisors at once"]
@@ -314,7 +314,7 @@ def build():
                 f = line.strip().split(",")
                 mech_rows.append((f[0],) + tuple(int(v) for v in f[1:]))
     mech_svg = fig_mechanisms(mech_rows)
-    mech_table = "".join(f'<tr><td>ℤ<sub>{r[0]}</sub></td><td class="num">{sum(r[1:])}</td>' + "".join(f'<td class="num">{v}</td>' for v in r[1:]) + '<td class="num">0</td></tr>' for r in mech_rows)
+    mech_table = "".join(f'<tr><td>ℤ<sub>{r[0]}</sub></td><td class="num">{sum(r[1:])}</td>' + "".join(f'<td class="num">{v}</td>' for v in r[1:4]) + '<td class="num">0</td></tr>' for r in mech_rows)
     html = open(os.path.join(HERE, "page.template.html"), encoding="utf-8").read()
     for key, val in {"{{FIG_SEAMS}}": seams_svg, "{{FIG_SUBST}}": f'<div class="panels">{subst_left}{subst_right}</div>',
                      "{{FIG_SHADOW}}": '<div class="panels three">' + "".join(shadow_panels) + "</div>",

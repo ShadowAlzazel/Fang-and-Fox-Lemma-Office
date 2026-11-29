@@ -44,7 +44,7 @@ th.num{font-family:var(--fd);font-size:.85rem}
 <p>We searched the OEIS entries, arXiv abstracts and GitHub on 28–29 November 2026. That is not a full literature search.</p>
 <ul>
 <li><b>Spectre.</b> Star triples in the Spectre tiling are born on seams. Their seam counts are four closed forms in Fibonacci and Lucas numbers, which give the conjectured recurrences of A400813 and A400814 by pure algebra. The supertile boundary follows a four-letter substitution whose eigenvalues explain the \(2\pm\sqrt5\) in those recurrences.</li>
-<li><b>Fuglede.</b> In \(\mathbb Z_N\), spectrality and tiling both depend only on a set's size and its cyclotomic shadow. So the conjecture in \(\mathbb Z_N\) is a finite census over \(2^{d(N)-1}\) shadows. Where it is proven, almost every shadow that could break it (2,014 of 2,022 checked) dies in one of three simple ways.</li>
+<li><b>Fuglede.</b> In \(\mathbb Z_N\), spectrality and tiling both depend only on a set's size and its cyclotomic shadow. So the conjecture in \(\mathbb Z_N\) is a finite census over \(2^{d(N)-1}\) shadows. Where it is proven, every shadow that could break it (2,022 checked) dies in one of three simple ways, and a short fiber lemma explains the hardest ones.</li>
 </ul></div>
 
 <h2>I. Star triples are born on seams</h2>
@@ -115,23 +115,29 @@ $$(1-x)\,(1-8x+x^2)\,(1-4x-x^2):\qquad \text{constants}\times\text{area}\times\t
 
 <!--fig:mech-->
 <figure>
-<div class="legend"><span><i class="sw" style="background:var(--s1)"></i><span>no set of that size exists</span></span><span><i class="sw" style="background:var(--s2)"></i><span>a missing prime power is forced (repairs T1)</span></span><span><i class="sw" style="background:var(--s3)"></i><span>a missing T2 product is forced (repairs T2)</span></span><span><i class="sw" style="background:var(--s4)"></i><span>another divisor is forced</span></span><span><i class="sw" style="background:var(--muted)"></i><span>two divisors at once</span></span></div>
+<div class="legend"><span><i class="sw" style="background:var(--s1)"></i><span>no set of that size exists</span></span><span><i class="sw" style="background:var(--s2)"></i><span>a missing prime power is forced (repairs T1)</span></span><span><i class="sw" style="background:var(--s3)"></i><span>a missing T2 product is forced (repairs T2)</span></span></div>
 {{FIG_MECH}}
-<figcaption>Every suspicious shadow that passes the divisibility test, by how it dies. "Forced" means every set of size \(\omega_S\) vanishing on \(S\) also vanishes at that extra divisor, so its true shadow is not \(S\). In \(\mathbb Z_{36}\), \(\mathbb Z_{60}\) and \(\mathbb Z_{72}\) every case is one of the first three kinds. \(\mathbb Z_{90}\), the first order here with three primes, has 8 exceptions among 632.</figcaption>
+<figcaption>Every suspicious shadow that passes the divisibility test, by how it dies. "Forced" means every set of size \(\omega_S\) vanishing on \(S\) also vanishes at that extra divisor, so its true shadow is not \(S\). Every case is one of the three kinds. In \(\mathbb Z_{90}\), 8 of the forced prime powers needed the fiber lemma below, because the solver alone timed out.</figcaption>
 <div class="tablewrap"><table>
-<tr><th>order</th><th class="num">checked</th><th class="num">no set of that size</th><th class="num">forced prime power</th><th class="num">forced T2 product</th><th class="num">forced other divisor</th><th class="num">two at once</th><th class="num">realized</th></tr>
+<tr><th>order</th><th class="num">checked</th><th class="num">no set of that size</th><th class="num">forced prime power</th><th class="num">forced T2 product</th><th class="num">realized</th></tr>
 {{MECH_TABLE}}
 </table></div>
 </figure>
 
-<div class="step"><h3>Step 3: three ways to die, almost always <span class="tag new">new to us</span> <span class="tag open">observed</span></h3>
+<div class="step"><h3>Step 3: three ways to die <span class="tag new">new to us</span> <span class="tag open">observed</span></h3>
 <p>The smallest instance of each, in \(\mathbb Z_{36}\):</p>
 <ul>
 <li><b>No set of that size.</b> \(S=\{12,18\}\), \(\omega_S=2\). A pair \(\{0,a\}\) would need \(a\equiv6\pmod{12}\), so \(a\) even, and \(a\equiv9\pmod{18}\), so \(a\) odd.</li>
 <li><b>A forced prime power.</b> \(S=\{6\}\), \(\omega_S=2\), but (T1) wants size 1. Any pair with \(\Phi_6\mid1+X^a\) has \(a\equiv3\pmod6\), so \(a\) is odd and \(\Phi_2\) divides too. The true shadow is \(\{2,6\}\), where (T1) holds.</li>
 <li><b>A forced T2 product.</b> \(S=\{2,3,18\}\), \(\omega_S=6=2\cdot3\), so (T1) holds but (T2) wants 6. Every 6-element set with \(\Phi_2\Phi_3\Phi_{18}\mid A(X)\) also has \(\Phi_6\mid A(X)\).</li>
 </ul>
-<p>So at the spectral size, a shadow almost always completes itself into (T1)/(T2) shape one divisor at a time. The exceptions are rare but real, and in \(\mathbb Z_{90}\) they are one family of near misses: shadows with \(\omega_S=30\) between \(\{3,5,15,18,90\}\) and \(\{3,5,6,10,15,18,30,90\}\), each missing the prime 2. The smaller ones are forced up to the largest (by 6, 10 and 30). The largest forces one of 2, 9, 45 but no particular one. None of the 8 is realized; had the largest been, it would have been a spectral set of size 30 failing (T1). A human proof of the spectral ⇒ tile half for a given \(N\) would handle the three common mechanisms by lemma and the exceptions one by one. The census hands over exactly that case list.</p></div>
+<p>So at the spectral size, a shadow completes itself into (T1)/(T2) shape, one divisor at a time. A human proof of the spectral ⇒ tile half for a given \(N\) would handle these mechanisms by lemma. The census hands over exactly the case list.</p></div>
+
+<div class="step"><h3>Step 4: a fiber lemma explains the near misses <span class="tag new">our use</span> <span class="tag">proven</span></h3>
+<p>Write \(N=p^aM\) with \(p\nmid M\). Suppose \(p^j\) is missing from the shadow of \(A\), but \(p^j d'\) is in it for every divisor \(d'>1\) of \(M\). Then \(|A|\ge M\).</p>
+<p><i>Proof.</i> For a character \(\varepsilon\) of order \(p^j\) of \(\mathbb Z_{p^a}\), the function \(h(x)=\sum_r\varepsilon(r)\,1_A(r,x)\) on \(\mathbb Z_M\) has zero Fourier transform at every nontrivial character, so it is constant. Since \(p^j\) is missing, that constant is nonzero, so every fiber \(\{(r,x)\}\) meets \(A\).</p>
+<p>If only some \(p^jd'\) are present, averaging \(h\) over the cosets of a small subgroup still gives a bound.</p>
+<p>The hardest near misses are exactly this. In \(\mathbb Z_{90}\), a 30-element set whose shadow contains 6, 10, 18, 30 and 90 but not 2 would need at least 45 elements. Fibering arguments like this are standard (Coven–Meyerowitz, Łaba–Londner); what is ours is using the lemma as a filter inside the census. In \(\mathbb Z_{180}\) it closed 19 of the last 42 hard cases instantly. We checked that its bound never exceeds the true size on any realized shadow of \(\mathbb Z_{12}\), \(\mathbb Z_{18}\) and \(\mathbb Z_{20}\).</p></div>
 
 <div class="warn"><h3>Status, 29 November 2026</h3>
 <p>The census of \(\mathbb Z_{180}\) is running, checkpointed and backed up as it goes. Its result, either way, will be added here and in the <a href="../fuglede-dim1/JOURNEY.md">Fuglede journey</a>. A clean result would settle Fuglede in \(\mathbb Z_{180}\), resting on refereed theorems plus our computation. It would not settle the conjecture on the line, which needs every \(N\), and it is not in Lean.</p></div>
@@ -147,7 +153,7 @@ $$(1-x)\,(1-8x+x^2)\,(1-4x-x^2):\qquad \text{constants}\times\text{area}\times\t
 <tr><td>Spectral ⇔ \(\omega(G_{S_A})=|A|\) in \(\mathbb Z_N\)</td><td><span class="tag">proven</span> classical</td><td>clique form of spectra; linear algebra</td></tr>
 <tr><td>Tile ⇔ (T1) ∧ (T2) in \(\mathbb Z_{180}\)</td><td><span class="tag">proven</span></td><td>Coven–Meyerowitz 1999; Łaba–Londner 2023</td></tr>
 <tr><td>Fuglede in \(\mathbb Z_N\) as a census of \(2^{d(N)-1}\) shadows</td><td><span class="tag new">new to us</span> method</td><td>ours</td></tr>
-<tr><td>Suspicious shadows almost always die by size, a forced prime power or a forced T2 product (2,014 of 2,022; the 8 exceptions are in ℤ₉₀)</td><td><span class="tag new">new to us</span><span class="tag open">observed</span> ℤ₃₆–ℤ₉₀</td><td>ours</td></tr>
+<tr><td>Suspicious shadows die by size, a forced prime power or a forced T2 product (all 2,022 in ℤ₃₆–ℤ₉₀; 8 of the forcings use the fiber lemma)</td><td><span class="tag new">new to us</span><span class="tag open">observed</span> ℤ₃₆–ℤ₉₀</td><td>ours</td></tr><tr><td>Fiber lemma: \(p^j\) missing but every \(p^jd\) present ⇒ \(|A|\ge M\); used as a census filter</td><td><span class="tag">proven</span> (standard fibering; our use)</td><td>Coven–Meyerowitz, Łaba–Londner style</td></tr>
 <tr><td>Fuglede in \(\mathbb Z_{180}\)</td><td><span class="tag open">running</span></td><td>ours</td></tr>
 </table></div>
 

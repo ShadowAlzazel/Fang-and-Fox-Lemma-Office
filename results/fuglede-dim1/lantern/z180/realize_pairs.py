@@ -9,6 +9,7 @@ For each k (by increasing |S|): relaxed model R(k,S) (|A| = k, 0 in A, shadow(A)
 import json, os, sys, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from realize import solve, rem_table
+from fiber_lemma import fiber_obstruction, fiber_bound
 from ortools.sat.python import cp_model
 import os as _os
 
@@ -59,7 +60,17 @@ for m, k in pairs:
 load = [0] * nshards; owner = {}
 for k in sorted(byk, key=lambda k: (-len(byk[k]), k)):
     i = min(range(nshards), key=lambda j: (load[j], j)); owner[k] = i; load[i] += len(byk[k])
-byk = {k: v for k, v in byk.items() if owner[k] == shard}
+if _os.environ.get("SPLIT_GROUPS") == "1":
+    # deal every k-group round-robin across shards (in popcount order), so a big group uses every core;
+    # superset propagation still works inside each shard's part
+    mine = {}
+    for k, ms in byk.items():
+        for idx, m in enumerate(sorted(set(ms), key=lambda m: (bin(m).count("1"), m))):
+            if idx % nshards == shard:
+                mine.setdefault(k, []).append(m)
+    byk = mine
+else:
+    byk = {k: v for k, v in byk.items() if owner[k] == shard}
 pairs = [(m, k) for k, ms in byk.items() for m in ms]
 print(json.dumps({"N": N, "pairs": len(pairs), "already_decided": sum(1 for p in pairs if p in done)}), flush=True)
 t0 = time.time(); calls = 0
@@ -68,6 +79,9 @@ for k in sorted(byk):
     for m in ms:
         if (m, k) in done: continue
         S = S_of(m)
+        fb = fiber_bound(N, sorted(S), k)
+        if fb:
+            done[(m, k)] = "fiber_lemma"; record(k=k, m=m, result="fiber_lemma", pj=fb[0], M=fb[1], K=fb[2]); continue
         st, A = solve(N, k, S, D, tables, exact=False, limit=limit); calls += 1
         if st == "INFEASIBLE":
             sup = [m2 for m2 in ms if (m2, k) not in done and (m2 & m) == m]
@@ -76,7 +90,7 @@ for k in sorted(byk):
         forced = None
         for d in D:
             if d in S: continue
-            st_d = nonvanish_feasible(N, k, S, d, tables, min(limit, 30)); calls += 1
+            st_d = nonvanish_feasible(N, k, S, d, tables, max(30, limit // 3)); calls += 1
             if st_d == "INFEASIBLE":
                 forced = d; break
         if forced is not None:

@@ -209,6 +209,22 @@ On the dense levels even the bounded search was slow: level 12 ran for 90 minute
 - **Validation.** On ℤ₁₂₀, with only levels ≤ 8 treated as exact, the bounds contain the true value for all 9,949 denser shadows, and every genuinely suspicious pair is a candidate. On ℤ₉₀ the sharded solver closes all 632 pairs; the two that needed a longer retry are the near-miss family above.
 - **The ℤ₁₈₀ run** is now 45,580 pairs: 42,481 from the exact levels 0–11 and 3,099 from the dense levels, in 4 journaled shards with escalating retries.
 
+### A fiber lemma, and a correction (added 2026-11-29)
+
+**Lemma (fibers).** Let N = p^a·M with gcd(p, M) = 1, and 1 ≤ j ≤ a. Suppose p^j is not in the shadow of A, but p^j·d′ is for every divisor d′ > 1 of M. Then |A| ≥ M.
+
+*Proof.* Write ℤ_N = ℤ_{p^a} × ℤ_M, fix a character ε of order p^j of ℤ_{p^a}, and set h(x) = Σ_r ε(r)·1_A(r, x) for x ∈ ℤ_M. The conditions Φ_{p^j d′} | A say that h has zero Fourier transform at every nontrivial character of ℤ_M, so h is constant. And p^j not in the shadow says Σ_x h(x) ≠ 0, so the constant is nonzero. Hence every fiber {(r, x) : r} meets A, which gives at least M elements. ∎
+
+**Generalized.** If p^j·d′ is in the shadow only for some d′, let T be the set of the missing d′. Take the smallest subgroup K of ℤ_M such that no d′ ∈ T divides M/|K|. Averaging h over the cosets of K removes every frequency in T, so every coset meets A, and |A| ≥ M/|K|.
+
+Fibering arguments of this kind are standard in the Coven–Meyerowitz and Łaba–Londner papers. What is ours is using the lemma as a filter inside the census.
+
+**Checks.** Over every realized (shadow, size) pair in ℤ₁₂, ℤ₁₈ and ℤ₂₀ (all subsets containing 0), the lemma's bound is non-trivial on 19, 43 and 31 pairs, equals |A| on 5 of each, and never exceeds |A|.
+
+**What it closes in ℤ₁₈₀.** 19 of the last 42 hard pairs, instantly, with a proof a person can check. Example: |A| = 30 with shadow {3, 5, 6, 10, 15, 18, 30, 90}. The prime 2 is missing but 6, 10, 18, 30 and 90 are present, so |A| ≥ 45.
+
+**Correction to the near-miss subsection above.** The ℤ₉₀ "joint" case is exactly this situation (p = 2, M = 45). The prime 2 *is* forced there: the solver had timed out on that single-divisor model, which is all our "no single forced divisor" label meant. The other seven near misses are forced up to the same closure (6, 10, 30), so 2 is forced for them too. So in ℤ₃₆, ℤ₆₀, ℤ₇₂ and ℤ₉₀ every suspicious shadow dies in one of the three ways: no set of that size, a forced missing prime power, or a forced missing T2 product. In ℤ₉₀ the prime-power count is 389, of which 8 rest on the lemma. The subsection above is left as written; this note corrects it.
+
 ## Honesty notes
 
 - Nothing here proves or refutes Fuglede in dimension 1. Section 2's checks are in proven cases. Sections 3a–3d are lenses and known theorems, drawn.
