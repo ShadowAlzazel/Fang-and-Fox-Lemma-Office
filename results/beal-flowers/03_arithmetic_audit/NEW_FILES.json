@@ -1,0 +1,114 @@
+{
+  "new_content_only": true,
+  "baseline_commit": "98457329f8836b615ae511e763e0202a71712422",
+  "archive_paths_relative_to_repository_root": true,
+  "supplied_sources_redistributed": false,
+  "self_excluded_from_hashes": true,
+  "files": [
+    {
+      "path": "sidequests/beal_flowers/03_arithmetic_audit/CHECKS.json",
+      "bytes": 1560,
+      "sha256": "99420abc430d0d70e475da3eb72122618b20cf393c9cd69f0bf5128c3f87e171"
+    },
+    {
+      "path": "sidequests/beal_flowers/03_arithmetic_audit/HEIGHT_NOTES.md",
+      "bytes": 5468,
+      "sha256": "4ff7e907d0cc6bdbc765bb21983097f717c059696e1638619e4ebf8fb23c5e07"
+    },
+    {
+      "path": "sidequests/beal_flowers/03_arithmetic_audit/INPUTS.json",
+      "bytes": 1384,
+      "sha256": "f13d73fd107bbffcaebb45d6f78dbacb555a7f845c5c701752da0a7a519c9989"
+    },
+    {
+      "path": "sidequests/beal_flowers/03_arithmetic_audit/README.md",
+      "bytes": 16582,
+      "sha256": "689ba1079c68b38b8cc3ccd82676d5e5150a1b8dd5894262fc7c7567fdf25e81"
+    },
+    {
+      "path": "sidequests/beal_flowers/03_arithmetic_audit/STAGE01_AUDIT.md",
+      "bytes": 9303,
+      "sha256": "207b77e2309188a37381b80e82d408a0281b3e083a882bfc5fbf3f0a793a3053"
+    },
+    {
+      "path": "sidequests/beal_flowers/03_arithmetic_audit/STAGE02_AUDIT.md",
+      "bytes": 6082,
+      "sha256": "963f793a3e55b98cbec004c3c68ae3d07020209c9cd1c5ea84b9228c22a69160"
+    },
+    {
+      "path": "sidequests/beal_flowers/03_arithmetic_audit/audit_dynamics.py",
+      "bytes": 6120,
+      "sha256": "a7cdeb36e9935d94fe4c45302f67cc6749566b88d09a8035ef085954efebc3d9"
+    },
+    {
+      "path": "sidequests/beal_flowers/03_arithmetic_audit/audit_exact_checks.py",
+      "bytes": 4741,
+      "sha256": "4ea68ad93f63c674019f0c977e79a3f1cc55e4d63453d1b1e1851cd0843e1c8c"
+    },
+    {
+      "path": "sidequests/beal_flowers/03_arithmetic_audit/audit_exact_results.json",
+      "bytes": 1938,
+      "sha256": "c5ce70896ddb89dd945f3faa783222f1a0198973ffdad27e54552a39746d602d"
+    },
+    {
+      "path": "sidequests/beal_flowers/03_arithmetic_audit/cycle_certificate.json",
+      "bytes": 14788,
+      "sha256": "f2f7ee2dd459b5a075872fe2facee68999a7e8ece128ee33471e02603ef232c9"
+    },
+    {
+      "path": "sidequests/beal_flowers/03_arithmetic_audit/cycle_certificate.py",
+      "bytes": 9003,
+      "sha256": "cbf387aac8b2e3e861a0c9d5b337c7f34c01b991c0b96de68f99417db14171d7"
+    },
+    {
+      "path": "sidequests/beal_flowers/03_arithmetic_audit/dynamics_audit_results.json",
+      "bytes": 3508,
+      "sha256": "ec9d518bdcf784c018feb66d02e7a491459679cfc5bfaa071b1bff1e56e92365"
+    },
+    {
+      "path": "sidequests/beal_flowers/03_arithmetic_audit/height_lab.py",
+      "bytes": 13301,
+      "sha256": "4f3b088d510e4f538de3df59fe657c61041a73e86936b7f9f13dd0bd9b1c248a"
+    },
+    {
+      "path": "sidequests/beal_flowers/03_arithmetic_audit/height_results.json",
+      "bytes": 70677,
+      "sha256": "a854694deea007b7d1dadc3436f09b33d63deb3f0b1e78d3748e8437ce8cece5"
+    },
+    {
+      "path": "sidequests/beal_flowers/03_arithmetic_audit/plot_stage03.py",
+      "bytes": 10425,
+      "sha256": "88dde1ae3f2ff9701afe533f8d20cd8c4b20b59d4e2e5eecc6f27f395190379a"
+    },
+    {
+      "path": "sidequests/beal_flowers/03_arithmetic_audit/requirements-visuals.txt",
+      "bytes": 198,
+      "sha256": "b3ecb438273610208e72474b91174ae63b15e7edf2236a8e5ffbdaf4a5af51c0"
+    },
+    {
+      "path": "sidequests/beal_flowers/03_arithmetic_audit/resultant_ledger.py",
+      "bytes": 4225,
+      "sha256": "66cb11345bb2271cd89aaea534e64829fbf30a1764a1775458e8f701d4cb5445"
+    },
+    {
+      "path": "sidequests/beal_flowers/03_arithmetic_audit/resultant_results.json",
+      "bytes": 4335,
+      "sha256": "82cfe7bae22216b88104caf6647d7f14d97ba525905b87f644806d5f7a439e16"
+    },
+    {
+      "path": "sidequests/beal_flowers/03_arithmetic_audit/stage03_cycle.png",
+      "bytes": 169645,
+      "sha256": "79b90ff9edca8dffdde4068f9644c9236e9c5687334f25c9d8dc402030309212"
+    },
+    {
+      "path": "sidequests/beal_flowers/03_arithmetic_audit/stage03_flowers.png",
+      "bytes": 476331,
+      "sha256": "c32e95ed4e14ddab707aa71f4fdcab7bd67b7f9d0118d96bdaab75f64cd7e1b0"
+    },
+    {
+      "path": "sidequests/beal_flowers/03_arithmetic_audit/stage03_heights.png",
+      "bytes": 186424,
+      "sha256": "0b6a8598640e4f2920ecab44bb17c372874c0c4a89cb2596ebfc02d20b4719b0"
+    }
+  ]
+}

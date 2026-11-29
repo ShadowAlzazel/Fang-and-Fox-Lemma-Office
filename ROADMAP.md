@@ -78,3 +78,22 @@ Order: **Track A** (OEIS problems that already have a Lean statement), then **Tr
 1. Merge Arbiter's new Fang & Fox package into the Office. Revise this roadmap against it, especially A2 and B3.
 2. Re-run A1's query: the catalogue and other agents move fast.
 3. Claim the work in STATUS.md.
+
+## Revision after the Beal package (added 2026-11-29)
+
+Arbiter's new Fang & Fox package arrived: the [Beal flower collection](results/beal-flowers/), Stages 00–03. It is merged in full and checked independently ([OFFICE_REVIEW.md](results/beal-flowers/OFFICE_REVIEW.md)). Track order is unchanged: **A, then B.** What the package adds:
+
+**To Track A.**
+- **One rule, made explicit:** every comparison in a generator or certificate is exact (integers or `Fraction`), with floats only for display. A400814 already worked this way, and the Beal cycle certificate shows the same standard for real-valued claims.
+- **A second certificate shape** beside the transfer matrix: exact rational interval enclosures with outward rounding, a contraction on a power of the map, and disjoint intervals for the least period. Use it when an OEIS conjecture is about a limit, a constant or a real-valued orbit rather than a count, for example a growth bound like A396911's w(n) ≤ (3/2)n². In Lean it is a finite list of rational inequalities, checkable by `decide` or `norm_num`.
+- **Sort type (b) again** with this shape in mind before calling anything type (c).
+
+**To Track B (Erdős 50).**
+- **The model is exact, not heuristic.** The events p | n are independent in natural density, so the distribution of φ(n)/n is the law of X = ∏_p (1 − 1/p)^{ε_p}, with independent ε_p ~ Bernoulli(1/p). (Check the standard reference while reading, step B1.)
+- **Rigorous numbers, Beal-style.** Truncate at primes ≤ P to get a finite atomic law X_P. The tail factor is close to 1 except with probability at most E[−log tail]/δ ≈ 1/(δ·P log P). That gives exact rational brackets F_P(c) ≤ F(c) ≤ F_P(c/(1 − δ)) + error. Difference quotients of F are then *certified* at every scale above the error, not just sampled. B2's pictures become certificates.
+- **Controls first (the Beal lesson).** Erdős 50 is a pointwise statement about one singular law. Before an attack, run the same diagnostics on look-alike products: weights q_p ≠ 1/p, or primes replaced by a smooth sequence. Then learn which features are arithmetic and which are generic to infinite Bernoulli products. An argument that also "proves" the property for a control without it is wrong, exactly as with the Davenport–Heilbronn test and the φ⁻² unit control.
+- **Several absolute values.** The atoms φ(d)/d are rationals with explicit prime structure. If B3 needs the local mass near an atom, record it by a valuation or height ledger, as the Beal collection does, rather than by one picture.
+
+**Optional Track C (Office receipt, no Left to Solve points).** A Lean receipt for the Beal cycle certificate: rational interval arithmetic, the four image inclusions, contraction, least period four, and the 28-step capture. The collection's own handoff names this as the first receipt. It is worth doing only if it also builds the interval library Track B will need. Not scheduled unless Arbiter asks.
+
+**Before starting (unchanged):** re-run A1's catalogue query, then claim the work in STATUS.md.

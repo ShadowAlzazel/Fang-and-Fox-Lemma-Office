@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "date": "2026-11-29",
+  "destination": "Fang-and-Fox-Lemma-Office/results/beal-flowers/",
+  "local_links_checked": 249,
+  "local_link_errors": [],
+  "python_modules_compile": 9,
+  "original_html_inline_js_syntax": "PASS",
+  "html_files_checked": [
+    "stage_02_interactive_beal_belyi_newton_explorer.html",
+    "stage_01_beal_precursor_berkovich_explorer.html"
+  ],
+  "new_landing_page_browser_rendered": false,
+  "new_landing_page_html_parsed": true,
+  "all_original_sources_present": 7,
+  "all_stage03_source_and_result_files_present": 22,
+  "all_original_claim_labels_preserved_and_audited": true,
+  "original_source_files_byte_identical": 7,
+  "stage03_files_byte_identical_to_recorded_commit": 22,
+  "audited_programs_reproduced_successfully": [
+    "audit_exact_checks.py",
+    "audit_dynamics.py",
+    "cycle_certificate.py",
+    "height_lab.py",
+    "resultant_ledger.py"
+  ],
+  "historical_programs_run_successfully": 2,
+  "certificate_summary": {
+    "least_period": 4,
+    "critical_seed_capture_step": 28,
+    "canonical_height_controls": 9,
+    "exact_positive_height_checks": 8,
+    "ordinary_resultant_controls": 9
+  },
+  "idea_sections": 30,
+  "formula_entries": 34,
+  "indexed_code_functions": 145,
+  "function_index_counts": {
+    "Python": 102,
+    "JavaScript": 43
+  },
+  "recorded_mathematical_figures_included": 3,
+  "recorded_interactive_explorers_included": 2,
+  "office_public_tree_snapshot_sha": "147b89afe0377cb576c28c48f537077753b4c872",
+  "destination_folder_absent_in_checked_public_tree": true,
+  "root_repository_files_replaced": false,
+  "lean_receipt_included": false,
+  "beal_proof_claimed": false
+}

@@ -1,0 +1,40 @@
+{
+  "purpose": "Provenance only. Supplied originals are not redistributed or modified.",
+  "files": [
+    {
+      "filename": "beal_journey_stage_00_precursor_rationale.md",
+      "bytes": 15294,
+      "sha256": "f79ff177f2b15afb7a02610656d4bbd71a954b2e60c7f7478740a401c9152d8e"
+    },
+    {
+      "filename": "beal_journey_stage_01_derivation_the_gift.md",
+      "bytes": 21788,
+      "sha256": "dd41cba30901c8851fafe6893fdfe85646d26e97dd2cd60098a1f5bb559a7b2a"
+    },
+    {
+      "filename": "beal_journey_stage_02_log.md",
+      "bytes": 14208,
+      "sha256": "507cfe9e3b68c9e93f0b39a12279eca0a90c2a2f48bd18db7a71a5b9fb7fd7d0"
+    },
+    {
+      "filename": "stage_01_beal_exact_verification_script.py",
+      "bytes": 13181,
+      "sha256": "1bceb55540c19c969837193a22b45c1c505803a0d65644e84bec523d3d3e48f2"
+    },
+    {
+      "filename": "stage_02_beal_belyi_newton_lab_script.py",
+      "bytes": 15454,
+      "sha256": "333f73f490597272f166b99be3b1e612327fe2ebbb4bd877ca079277346cea89"
+    },
+    {
+      "filename": "stage_01_beal_precursor_berkovich_explorer.html",
+      "bytes": 26065,
+      "sha256": "9e0e5e5496bfa21e7017d773c3d147b8ac80d9ff9f62e3b7af128ba5bbe7c9b2"
+    },
+    {
+      "filename": "stage_02_interactive_beal_belyi_newton_explorer.html",
+      "bytes": 40068,
+      "sha256": "fecf34d5c8ca6edda5b36260edcc28c3a9ae3d143dbe5108ec2aee8110b1e6fb"
+    }
+  ]
+}

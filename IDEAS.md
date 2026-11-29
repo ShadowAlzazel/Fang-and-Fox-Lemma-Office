@@ -165,3 +165,17 @@ Black Swan's [Experiment 10](https://github.com/ShadowAlzazel/black-swan-jeweled
   - This does not touch the ℤ₁₈₀ census, which decides realizability by search, not by filters. It is a reminder to keep filters and realization separate.
 - *Spectral against tiling (**observed**):* with two independent pairs of programs (maximum clique of the shadow graph, and exact cover), the answers agree on every subset of ℤ₈ and ℤ₁₂ and on 3,000 seeded subsets of ℤ₁₆. Fuglede is already known for these groups; this checks the code, not the conjecture.
 - *Seam algebra (**proven** for the stated rule):* the arc matrix of a → bcb, b → abc, c → bcbabcb has characteristic polynomial (q + 1)(q² − 4q − 1), with dominant root 2 + √5 = φ³. Combined with the bulk q² − 8q + 1 and the constants, it gives q⁵ − 13q⁴ + 44q³ − 28q² − 5q + 1, the reversal of our denominator (1 − x)(1 − 8x + x²)(1 − 4x − x²). The all-level seam argument is still the open part.
+
+## 21. Beal flowers: complex cycles with an arithmetic ledger (added 2026-11-29)
+
+The [Beal collection](results/beal-flowers/) connects beta/Belyi maps, complex
+Newton flowers, Möbius conjugacy, p-adic valuations, and canonical heights.
+An exact interval certificate gives a non-root period-four attractor and
+28-step capture of the distinguished critical seed. The same rational orbit
+is trapped on a 5-adic sphere. The remaining target is a quantitative
+arithmetic obstruction for hypothetical primitive Beal solutions; neither
+flower appearance nor positive height alone supplies it. Lean receipt pending.
+
+- *Checked (Office):* the cycle, multiplier, step-28 capture and 5-adic invariant were recomputed independently ([OFFICE_REVIEW.md](results/beal-flowers/OFFICE_REVIEW.md)).
+- *Bridge:* exact rational interval certificates are a second kernel-checkable shape next to our transfer-matrix certificates; the "one orbit, several absolute values" ledger is the arithmetic version of Fleurdelys's look-alike test (a discriminator must fail for the control).
+
