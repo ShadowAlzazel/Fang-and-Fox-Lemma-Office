@@ -1471,3 +1471,7 @@
 {"k": 60, "m": 120731, "masks": [120731, 122779, 128923, 130971], "result": "forced_divisor", "d": 10}
 {"k": 60, "m": 120734, "masks": [120734, 122782, 128926, 130974], "result": "forced_divisor", "d": 10}
 {"k": 60, "m": 120779, "masks": [120779, 128971], "result": "forced_divisor", "d": 30}
+{"k": 60, "m": 121679, "masks": [121679], "result": "forced_divisor", "d": 20}
+{"k": 60, "m": 121803, "masks": [121803, 122827, 122843], "result": "forced_divisor", "d": 4}
+{"k": 60, "m": 122203, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
+{"k": 60, "m": 122639, "masks": [122639, 130831], "result": "forced_divisor", "d": 10}
