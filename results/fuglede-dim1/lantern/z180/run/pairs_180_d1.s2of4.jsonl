@@ -96,3 +96,6 @@
 {"k": 90, "m": 94075, "masks": [94075], "result": "forced_divisor", "d": 90}
 {"k": 90, "m": 96123, "masks": [96123, 129019], "result": "forced_divisor", "d": 30}
 {"k": 90, "m": 97147, "masks": [97147], "result": "forced_divisor", "d": 90}
+{"k": 90, "m": 126779, "result": "exact_infeasible"}
+{"k": 90, "m": 128443, "masks": [128443], "result": "forced_divisor", "d": 10}
+{"k": 90, "m": 129403, "masks": [129403], "result": "forced_divisor", "d": 18}
