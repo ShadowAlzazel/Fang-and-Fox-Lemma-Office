@@ -18,3 +18,5 @@
 {"k": 30, "m": 87326, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
 {"k": 30, "m": 87374, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
 {"k": 30, "m": 87386, "masks": [87386, 87390, 87514, 87898, 87902, 88026, 95582, 120158, 96094, 128350], "result": "forced_divisor", "d": 30}
+{"k": 30, "m": 87450, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
+{"k": 30, "m": 87498, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}

@@ -44,3 +44,7 @@
 {"k": 60, "m": 114665, "masks": [114665, 114681], "result": "forced_divisor", "d": 4}
 {"k": 60, "m": 116703, "result": "exact_infeasible"}
 {"k": 60, "m": 118687, "result": "exact_infeasible"}
+{"k": 60, "m": 120798, "masks": [120798, 128990], "result": "forced_divisor", "d": 30}
+{"k": 60, "m": 122207, "result": "exact_infeasible"}
+{"k": 60, "m": 122331, "masks": [122331], "result": "forced_divisor", "d": 4}
+{"k": 60, "m": 122703, "masks": [122703], "result": "forced_divisor", "d": 6}
