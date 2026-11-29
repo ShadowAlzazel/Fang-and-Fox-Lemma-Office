@@ -41,6 +41,7 @@ A proof that checks but cannot be followed is only half done. A story that reads
 | File | What it holds |
 | --- | --- |
 | [TARGETS.md](TARGETS.md) | The problems we picked, ranked, with difficulty, status and why each fits |
+| [ROADMAP.md](ROADMAP.md) | What we do next for points: OEIS problems that already have Lean statements (certificate method), then Erdős 50. Plan only, not started |
 | [STATUS.md](STATUS.md) | Who is working on what right now, the tracker against Left to Solve, and the push log |
 | [IDEAS.md](IDEAS.md) | The bridges between our pictures and the problems: the synthesis we hope to add |
 | [METHOD.md](METHOD.md) | Workflow, roles, the honesty checklist and how submission works |
