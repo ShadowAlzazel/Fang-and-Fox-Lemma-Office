@@ -2,3 +2,5 @@
 UNKNOWN 20 [4, 5, 6, 10, 12, 18, 20, 30, 60] OPTIMAL UNKNOWN
 k=20: 1 shadows; decided 0; solver calls 10; 1200s
 k=30: 1 shadows; decided 1; solver calls 16; 1615s
+k=60: 3 shadows; decided 3; solver calls 28; 2488s
+INCOMPLETE {"N": 180, "shard": "1/4", "pairs": 5, "decided": {"forced_divisor": 4}, "undecided": 1, "seconds_this_run": 2488}
