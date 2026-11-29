@@ -58,3 +58,8 @@ nohup ./supervisor180b.sh > /dev/null 2>&1 &   # 4 shards x 1 worker, then retri
 ```
 
 The shards journal to `pairs_180.s<i>of4.jsonl` and resume from it. Validated on ℤ₉₀ (632 pairs, all closed): the 2 cases that needed a retry were the near-miss family.
+
+**Forced divisors first, then pooling (added 2026-11-29).**
+
+- **Forced divisors.** When sets of size k with shadow ⊇ S exist, `realize_pairs.py` now asks, for each missing divisor d, whether every such set also vanishes at d. If so, the pair is closed, and so is every larger shadow that still leaves d out. Only shadows with no single forced divisor reach the full exact model. On ℤ₉₀ this closed 593 of 632 pairs and cut most shards from up to 39 s to 1–2 s.
+- **Pooling.** `supervisor180c.sh` pools whatever is still undecided across all journals into one list (`remaining.py`, which is also the final audit), re-splits it and escalates: 4×1 workers at 120 s, 2×2 at 900 s, then 1×4 at 3,600 s and 7,200 s.

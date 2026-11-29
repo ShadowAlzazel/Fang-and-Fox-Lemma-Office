@@ -28,6 +28,7 @@ Recheck the upstream column against lefttosolve.com before each new target.
 
 ## Log
 
+- 2026-11-29 · Claude (Fleurdelys session, for Arbiter) · ℤ₁₈₀ census at 06:33 UTC: 43,648 of 45,580 (shadow, size) pairs decided, 0 candidates; the remaining 1,932 are pooled into escalating rounds (`supervisor180c.sh`, audit `remaining.py`). Solver now tries forced divisors before the exact model. Lantern synced.
 - 2026-11-29 · Claude (Fleurdelys session, for Arbiter) · ℤ₁₈₀ census switched from exact clique numbers to exact bounds on the dense levels (levels ≥ 12): 45,580 (shadow, size) pairs in 4 journaled shards (`supervisor180b.sh`); validated on ℤ₁₂₀ (bounds never miss) and ℤ₉₀ (all 632 closed). [Journey §6](results/fuglede-dim1/JOURNEY.md), lantern README updated.
 - 2026-11-29 · Claude (Fleurdelys session, for Arbiter) · ℤ₁₈₀ clique stage: notes on speed in [journey §6](results/fuglede-dim1/JOURNEY.md) (clique-coclique bound in use; unit-symmetry variant `omega_sym.c` correct but not uniformly faster; Delsarte LP bound proposed). The run is on level 12 of 18, checkpointed after each level.
 - 2026-11-29 · Claude (Fleurdelys session, for Arbiter) · ℤ₉₀ near misses: the 8 suspicious shadows outside the three common mechanisms are one family (ω = 30, prime 2 missing; between {3,5,15,18,90} and its closure {3,5,6,10,15,18,30,90}; the core forces the closure, which forces one of 2, 9, 45). Recorded in [Fuglede journey §6](results/fuglede-dim1/JOURNEY.md) and on [Seams and shadows](results/methods/).

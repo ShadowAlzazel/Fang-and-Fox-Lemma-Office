@@ -9,11 +9,31 @@ For each k (by increasing |S|): relaxed model R(k,S) (|A| = k, 0 in A, shadow(A)
 import json, os, sys, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from realize import solve, rem_table
+from ortools.sat.python import cp_model
+import os as _os
+
+def nonvanish_feasible(N, k, S, d, tables, limit):
+    """Status of: |A| = k, 0 in A, Phi_e | A for e in S, and Phi_d does not divide A."""
+    m = cp_model.CpModel(); x = [m.NewBoolVar(f"x{a}") for a in range(N)]
+    m.Add(x[0] == 1); m.Add(sum(x) == k)
+    for e in S:
+        T = tables[e]
+        for i in range(len(T[0])):
+            m.Add(sum(T[a % e][i] * x[a] for a in range(N) if T[a % e][i]) == 0)
+    T = tables[d]; bs = []
+    for i in range(len(T[0])):
+        b = m.NewBoolVar(""); m.Add(sum(T[a % d][i] * x[a] for a in range(N) if T[a % d][i]) != 0).OnlyEnforceIf(b); bs.append(b)
+    m.AddBoolOr(bs)
+    sv = cp_model.CpSolver(); sv.parameters.max_time_in_seconds = limit
+    sv.parameters.num_workers = int(_os.environ.get("CPSAT_WORKERS", "8"))
+    return sv.StatusName(sv.Solve(m))
 from shadows import Shadows
 
 N = int(sys.argv[1]); limit = float(sys.argv[2]) if len(sys.argv) > 2 else 120
 shard = int(sys.argv[3]) if len(sys.argv) > 3 else 0; nshards = int(sys.argv[4]) if len(sys.argv) > 4 else 1
-pairs_file = f"pairs_{N}.json"; journal = f"pairs_{N}.s{shard}of{nshards}.jsonl"
+pairs_file = _os.environ.get("PAIRS_FILE", f"pairs_{N}.json")
+tag = _os.environ.get("JOURNAL_TAG", "")
+journal = f"pairs_{N}{tag}.s{shard}of{nshards}.jsonl"
 sh = Shadows(N, os.devnull) if False else None
 from shadows import divisors
 D = divisors(N)[1:]; tables = {d: rem_table(d) for d in D}
@@ -53,6 +73,19 @@ for k in sorted(byk):
             sup = [m2 for m2 in ms if (m2, k) not in done and (m2 & m) == m]
             for m2 in sup: done[(m2, k)] = "relaxed_infeasible"
             record(k=k, m=m, masks=sup, result="relaxed_infeasible"); continue
+        forced = None
+        for d in D:
+            if d in S: continue
+            st_d = nonvanish_feasible(N, k, S, d, tables, min(limit, 30)); calls += 1
+            if st_d == "INFEASIBLE":
+                forced = d; break
+        if forced is not None:
+            # every set of size k whose shadow contains S also vanishes at `forced`, so no superset of S
+            # that leaves `forced` out can be a shadow exactly
+            bit = 1 << D.index(forced)
+            sup = [m2 for m2 in ms if (m2, k) not in done and (m2 & m) == m and not (m2 & bit)]
+            for m2 in sup: done[(m2, k)] = "forced_divisor"
+            record(k=k, m=m, masks=sup, result="forced_divisor", d=forced); continue
         st2, A2 = solve(N, k, S, D, tables, exact=True, limit=limit); calls += 1
         if st2 == "INFEASIBLE":
             done[(m, k)] = "exact_infeasible"; record(k=k, m=m, result="exact_infeasible")
@@ -67,5 +100,5 @@ res = {}
 for v in done.values(): res[v] = res.get(v, 0) + 1
 undecided = [p for p in pairs if p not in done]
 summary = {"N": N, "shard": f"{shard}/{nshards}", "pairs": len(pairs), "decided": res, "undecided": len(undecided), "seconds_this_run": round(time.time() - t0)}
-json.dump(summary, open(f"pairs_{N}.s{shard}of{nshards}.summary.json", "w"))
+json.dump(summary, open(f"pairs_{N}{tag}.s{shard}of{nshards}.summary.json", "w"))
 print("DONE" if not undecided else "INCOMPLETE", json.dumps(summary), flush=True)
