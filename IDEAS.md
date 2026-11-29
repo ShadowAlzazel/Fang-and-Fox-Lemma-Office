@@ -151,3 +151,17 @@ These ideas were explored in Black Swan's [Experiment 05](https://github.com/Sha
 - *Proven:* on the cube {0,1}ⁿ the Walsh characters are the Laplacian's eigenvectors (eigenvalue 2|S|). So a function's Dirichlet energy over twice its variance is its mean Fourier level, which the Boolean-analysis literature calls total influence over variance.
 - *Proven:* for 3-CNF energies that mean is at most 3, with equality exactly on level 3. The XOR look-alike is the roughest 3-CNF landscape there is.
 - *Observed:* planted, golden-hidden and random 3-SAT all sit near 1.6–1.7, with very different difficulty. Equal roughness, different structure: the lesson of Experiment 09's crystals, which hold variance fixed while changing the pattern on rings, the hat and pinwheel graphs, and Legendre spheres. Report: [Experiment 09](https://github.com/ShadowAlzazel/black-swan-jeweled-math/blob/main/experiments/09_spectral_crystals/README.md).
+
+## 20. Seams and shadows, tested from outside (Black Swan Experiment 10)
+
+Black Swan's [Experiment 10](https://github.com/ShadowAlzazel/black-swan-jeweled-math/blob/main/experiments/10_boundaries_shadows/README.md) took two ideas from [Seams and shadows](results/methods/) and reimplemented them independently on small, fully checkable cases.
+
+- *Boundaries (**proven** invariant, **observed** costs):* to count a CNF formula, sweep a cut through its variables and keep an exact count for each assignment of the live boundary. Two partial assignments that agree on the boundary merge by adding counts. A 4 × 8 strip has 18,433,336 solutions and needs 16 table entries in row order, 256 in column order, and more than 4,096 in a random order. A 128-variable strip counts 517,543,690,761,400,270,032,654,187; Black Swan's separate contraction code gets the same number.
+- *What a boundary cannot forget (**proven**):* two one-bit messages with the same total, histogram and Fourier power glue to 1 and 0 against a fixed right side. Shadows suffice for spectrality, a translation-invariant property, but not for arbitrary gluing. Any seam argument that merges states needs to show the merge survives every continuation.
+- *Shadows need objects (**observed**, all 69,885 subsets of ℤ₈, ℤ₁₂, ℤ₁₆):*
+  - Cheap necessary filters reject 527 proposed (size, shadow) pairs and never reject a realized one. These are the prime-power divisibility, the uncertainty bound k·s ≥ N, and our fiber lemma, reproved there independently.
+  - 47 pairs survive every filter and are still unrealized.
+  - One is disjunctive. In ℤ₈ no pair has an empty shadow, yet no single order is shared by all 28 pairs, so a filter that looks for one forced divisor cannot catch it.
+  - This does not touch the ℤ₁₈₀ census, which decides realizability by search, not by filters. It is a reminder to keep filters and realization separate.
+- *Spectral against tiling (**observed**):* with two independent pairs of programs (maximum clique of the shadow graph, and exact cover), the answers agree on every subset of ℤ₈ and ℤ₁₂ and on 3,000 seeded subsets of ℤ₁₆. Fuglede is already known for these groups; this checks the code, not the conjecture.
+- *Seam algebra (**proven** for the stated rule):* the arc matrix of a → bcb, b → abc, c → bcbabcb has characteristic polynomial (q + 1)(q² − 4q − 1), with dominant root 2 + √5 = φ³. Combined with the bulk q² − 8q + 1 and the constants, it gives q⁵ − 13q⁴ + 44q³ − 28q² − 5q + 1, the reversal of our denominator (1 − x)(1 − 8x + x²)(1 − 4x − x²). The all-level seam argument is still the open part.
