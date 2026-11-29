@@ -4410,3 +4410,75 @@
 {"k": 18, "m": 87090, "result": "exact_infeasible"}
 {"k": 18, "m": 87138, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
 {"k": 18, "m": 87202, "result": "exact_infeasible"}
+{"k": 18, "m": 87330, "result": "exact_infeasible"}
+{"k": 18, "m": 87586, "result": "exact_infeasible"}
+{"k": 18, "m": 89122, "result": "exact_infeasible"}
+{"k": 18, "m": 90262, "result": "exact_infeasible"}
+{"k": 18, "m": 90278, "result": "exact_infeasible"}
+{"k": 18, "m": 90502, "result": "exact_infeasible"}
+{"k": 18, "m": 90758, "result": "exact_infeasible"}
+{"k": 18, "m": 91174, "result": "exact_infeasible"}
+{"k": 18, "m": 91186, "result": "exact_infeasible"}
+{"k": 18, "m": 91234, "masks": [91234, 91238, 91362, 95330, 124002, 95334, 95458, 124006, 124130, 128098, 128102, 128226], "result": "relaxed_infeasible"}
+{"k": 18, "m": 91270, "result": "exact_infeasible"}
+{"k": 18, "m": 91298, "result": "exact_infeasible"}
+{"k": 18, "m": 91426, "result": "exact_infeasible"}
+{"k": 18, "m": 91682, "result": "exact_infeasible"}
+{"k": 18, "m": 92294, "result": "exact_infeasible"}
+{"k": 18, "m": 92738, "result": "exact_infeasible"}
+{"k": 18, "m": 93218, "result": "exact_infeasible"}
+{"k": 18, "m": 94342, "result": "exact_infeasible"}
+{"k": 18, "m": 94500, "result": "exact_infeasible"}
+{"k": 18, "m": 95235, "masks": [95235, 95251, 95299, 95363, 95491, 95747, 97283, 128003, 95315, 95379, 95427, 95507, 95555, 95619, 95763, 95811, 95875, 96003, 97299, 97347, 97411, 97539, 97795, 128067, 128131, 128259, 128515, 130051, 95443, 95571, 95635, 95683, 95827, 95891, 95939, 96019, 96067, 96131, 97363, 97427, 97475, 97555, 97603, 97667, 97811, 97923, 98051, 128195, 128323, 128387, 128579, 128643, 128771, 130179, 130563, 95699, 95955, 96083, 96147, 96195, 97491, 97619, 97683, 97731, 97939, 98067, 98179, 128451, 128707, 128835, 128899, 130691, 96211, 97747, 98195, 128963], "result": "relaxed_infeasible"}
+{"k": 18, "m": 95238, "result": "exact_infeasible"}
+{"k": 18, "m": 95250, "result": "exact_infeasible"}
+{"k": 18, "m": 95266, "result": "exact_infeasible"}
+{"k": 18, "m": 95298, "masks": [95298, 95302, 95314, 95426, 95554, 95810, 97346, 128066, 95318, 95442, 95558, 95570, 95682, 95814, 95826, 95938, 96066, 97350, 97362, 97474, 97602, 128070, 128082, 128194, 128322, 128578, 95574, 95698, 95830, 95954, 96070, 96082, 96194, 97366, 97490, 97606, 97618, 97730, 128086, 128210, 128326, 128450, 128582, 128594, 128706, 128834, 96086, 96210, 97622, 97746, 128598, 128722, 128838, 128962], "result": "relaxed_infeasible"}
+{"k": 18, "m": 95362, "result": "exact_infeasible"}
+{"k": 18, "m": 95490, "result": "exact_infeasible"}
+{"k": 18, "m": 95746, "result": "exact_infeasible"}
+{"k": 18, "m": 97282, "result": "exact_infeasible"}
+{"k": 18, "m": 100451, "result": "exact_infeasible"}
+{"k": 18, "m": 100454, "masks": [100454], "result": "relaxed_infeasible"}
+{"k": 18, "m": 100466, "result": "exact_infeasible"}
+{"k": 18, "m": 100578, "result": "exact_infeasible"}
+{"k": 18, "m": 100706, "result": "exact_infeasible"}
+{"k": 18, "m": 100962, "result": "exact_infeasible"}
+{"k": 18, "m": 101474, "masks": [101474, 101475, 101490, 101986, 101491, 101987, 102002], "result": "relaxed_infeasible"}
+{"k": 18, "m": 104546, "result": "exact_infeasible"}
+{"k": 18, "m": 106547, "result": "exact_infeasible"}
+{"k": 18, "m": 106579, "result": "exact_infeasible"}
+{"k": 18, "m": 106643, "result": "exact_infeasible"}
+{"k": 18, "m": 106646, "result": "exact_infeasible"}
+{"k": 18, "m": 106662, "result": "exact_infeasible"}
+{"k": 18, "m": 106771, "result": "exact_infeasible"}
+{"k": 18, "m": 106886, "result": "exact_infeasible"}
+{"k": 18, "m": 107027, "result": "exact_infeasible"}
+{"k": 18, "m": 107142, "result": "exact_infeasible"}
+{"k": 18, "m": 107654, "result": "exact_infeasible"}
+{"k": 18, "m": 108563, "result": "exact_infeasible"}
+{"k": 18, "m": 108642, "result": "exact_infeasible"}
+{"k": 18, "m": 108678, "result": "exact_infeasible"}
+{"k": 18, "m": 109122, "result": "exact_infeasible"}
+{"k": 18, "m": 110611, "result": "exact_infeasible"}
+{"k": 18, "m": 110726, "result": "exact_infeasible"}
+{"k": 18, "m": 112706, "result": "exact_infeasible"}
+{"k": 18, "m": 115750, "result": "exact_infeasible"}
+{"k": 18, "m": 115762, "result": "exact_infeasible"}
+{"k": 18, "m": 115810, "masks": [115810, 115814, 115938, 119906, 115942, 119910, 120034], "result": "relaxed_infeasible"}
+{"k": 18, "m": 115874, "result": "exact_infeasible"}
+{"k": 18, "m": 116002, "result": "exact_infeasible"}
+{"k": 18, "m": 116258, "result": "exact_infeasible"}
+{"k": 18, "m": 116834, "result": "exact_infeasible"}
+{"k": 18, "m": 117794, "result": "exact_infeasible"}
+{"k": 18, "m": 119842, "result": "exact_infeasible"}
+{"k": 18, "m": 122899, "result": "exact_infeasible"}
+{"k": 18, "m": 123014, "result": "exact_infeasible"}
+{"k": 18, "m": 123938, "result": "exact_infeasible"}
+{"k": 18, "m": 124418, "result": "exact_infeasible"}
+{"k": 18, "m": 128002, "result": "exact_infeasible"}
+{"k": 18, "m": 35059, "result": "exact_infeasible"}
+{"k": 18, "m": 35187, "result": "exact_infeasible"}
+{"k": 18, "m": 35299, "result": "exact_infeasible"}
+{"k": 18, "m": 35314, "result": "exact_infeasible"}
+{"k": 18, "m": 35555, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}

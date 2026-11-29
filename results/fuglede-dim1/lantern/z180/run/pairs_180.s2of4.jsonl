@@ -165,3 +165,8 @@
 {"k": 10, "m": 34568, "result": "exact_infeasible"}
 {"k": 10, "m": 34841, "result": "exact_infeasible"}
 {"k": 10, "m": 34904, "result": "exact_infeasible"}
+{"k": 10, "m": 34968, "result": "exact_infeasible"}
+{"k": 10, "m": 35096, "result": "exact_infeasible"}
+{"k": 10, "m": 35337, "result": "exact_infeasible"}
+{"k": 10, "m": 35352, "result": "exact_infeasible"}
+{"k": 10, "m": 35400, "result": "exact_infeasible"}
