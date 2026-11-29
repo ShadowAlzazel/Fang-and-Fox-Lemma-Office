@@ -1,2 +1,4 @@
 2026-11-29T01:47:18Z supervisor started
 2026-11-29T02:23:19Z no clique run alive and no output: starting omega_ckpt (resumes from om_180.ckpt if present)
+2026-11-29T04:22:21Z supervisor (pairs) started: 45580 pairs
+2026-11-29T04:22:21Z pass 1: 4 shards x 1 worker, limit 120 s
