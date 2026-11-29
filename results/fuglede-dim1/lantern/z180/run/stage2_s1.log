@@ -2,3 +2,5 @@
 k=6: 7188 shadows; decided 7188; solver calls 3240; 484s
 k=14: 37 shadows; decided 37; solver calls 3250; 484s
 UNKNOWN 15 [5, 6, 12, 30, 60] OPTIMAL UNKNOWN
+UNKNOWN 15 [3, 5, 6, 12, 30, 60] OPTIMAL UNKNOWN
+UNKNOWN 15 [5, 6, 12, 15, 30, 60] OPTIMAL UNKNOWN
