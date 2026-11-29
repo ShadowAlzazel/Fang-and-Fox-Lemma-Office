@@ -532,3 +532,23 @@
 {"k": 12, "m": 4695, "result": "exact_infeasible"}
 {"k": 12, "m": 4807, "result": "exact_infeasible"}
 {"k": 12, "m": 4819, "result": "exact_infeasible"}
+{"k": 12, "m": 4822, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
+{"k": 12, "m": 4849, "result": "exact_infeasible"}
+{"k": 12, "m": 4852, "result": "exact_infeasible"}
+{"k": 12, "m": 4887, "result": "exact_infeasible"}
+{"k": 12, "m": 4947, "result": "exact_infeasible"}
+{"k": 12, "m": 4999, "result": "exact_infeasible"}
+{"k": 12, "m": 5011, "result": "exact_infeasible"}
+{"k": 12, "m": 5014, "result": "exact_infeasible"}
+{"k": 12, "m": 5044, "masks": [5044, 5108, 6068, 7092, 13236, 21428, 37812, 70580, 6132, 7156, 8116, 13300, 14260, 15284, 21492, 22452, 23476, 29620, 37876, 38836, 39860, 46004, 54196, 70644, 71604, 72628, 78772, 86964, 103348, 8180, 14324, 15348, 16308, 22516, 23540, 24500, 29684, 30644, 31668, 38900, 39924, 40884, 46068, 47028, 48052, 54260, 55220, 56244, 62388, 71668, 72692, 73652, 78836, 79796, 80820, 87028, 87988, 89012, 103412, 104372, 105396, 111540, 119732, 16372, 24564, 30708, 31732, 32692, 40948, 47092, 49076, 55284, 56308, 57268, 62452, 63412, 64436, 73716, 79860, 80884, 81844, 88052, 89076, 90036, 105460, 106420, 111604, 112564, 113588, 120756, 121780, 32756, 57332, 63476, 65460, 81908, 90100, 114612, 122804], "result": "relaxed_infeasible"}
+{"k": 12, "m": 5062, "result": "exact_infeasible"}
+{"k": 12, "m": 5207, "result": "exact_infeasible"}
+{"k": 12, "m": 5331, "result": "exact_infeasible"}
+{"k": 12, "m": 5399, "result": "exact_infeasible"}
+{"k": 12, "m": 5459, "result": "exact_infeasible"}
+{"k": 12, "m": 5523, "result": "exact_infeasible"}
+{"k": 12, "m": 5655, "result": "exact_infeasible"}
+{"k": 12, "m": 5715, "result": "exact_infeasible"}
+{"k": 12, "m": 5767, "result": "exact_infeasible"}
+{"k": 12, "m": 5779, "result": "exact_infeasible"}
+{"k": 12, "m": 5782, "result": "exact_infeasible"}
