@@ -1,3 +1,4 @@
 {"k": 10, "m": 33416, "result": "exact_infeasible"}
 {"k": 10, "m": 33432, "result": "exact_infeasible"}
 {"k": 18, "m": 87266, "result": "exact_infeasible"}
+{"k": 20, "m": 24284, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 600.0}
