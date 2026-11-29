@@ -21,3 +21,24 @@ python3 crosscheck_highs.py 60 60       # CP-SAT against HiGHS on relaxed models
 ```
 
 `omega.c` is the serial clique program; `omega_par.c` the same search run level by level on several cores (identical output on 60, 72, 90).
+
+## Running it so nothing is lost (added 2026-11-29)
+
+The long run is `supervisor180.sh`, from a work folder holding these scripts and `../shadow.py`:
+
+- **Stage 1.** If no clique program is alive and `om_180.bin` is missing, it starts `omega_ckpt 180`. This saves `om_180.ckpt` and `om_180.level` after every shadow-size level and resumes from them (tested: killed after level 5 on ℤ₉₀, resumed, output byte-identical).
+- **Stage 2.** It runs `realize_prop.py 180`, which appends every decision to `prop_180.jsonl` (fsynced) and skips decided shadows on restart. Tested: killed after 12 s on ℤ₉₀, resumed, same totals as an uninterrupted run. Time-limited (UNKNOWN) shadows are retried with longer limits (120 s, 120 s, 600 s, 1800 s).
+- **Persister.** `persister180.sh` copies `om_180.bin`, the checkpoints, `prop_180.jsonl` and the logs to branch **`z180-run`** of this repository and pushes every 5 minutes.
+
+**Resume on a fresh machine** (from the root of a checkout of this repository, on `main`):
+
+```bash
+git fetch origin z180-run && git worktree add ../office-z180-run z180-run
+cd results/fuglede-dim1/lantern/z180
+cp ../../../../../office-z180-run/results/fuglede-dim1/lantern/z180/run/* .   # om_180.bin, checkpoints, journal, logs
+gcc -O3 -march=native -fopenmp -o omega_ckpt omega_ckpt.c && pip install ortools
+nohup ./supervisor180.sh > /dev/null 2>&1 &
+OFFICE_RUN_WORKTREE=$(realpath ../../../../../office-z180-run) nohup ./persister180.sh > /dev/null 2>&1 &
+```
+
+The supervisor skips stage 1 when `om_180.bin` is present, and stage 2 skips every shadow already in `prop_180.jsonl`.

@@ -46,3 +46,15 @@ Each entry is a picture from our earlier work and the problem it might illuminat
 - *Statement (proven, Mertens; de la Vallée Poussin):* 3 + 4 cos a + cos 2a = 2(1 + cos a)² ≥ 0, applied prime by prime to log|ζ³(σ)ζ⁴(σ+it)ζ(σ+2it)|, shows ζ has no zeros on Re s = 1.
 - *Why it's here:* it is the model of a geometric argument that uses the Euler product, which the Davenport–Heilbronn test says any RH-adjacent proof must do. Black Swan already uses the same identity as its boost field.
 - *Use:* the honesty filter in METHOD.md step 5, and a template for the "where do the primes enter" step in every write-up.
+
+## 9. Seams carry the hard part (Spectre)
+
+- *Observed (exact generator, levels 3–7):* every star triple is born on a seam between two children, never three. The seam counts are Lucas/Fibonacci closed forms, for example (L(3k−1) − 11)/2 major triples on the seams of S_k.
+- *Picture:* tiles grow by 4 + √15 per level and boundaries by 2 + √5. The denominator (1 − x)(1 − 8x + x²)(1 − 4x − x²) is "constants × area × boundary".
+- *Bridge:* the same split, bulk by a 2×2 matrix and boundary by a 1D substitution, should apply to any local pattern count in a substitution tiling, including the hat and Black Swan's quasicrystals.
+
+## 10. Shadows turn Fuglede into a finite lattice problem
+
+- *Proven:* in ℤ_N, A is spectral ⇔ the clique number of its shadow graph equals |A|. Tiling is decided by T1/T2 on the same shadow, wherever T2 is known for tiles.
+- *Observed (ℤ₁₂ … ℤ₉₀):* most shadows are "suspicious" (their clique number disagrees with T1/T2), yet none is ever realized by a set of the right size. Something structural forbids them.
+- *Open question worth a story:* *why* do suspicious shadows never occur? A short list of forbidden shadow patterns could give a human-readable proof for ℤ₁₈₀, and hints for every N.

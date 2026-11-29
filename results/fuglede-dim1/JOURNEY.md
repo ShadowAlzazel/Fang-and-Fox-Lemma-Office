@@ -134,6 +134,52 @@ What this does and does not settle:
 3. **Replay the T2 Lean development**, if ShadowAlzazel approves running it.
 4. **Lean.** Newman's periodicity theorem and the shadow-clique criterion are both short, classical and formalizable. They would make reusable Office lemmas, though not Left to Solve credits as far as we can see.
 
+## 6. Spectral ⇒ tile in ℤ₁₈₀, decided by shadows (started 2026-11-29)
+
+Arbiter asked what a proof would take. Dimension 1 needs every ℤ_N, and nobody has that. So we took the first open order, ℤ₁₈₀ (section 1), and turned next step 1 into a finite computation that settles it either way. This section adds to section 5 and leaves its text as written then.
+
+### Two facts that make it finite (Proven)
+
+Write S_A for the shadow of A, and G_S for the circulant graph on ℤ₁₈₀ joining x and y when order(x − y) ∈ S.
+
+1. **A is spectral ⇔ ω(G_{S_A}) = |A|.**
+   - A spectrum of A is exactly a clique of G_{S_A} with |A| vertices.
+   - No clique can be larger: the exponentials indexed by a clique are pairwise orthogonal nonzero vectors in ℂ^A, so there are at most |A| of them.
+   - This sharpens next step 1, which only said the clique number bounds a spectrum.
+2. **In ℤ₁₈₀, A tiles ⇔ (T1) and (T2) hold.**
+   - ⇐ is Coven–Meyerowitz.
+   - ⇒: (T1) holds for every tile (Coven–Meyerowitz). For (T2): a tiling of ℤ₁₈₀ is also a tiling of period 900 = (2·3·5)², where Łaba–Londner proved (T2) for all tilings (odd case, Invent. Math. 2023; even case [2207.11809](https://arxiv.org/abs/2207.11809)).
+
+Both sides depend only on the pair (|A|, S_A). So spectral ⇒ tile in ℤ₁₈₀ becomes a statement about shadows: every shadow S that some set of size ω(G_S) has *exactly* must satisfy (T1) and (T2) at size ω(G_S). Tile ⇒ spectral already holds in ℤ₁₈₀ (fact 2 plus Łaba 2002), so a clean run gives **Fuglede's conjecture in ℤ₁₈₀, both directions**. It would rest on refereed theorems plus our computation, with no 2026 preprint.
+
+### The computation ([lantern/z180/](lantern/z180/))
+
+| Stage | What | How |
+| --- | --- | --- |
+| 1 | ω(G_S) for all 2¹⁷ = 131,072 shadows S ⊆ {d \| 180, d > 1} | C branch and bound with greedy colouring; each shadow starts from the best clique of its one-smaller subsets |
+| 2a | *suspicious* shadows: ω(G_S) ≠ ∏_{p^j ∈ S} p (T1 fails) or (T2) fails | exact arithmetic on the shadow |
+| 2b | keep those where ∏_{p^j ∈ S} p divides ω(G_S) | the factors Φ_{p^j} of the mask force \|A\| ≡ 0 mod ∏ p |
+| 2c | is there A ∋ 0 with \|A\| = ω(G_S) and shadow **exactly** S? | CP-SAT integer model: Φ_d \| A for d ∈ S, Φ_d ∤ A for d ∉ S |
+
+A set found in stage 2c would be a spectral set that does not tile: a counterexample to Fuglede in dimension 1. If stage 2c finds none, ℤ₁₈₀ is settled.
+
+### Checks before trusting it (all passed)
+
+- **Brute force.** Every subset of ℤ_N containing 0, for N = 12, 16, 18, 20: spectral ⇔ ω = |A| and tile ⇔ T1 ∧ T2, with 0 mismatches.
+- **Negative controls.** The whole pipeline on ℤ₃₆, ℤ₆₀, ℤ₇₂ and ℤ₉₀, where Fuglede is proven: 78, 647, 665 and 632 shadows reach stage 2c, and none is realizable.
+- **Positive control.** Given the shadow of a structured set (sums of progressions, up to 8 divisors), the solver rebuilds a set with exactly that shadow and size: 30 of 30 at N = 60, 90 and 180.
+- **Second witnesses.** networkx recomputes the clique numbers on 818 sampled shadows of ℤ₆₀ and ℤ₇₂ (0 mismatches). HiGHS agrees with CP-SAT on 60 of 60 relaxed models. The parallel and serial clique programs give byte-identical output on ℤ₆₀, ℤ₇₂ and ℤ₉₀.
+- **Nothing is lost.** Both stages checkpoint and resume. We tested a hard kill and resume of each on ℤ₉₀ and got identical results. A persister pushes the run data to branch `z180-run` every 5 minutes (see the lantern README).
+
+### Status
+
+**Running** (2026-11-29). The result will be appended here as a new subsection, whichever way it goes.
+
+What it would and would not mean:
+
+- A clean run proves Fuglede in ℤ₁₈₀ by computer. It is not dimension 1, which needs every N, and it is not in Lean. One solver's verdicts should be re-run independently (the referee role Alo usually takes), and the literature re-checked, before we call it new.
+- The next open orders have the same shape, with 18 divisors and 2¹⁷ shadows: 252, 300, 396, 450, 468, 588, 612, 684, 700. After those come 2²³-shadow orders (360, 420, 504, …), which need a smarter enumeration than all subsets.
+
 ## Honesty notes
 
 - Nothing here proves or refutes Fuglede in dimension 1. Section 2's checks are in proven cases. Sections 3a–3d are lenses and known theorems, drawn.
