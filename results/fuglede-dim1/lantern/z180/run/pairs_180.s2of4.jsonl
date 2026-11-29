@@ -392,3 +392,4 @@
 {"k": 10, "m": 29064, "masks": [29064, 61832, 94600, 127368], "result": "forced_divisor", "d": 4}
 {"k": 10, "m": 29832, "masks": [29832, 62600, 95368, 128136], "result": "forced_divisor", "d": 4}
 {"k": 10, "m": 30856, "masks": [30856, 63624, 96392, 129160], "result": "forced_divisor", "d": 4}
+{"k": 10, "m": 33433, "result": "exact_infeasible"}
