@@ -12,3 +12,4 @@ UNKNOWN 12 [3, 4, 6, 12, 18, 30, 36] OPTIMAL UNKNOWN
 UNKNOWN 12 [2, 3, 4, 6, 10, 20, 60] OPTIMAL UNKNOWN
 {"N": 180, "pairs": 11386, "already_decided": 4263}
 k=5: 562 shadows; decided 562; solver calls 0; 0s
+UNKNOWN 12 [3, 4, 6, 10, 12, 18, 36] OPTIMAL UNKNOWN
