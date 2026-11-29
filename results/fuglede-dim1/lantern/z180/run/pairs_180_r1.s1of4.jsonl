@@ -14,3 +14,5 @@
 {"k": 30, "m": 36698, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
 {"k": 30, "m": 39770, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
 {"k": 30, "m": 43866, "masks": [43866, 43994, 44890, 47962, 60250, 109402, 45018, 48090, 48986, 60378, 61274, 64346, 109530, 110426, 125786, 49114, 61402, 64474, 65370, 110554, 125914, 126810, 65498, 126938], "result": "forced_divisor", "d": 2}
+{"k": 30, "m": 52058, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
+{"k": 30, "m": 87326, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
