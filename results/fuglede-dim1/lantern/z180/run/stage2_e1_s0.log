@@ -1,2 +1,4 @@
 {"N": 180, "pairs": 8, "already_decided": 0}
 k=12: 1 shadows; decided 1; solver calls 2; 201s
+k=18: 1 shadows; decided 1; solver calls 8; 623s
+k=20: 1 shadows; decided 1; solver calls 10; 916s
