@@ -180,6 +180,17 @@ What it would and would not mean:
 - A clean run proves Fuglede in ℤ₁₈₀ by computer. It is not dimension 1, which needs every N, and it is not in Lean. One solver's verdicts should be re-run independently (the referee role Alo usually takes), and the literature re-checked, before we call it new.
 - The next open orders have the same shape, with 18 divisors and 2¹⁷ shadows: 252, 300, 396, 450, 468, 588, 612, 684, 700. After those come 2²³-shadow orders (360, 420, 504, …), which need a smarter enumeration than all subsets.
 
+### The near misses in ℤ₉₀ (added 2026-11-29)
+
+We classified how each suspicious shadow dies on ℤ₃₆, ℤ₆₀, ℤ₇₂ and ℤ₉₀ (2,022 shadows in all; `forced.py`-style models in the methods page). 2,014 die in one of three ways: no set of size ω_S has a shadow containing S at all; a missing prime power is forced (repairing T1); or a missing T2 product is forced (repairing T2). The 8 exceptions are all in ℤ₉₀ and form **one family**:
+
+- each has size ω_S = 30, while ∏ p over its prime powers is 15 (the prime 2 is missing), so (T1) would fail;
+- each contains the core {3, 5, 15, 18, 90} and lies between it and its closure {3, 5, 6, 10, 15, 18, 30, 90};
+- the core forces the rest of the closure: every 30-element set whose shadow contains it vanishes at 6, 10 and 30 as well, which kills 7 of the 8;
+- the closure itself is the one joint case: every 30-element set with that shadow also vanishes at 2, 9 or 45, but no single one of them is forced.
+
+Had the closure been realized, it would have been a spectral set of size 30 failing (T1): a counterexample in ℤ₉₀. Fuglede is proven for ℤ₉₀ (the p²qr case in section 1), so this family is the closest the census comes to breaking there. **Observed**; the analogous families are the first place to look in the ℤ₁₈₀ results.
+
 ## Honesty notes
 
 - Nothing here proves or refutes Fuglede in dimension 1. Section 2's checks are in proven cases. Sections 3a–3d are lenses and known theorems, drawn.
