@@ -15,3 +15,5 @@ k=10: 12 shadows; decided 0; solver calls 171; 2165s
 UNKNOWN 12 [3, 4, 6, 10, 12, 18, 36] OPTIMAL UNKNOWN
 k=12: 1 shadows; decided 0; solver calls 183; 2315s
 UNKNOWN 18 [3, 4, 9, 10, 30, 90] UNKNOWN UNKNOWN
+UNKNOWN 18 [3, 9, 10, 20, 36, 60, 180] OPTIMAL UNKNOWN
+UNKNOWN 18 [3, 4, 9, 10, 20, 36, 60, 180] OPTIMAL UNKNOWN
