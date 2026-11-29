@@ -191,6 +191,14 @@ We classified how each suspicious shadow dies on ℤ₃₆, ℤ₆₀, ℤ₇₂
 
 Had the closure been realized, it would have been a spectral set of size 30 failing (T1): a counterexample in ℤ₉₀. Fuglede is proven for ℤ₉₀ (the p²qr case in section 1), so this family is the closest the census comes to breaking there. **Observed**; the analogous families are the first place to look in the ℤ₁₈₀ results.
 
+### Making the clique stage fast enough (added 2026-11-29)
+
+The dense shadows (many divisors, large cliques) are where the time goes: the search finds the answer quickly and then must prove nothing larger exists.
+
+- **In use: the clique-coclique bound.** G_S is vertex-transitive, so ω(G_S) · α(G_S) ≤ N, and α(G_S) = ω(G_{S^c}) for the complementary shadow. For a dense S the complement is sparse and already computed, so every dense shadow gets the upper bound ⌊180 / ω(G_{S^c})⌋ for free. Output is byte-identical on ℤ₆₀ to ℤ₁₂₀. On level 12 of ℤ₁₈₀ the bound settles 4,037 of 6,188 shadows outright; the other 2,151 still need a search.
+- **Tested, mixed: unit symmetry.** Multiplication by a unit fixes 0 and preserves G_S, and moves any second clique vertex of order d onto N/d, so only |S| second vertices need trying (`omega_sym.c`). It is correct (byte-identical on ℤ₆₀ to ℤ₁₂₀) and fast on most hard level-12 shadows, but splitting the search loses the global colouring bound, so it is not uniformly faster. Not used in the run.
+- **To try: the Delsarte LP bound.** Average the autocorrelation of a clique over the unit group. That gives a feasible point of a linear program with one variable g_d ≥ 0 per divisor d ∈ S: maximize 1 + Σ φ(d) g_d subject to 1 + Σ c_d(j) g_d ≥ 0 for every divisor j of N, where c_d(j) is Ramanujan's sum. Its optimum bounds ω(G_S). It has at most 17 variables, so it is cheap. To be part of a proof it needs exact rational dual certificates, not floating point.
+
 ## Honesty notes
 
 - Nothing here proves or refutes Fuglede in dimension 1. Section 2's checks are in proven cases. Sections 3a–3d are lenses and known theorems, drawn.
