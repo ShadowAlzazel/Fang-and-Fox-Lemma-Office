@@ -13,3 +13,76 @@
 {"k": 30, "m": 52186, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
 {"k": 30, "m": 87962, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
 {"k": 30, "m": 126531, "masks": [126531], "result": "forced_divisor", "d": 5}
+{"k": 30, "m": 53210, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
+{"k": 30, "m": 124251, "masks": [124251, 124379], "result": "forced_divisor", "d": 30}
+{"k": 30, "m": 126166, "masks": [126166], "result": "forced_divisor", "d": 5}
+{"k": 30, "m": 126761, "masks": [126761], "result": "forced_divisor", "d": 10}
+{"k": 30, "m": 126832, "masks": [126832, 126836, 131060], "result": "forced_divisor", "d": 2}
+{"k": 30, "m": 130246, "masks": [130246], "result": "forced_divisor", "d": 5}
+{"k": 30, "m": 130849, "masks": [130849, 130865, 131041], "result": "forced_divisor", "d": 5}
+{"k": 30, "m": 32475, "masks": [32475, 65243], "result": "relaxed_infeasible"}
+{"k": 30, "m": 32715, "masks": [32715], "result": "relaxed_infeasible"}
+{"k": 30, "m": 47100, "masks": [47100], "result": "relaxed_infeasible"}
+{"k": 30, "m": 59388, "masks": [59388], "result": "relaxed_infeasible"}
+{"k": 30, "m": 62939, "masks": [62939], "result": "relaxed_infeasible"}
+{"k": 30, "m": 63446, "masks": [63446, 128982], "result": "relaxed_infeasible"}
+{"k": 30, "m": 64731, "masks": [64731], "result": "relaxed_infeasible"}
+{"k": 30, "m": 64979, "masks": [64979], "result": "relaxed_infeasible"}
+{"k": 30, "m": 65179, "masks": [65179], "result": "relaxed_infeasible"}
+{"k": 30, "m": 65235, "masks": [65235], "result": "relaxed_infeasible"}
+{"k": 30, "m": 65366, "masks": [65366], "result": "relaxed_infeasible"}
+{"k": 30, "m": 65478, "masks": [65478], "result": "relaxed_infeasible"}
+{"k": 30, "m": 79865, "masks": [79865, 81913], "result": "relaxed_infeasible"}
+{"k": 30, "m": 81627, "masks": [81627], "result": "relaxed_infeasible"}
+{"k": 30, "m": 81849, "masks": [81849], "result": "relaxed_infeasible"}
+{"k": 30, "m": 81912, "masks": [81912], "result": "relaxed_infeasible"}
+{"k": 30, "m": 93150, "masks": [93150], "result": "relaxed_infeasible"}
+{"k": 30, "m": 93918, "masks": [93918, 98014], "result": "relaxed_infeasible"}
+{"k": 30, "m": 94073, "masks": [94073], "result": "forced_divisor", "d": 90}
+{"k": 30, "m": 94140, "masks": [94140], "result": "relaxed_infeasible"}
+{"k": 30, "m": 94170, "masks": [94170], "result": "forced_divisor", "d": 2}
+{"k": 30, "m": 95966, "masks": [95966], "result": "relaxed_infeasible"}
+{"k": 30, "m": 97145, "masks": [97145], "result": "forced_divisor", "d": 20}
+{"k": 30, "m": 97502, "masks": [97502], "result": "forced_divisor", "d": 15}
+{"k": 30, "m": 97913, "masks": [97913], "result": "forced_divisor", "d": 15}
+{"k": 30, "m": 97998, "masks": [97998], "result": "relaxed_infeasible"}
+{"k": 30, "m": 98105, "masks": [98105], "result": "forced_divisor", "d": 10}
+{"k": 30, "m": 98168, "masks": [98168], "result": "forced_divisor", "d": 2}
+{"k": 30, "m": 108540, "masks": [108540], "result": "relaxed_infeasible"}
+{"k": 30, "m": 110547, "masks": [110547], "result": "forced_divisor", "d": 5}
+{"k": 30, "m": 111612, "masks": [111612], "result": "relaxed_infeasible"}
+{"k": 30, "m": 112569, "masks": [112569], "result": "relaxed_infeasible"}
+{"k": 30, "m": 112628, "masks": [112628], "result": "relaxed_infeasible"}
+{"k": 30, "m": 113371, "masks": [113371], "result": "relaxed_infeasible"}
+{"k": 30, "m": 113886, "masks": [113886], "result": "forced_divisor", "d": 15}
+{"k": 30, "m": 114131, "masks": [114131], "result": "relaxed_infeasible"}
+{"k": 30, "m": 114164, "masks": [114164], "result": "relaxed_infeasible"}
+{"k": 30, "m": 114331, "masks": [114331], "result": "relaxed_infeasible"}
+{"k": 30, "m": 114390, "masks": [114390, 114646], "result": "relaxed_infeasible"}
+{"k": 30, "m": 114609, "masks": [114609], "result": "relaxed_infeasible"}
+{"k": 30, "m": 114657, "masks": [114657], "result": "relaxed_infeasible"}
+{"k": 30, "m": 124796, "masks": [124796], "result": "relaxed_infeasible"}
+{"k": 30, "m": 124913, "masks": [124913], "result": "relaxed_infeasible"}
+{"k": 30, "m": 125659, "masks": [125659, 126683], "result": "forced_divisor", "d": 15}
+{"k": 30, "m": 126171, "masks": [126171], "result": "forced_divisor", "d": 15}
+{"k": 30, "m": 126555, "masks": [126555], "result": "forced_divisor", "d": 15}
+{"k": 30, "m": 126945, "masks": [126945], "result": "relaxed_infeasible"}
+{"k": 30, "m": 127868, "masks": [127868], "result": "relaxed_infeasible"}
+{"k": 30, "m": 128377, "masks": [128377, 130425], "result": "forced_divisor", "d": 18}
+{"k": 30, "m": 128606, "masks": [128606], "result": "relaxed_infeasible"}
+{"k": 30, "m": 128730, "masks": [128730], "result": "relaxed_infeasible"}
+{"k": 30, "m": 128884, "masks": [128884], "result": "relaxed_infeasible"}
+{"k": 30, "m": 129243, "masks": [129243], "result": "relaxed_infeasible"}
+{"k": 30, "m": 129494, "masks": [129494], "result": "forced_divisor", "d": 5}
+{"k": 30, "m": 129691, "masks": [129691], "result": "relaxed_infeasible"}
+{"k": 30, "m": 129750, "masks": [129750, 129758], "result": "relaxed_infeasible"}
+{"k": 30, "m": 129908, "masks": [129908], "result": "relaxed_infeasible"}
+{"k": 30, "m": 130169, "masks": [130169], "result": "forced_divisor", "d": 15}
+{"k": 30, "m": 130361, "masks": [130361], "result": "forced_divisor", "d": 10}
+{"k": 30, "m": 130420, "masks": [130420], "result": "relaxed_infeasible"}
+{"k": 30, "m": 130529, "masks": [130529], "result": "relaxed_infeasible"}
+{"k": 30, "m": 130699, "masks": [130699], "result": "relaxed_infeasible"}
+{"k": 30, "m": 130947, "masks": [130947], "result": "relaxed_infeasible"}
+{"k": 30, "m": 114169, "masks": [114169], "result": "relaxed_infeasible"}
+{"k": 30, "m": 130718, "masks": [130718], "result": "relaxed_infeasible"}
+{"k": 36, "m": 87795, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
