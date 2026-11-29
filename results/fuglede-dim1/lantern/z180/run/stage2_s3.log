@@ -16,3 +16,10 @@ UNKNOWN 18 [3, 9, 10, 20, 36, 60, 180] OPTIMAL UNKNOWN
 UNKNOWN 18 [2, 3, 9, 10, 12, 18, 30, 90] OPTIMAL UNKNOWN
 UNKNOWN 18 [3, 6, 9, 10, 12, 18, 30, 90] OPTIMAL UNKNOWN
 UNKNOWN 18 [2, 3, 9, 10, 15, 18, 30, 90] OPTIMAL UNKNOWN
+UNKNOWN 18 [3, 6, 9, 10, 15, 18, 30, 90] OPTIMAL UNKNOWN
+UNKNOWN 18 [3, 9, 10, 12, 15, 18, 30, 90] OPTIMAL UNKNOWN
+{"N": 180, "pairs": 11401, "already_decided": 9042}
+k=2: 122 shadows; decided 122; solver calls 0; 0s
+k=3: 211 shadows; decided 211; solver calls 0; 0s
+k=4: 3639 shadows; decided 3639; solver calls 0; 0s
+k=9: 2739 shadows; decided 2739; solver calls 0; 0s

@@ -306,3 +306,15 @@
 {"k": 10, "m": 115208, "result": "exact_infeasible"}
 {"k": 10, "m": 118792, "result": "exact_infeasible"}
 {"k": 10, "m": 122881, "result": "exact_infeasible"}
+{"k": 10, "m": 2713, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
+{"k": 10, "m": 2776, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
+{"k": 10, "m": 2841, "result": "exact_infeasible"}
+{"k": 10, "m": 2904, "result": "exact_infeasible"}
+{"k": 10, "m": 3353, "result": "exact_infeasible"}
+{"k": 10, "m": 3416, "result": "exact_infeasible"}
+{"k": 10, "m": 3609, "result": "exact_infeasible"}
+{"k": 10, "m": 3672, "result": "exact_infeasible"}
+{"k": 10, "m": 3864, "result": "exact_infeasible"}
+{"k": 10, "m": 6425, "result": "exact_infeasible"}
+{"k": 10, "m": 6488, "result": "exact_infeasible"}
+{"k": 10, "m": 6681, "result": "exact_infeasible"}

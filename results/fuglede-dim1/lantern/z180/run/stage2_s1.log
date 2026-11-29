@@ -19,3 +19,8 @@ UNKNOWN 20 [2, 5, 10, 12, 60, 90] OPTIMAL UNKNOWN
 UNKNOWN 20 [2, 4, 5, 6, 10, 12, 60] OPTIMAL UNKNOWN
 UNKNOWN 20 [2, 4, 5, 10, 12, 15, 60] OPTIMAL UNKNOWN
 UNKNOWN 20 [2, 5, 6, 10, 12, 15, 60] OPTIMAL UNKNOWN
+UNKNOWN 20 [2, 5, 10, 12, 15, 18, 60] OPTIMAL UNKNOWN
+UNKNOWN 20 [2, 5, 6, 10, 12, 20, 60] OPTIMAL UNKNOWN
+{"N": 180, "pairs": 11394, "already_decided": 8411}
+k=6: 7188 shadows; decided 7188; solver calls 0; 0s
+k=14: 37 shadows; decided 37; solver calls 0; 0s
