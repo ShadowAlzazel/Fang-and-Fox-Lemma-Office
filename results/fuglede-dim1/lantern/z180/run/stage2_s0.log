@@ -1,1 +1,3 @@
 {"N": 180, "pairs": 11386, "already_decided": 0}
+k=5: 562 shadows; decided 562; solver calls 345; 18s
+UNKNOWN 12 [2, 3, 6, 10, 36] OPTIMAL UNKNOWN
