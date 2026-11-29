@@ -23,3 +23,4 @@ k=2: 122 shadows; decided 122; solver calls 0; 0s
 k=3: 211 shadows; decided 211; solver calls 0; 0s
 k=4: 3639 shadows; decided 3639; solver calls 0; 0s
 k=9: 2739 shadows; decided 2739; solver calls 0; 0s
+UNKNOWN 18 [3, 4, 9, 10, 30, 90] UNKNOWN UNKNOWN
