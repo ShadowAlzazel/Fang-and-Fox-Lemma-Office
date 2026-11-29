@@ -2,3 +2,5 @@
 {"k": 10, "m": 2264, "masks": [2264], "result": "forced_divisor", "d": 2}
 {"k": 10, "m": 33417, "masks": [33417], "result": "forced_divisor", "d": 10}
 {"k": 12, "m": 4822, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
+{"k": 18, "m": 34918, "result": "unknown", "relaxed": "UNKNOWN", "exact": "UNKNOWN", "limit": 120.0}
+{"k": 20, "m": 19676, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
