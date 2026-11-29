@@ -1,2 +1,3 @@
 {"k": 20, "m": 23772, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 900.0}
 {"k": 30, "m": 87818, "masks": [87818], "result": "forced_divisor", "d": 12}
+{"k": 60, "m": 89947, "masks": [89947], "result": "forced_divisor", "d": 12}
