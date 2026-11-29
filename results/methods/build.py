@@ -301,6 +301,128 @@ def fig_mechanisms(rows):
             + "".join(body) + "</svg>")
 
 
+# ---------------------------------------------------------------- figure 5: the twisted-coset lemma
+Z180 = os.path.join(HERE, "..", "fuglede-dim1", "lantern", "z180")
+
+
+def twist_cases():
+    """The two worked cases, checked against twist_lemma.py."""
+    sys.path.insert(0, Z180)
+    from twist_lemma import Twist
+    tw = Twist(180)
+    a = tw.check([3, 5, 6, 15, 20, 36, 60, 180], 30)
+    b = tw.check([4, 5, 6, 10, 12, 18, 20, 30, 60], 20)
+    assert (a["rule"], a["d"], a["m"], a["g"], a["q"]) == ("ii", 4, 45, 60, 15), a
+    assert (b["rule"], b["d"], b["m"], b["g"], b["q"]) == ("iii", 2, 15, 180, 15), b
+    return tw
+
+
+def fig_twist():
+    # panel a: counting. Z_180 as 45 fibers j + 45Z (4 points each), in three cosets of 3Z (15 fibers each)
+    A = []
+    A.append(text(180, 22, "Counting: |A| = 30", 15, "var(--ink)", "middle", "600"))
+    A.append(text(180, 40, "shadow {3, 5, 6, 15, 20, 36, 60, 180}", 12.5, "var(--muted)", "middle"))
+    x0, step, cw, ch, gap = 64, 19, 13, 7.5, 1.5
+    for r in range(3):
+        y = 76 + r * 50
+        A.append(text(10, y + 21, f"{r} + 3ℤ", 12.5, "var(--ink)", "start", "600" if r == 0 else "normal", MONO))
+        for c in range(15):
+            x = x0 + c * step
+            hot = r == 0
+            j = r + 3 * c
+            for t in range(4):
+                A.append(f'<rect x="{x}" y="{y + t * (ch + gap):.1f}" width="{cw}" height="{ch}" rx="1.5" '
+                         f'style="fill:{"var(--s1)" if hot else "var(--surface)"};fill-opacity:{0.22 if hot else 1};'
+                         f'stroke:{"var(--s1)" if hot else "var(--muted)"};stroke-opacity:{1 if hot else 0.6}" stroke-width="{1.2 if hot else 0.8}">'
+                         f'<title>the point {j + 45 * t} of Z180, in the fiber {j} + 45Z</title></rect>')
+    # bracket over the hot coset
+    yb = 70
+    A.append(f'<path d="M{x0} {yb} V{yb - 5} H{x0 + 14 * step + cw} V{yb}" style="fill:none;stroke:var(--s1)" stroke-width="1.6"/>')
+    A.append(text(x0 + (14 * step + cw) / 2, yb - 9, "one twisted sum τ ≠ 0 on all 15 fibers", 12.5, "var(--ink)", "middle", halo=True))
+    A.append(text(180, 252, "so all 15 fibers meet A: ≥ 15 points here", 13, "var(--ink)", "middle", "600"))
+    A.append(text(180, 270, "but 3 ∈ S, so each coset of 3ℤ has 30/3 = 10", 12.5, "var(--muted)", "middle"))
+    left = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 282" style="flex:360 1 288px" role="img" '
+            f'aria-label="Z_180 drawn as 45 fibers of 4 points in three cosets of 3Z; in one coset the order-4 twisted sum is the same nonzero number on all 15 fibers, '
+            f'so it needs 15 points, but it holds only 10">' + "".join(A) + "</svg>")
+    # panel b: congruence. 15 cosets of 15Z, one signed count tau != 0, counts = tau mod 2
+    B = []
+    B.append(text(180, 22, "Congruence: |A| = 20", 15, "var(--ink)", "middle", "600"))
+    B.append(text(180, 40, "shadow has 6, 10, 30 but not 2", 12.5, "var(--muted)", "middle"))
+    B.append(text(180, 66, "15 cosets of 15ℤ; in each, #even − #odd = τ ≠ 0", 12.5, "var(--ink)", "middle"))
+    bx, bstep, bw = 23, 21, 18
+    rows = [("if τ is odd: every count is odd, ≥ 1", "1", "var(--s1)", "15 odd numbers: the sum is odd, never 20"),
+            ("if τ is even: every count is even, ≥ 2", "2", "var(--s1)", "the sum is at least 30 > 20")]
+    for i, (head, digit, col, foot) in enumerate(rows):
+        y = 100 + i * 84
+        B.append(text(180, y, head, 12.5, "var(--ink)", "middle", "600"))
+        for c in range(15):
+            x = bx + c * bstep
+            B.append(f'<rect x="{x}" y="{y + 8}" width="{bw}" height="{bw}" rx="3" style="fill:{col};fill-opacity:0.25;stroke:{col}" stroke-width="1.3">'
+                     f'<title>the coset {c} + 15Z (12 points): its count is {"odd" if digit == "1" else "even and at least 2"}</title></rect>')
+            B.append(text(x + bw / 2, y + 8 + bw / 2 + 4.5, digit, 12.5, "var(--ink)", "middle", "600", MONO))
+        B.append(text(180, y + 46, foot, 12.5, "var(--muted)", "middle"))
+    B.append(text(180, 270, "either way |A| ≠ 20, so 2 must be in the shadow", 13, "var(--ink)", "middle", "600"))
+    right = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 282" style="flex:360 1 288px" role="img" '
+             f'aria-label="15 cosets of 15Z with the same nonzero signed count; odd counts give an odd total, even counts give at least 30, so a set of 20 is impossible">'
+             + "".join(B) + "</svg>")
+    return left, right
+
+
+def census_cover(tw):
+    """How the Z_180 census decided each pair, and whether the lemma alone also closes it."""
+    import glob
+    import json
+    run = os.path.join(Z180, "run")
+    pairs = [tuple(p) for p in json.load(open(os.path.join(run, "pairs_180.json")))["pairs"]]
+    how = {}
+    for f in sorted(glob.glob(os.path.join(run, "pairs_180*.jsonl"))):
+        for line in open(f):
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if r.get("result") in (None, "unknown"):
+                continue
+            for m in r.get("masks", [r["m"]]):
+                how[(m, r["k"])] = r["result"]
+    D = tw.D[1:]
+    rows = {}
+    for m, k in pairs:
+        h = how[(m, k)]
+        h = "lemma" if h in ("fiber_lemma", "twist_lemma") else h
+        closes = tw.check([D[i] for i in range(len(D)) if m >> i & 1], k) is not None
+        tot, yes = rows.get(h, (0, 0))
+        rows[h] = (tot + 1, yes + closes)
+    return rows
+
+
+COVER_NAMES = [("relaxed_infeasible", "no set of that size vanishes on S"), ("forced_divisor", "a missing divisor is forced"),
+               ("exact_infeasible", "the exact model is infeasible"), ("lemma", "fiber lemma (19) and the last five (5)")]
+
+
+def fig_cover(rows):
+    W, left, right, top, rowh, barh = 460, 10, 10, 8, 68, 22
+    scale = (W - left - right) / max(t for t, _ in rows.values())
+    body = []
+    for i, (key, name) in enumerate(COVER_NAMES):
+        tot, yes = rows[key]
+        y = top + i * rowh
+        body.append(text(left, y + 14, name, 13, "var(--ink)", "start", "600"))
+        body.append(text(left, y + 30, f"{tot:,} pairs · the lemma alone closes {yes:,}", 12.5, "var(--muted)", "start"))
+        x, yb = left, y + 36
+        for v, col, lab in [(yes, "var(--s1)", "the twisted-coset lemma closes it too"), (tot - yes, "var(--muted)", "only the solver decides it")]:
+            w = v * scale
+            if v == 0:
+                continue
+            body.append(f'<rect x="{x:.1f}" y="{yb}" width="{max(w - 2, 1.5):.1f}" height="{barh}" rx="3" '
+                        f'style="fill:{col};fill-opacity:{1 if col == "var(--s1)" else 0.45}"><title>{name}: {v:,} pairs, {lab}</title></rect>')
+            x += w
+    h = top + len(COVER_NAMES) * rowh + 4
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {h}" style="max-width:600px;display:block;margin:0 auto" role="img" '
+            f'aria-label="For each way the Z_180 census decided a pair, how many the twisted-coset lemma alone also closes: 42,231 of 45,580 in all">'
+            + "".join(body) + "</svg>")
+
+
 # ---------------------------------------------------------------- the page
 def build():
     seams_svg, seam_counts = fig_seams()
@@ -315,10 +437,21 @@ def build():
                 mech_rows.append((f[0],) + tuple(int(v) for v in f[1:]))
     mech_svg = fig_mechanisms(mech_rows)
     mech_table = "".join(f'<tr><td>ℤ<sub>{r[0]}</sub></td><td class="num">{sum(r[1:])}</td>' + "".join(f'<td class="num">{v}</td>' for v in r[1:4]) + '<td class="num">0</td></tr>' for r in mech_rows)
+    tw = twist_cases()
+    twist_left, twist_right = fig_twist()
+    cover = census_cover(tw)
+    assert sum(t for t, _ in cover.values()) == 45580 and sum(y for _, y in cover.values()) == 42231, cover
+    cover_svg = fig_cover(cover)
+    cover_table = "".join(f'<tr><td>{name}</td><td class="num">{cover[key][0]:,}</td><td class="num">{cover[key][1]:,}</td>'
+                          f'<td class="num">{cover[key][0] - cover[key][1]:,}</td></tr>' for key, name in COVER_NAMES)
+    cover_table += (f'<tr><td><b>all pairs</b></td><td class="num"><b>45,580</b></td><td class="num"><b>42,231</b></td>'
+                    f'<td class="num"><b>3,349</b></td></tr>')
     html = open(os.path.join(HERE, "page.template.html"), encoding="utf-8").read()
     for key, val in {"{{FIG_SEAMS}}": seams_svg, "{{FIG_SUBST}}": f'<div class="panels">{subst_left}{subst_right}</div>',
                      "{{FIG_SHADOW}}": '<div class="panels three">' + "".join(shadow_panels) + "</div>",
-                     "{{FIG_MECH}}": mech_svg, "{{MECH_TABLE}}": mech_table}.items():
+                     "{{FIG_MECH}}": mech_svg, "{{MECH_TABLE}}": mech_table,
+                     "{{FIG_TWIST}}": f'<div class="panels">{twist_left}{twist_right}</div>',
+                     "{{FIG_COVER}}": cover_svg, "{{COVER_TABLE}}": cover_table}.items():
         assert html.count(key) == 1, key
         html = html.replace(key, val)
     open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(html)

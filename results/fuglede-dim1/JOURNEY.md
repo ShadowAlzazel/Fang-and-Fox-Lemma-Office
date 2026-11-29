@@ -225,6 +225,60 @@ Fibering arguments of this kind are standard in the Coven–Meyerowitz and Łaba
 
 **Correction to the near-miss subsection above.** The ℤ₉₀ "joint" case is exactly this situation (p = 2, M = 45). The prime 2 *is* forced there: the solver had timed out on that single-divisor model, which is all our "no single forced divisor" label meant. The other seven near misses are forced up to the same closure (6, 10, 30), so 2 is forced for them too. So in ℤ₃₆, ℤ₆₀, ℤ₇₂ and ℤ₉₀ every suspicious shadow dies in one of the three ways: no set of that size, a forced missing prime power, or a forced missing T2 product. In ℤ₉₀ the prime-power count is 389, of which 8 rest on the lemma. The subsection above is left as written; this note corrects it.
 
+### The result: no counterexample in ℤ₁₈₀ (added 2026-11-29)
+
+**Computed (computer-assisted, not refereed).** All 45,580 (shadow, size) pairs are decided, and none is realized. Final audit (`remaining.py`, 11:37 UTC; data in [lantern/z180/run/](lantern/z180/run/)):
+
+| how the pair died | pairs |
+| --- | --- |
+| no set of that size vanishes on S (relaxed model infeasible, propagated to larger shadows) | 20,405 |
+| a missing divisor is forced (single-divisor model infeasible) | 17,930 |
+| the exact model is infeasible | 7,221 |
+| fiber lemma | 19 |
+| twisted-coset lemma (below) | 5 |
+| **realized: a spectral set that does not tile** | **0** |
+
+So every spectral subset of ℤ₁₈₀ tiles. Tile ⇒ spectral already holds (fact 2 plus Łaba 2002), so **Fuglede's conjecture holds in ℤ₁₈₀, in both directions**. It rests on Coven–Meyerowitz, Łaba (2002) and Łaba–Londner (T2 for period 900), plus this computation.
+
+**The last five pairs.** CP-SAT had not decided five pairs in 900 s each. Each falls to a short argument, and the argument generalizes the fiber lemma.
+
+**Lemma (twisted cosets).** Let A ⊆ ℤ_N have size k and shadow S. Let ξ₀ be a frequency whose order d is not in S, and let H = mℤ_N. Let Σ be the set of η in H^⊥ = (N/m)ℤ_N with order(ξ₀ + η) ∉ S, g the gcd of N and the elements of Σ, K = (N/g)ℤ_N, and q = gm/N, the number of cosets of H in a coset of K. Suppose every divisor e > 1 of N/g is in S, so that A has kg/N points in every coset of K. Then:
+
+- (i) N/g divides k;
+- (ii) k ≥ m;
+- (iii) if d = p^j is a prime power: when p | q, also p | kg/N; otherwise kg/N ≥ q·r, where r ∈ {1, …, p} is congruent to (kg/N)/q mod p.
+
+*Proof.* The twisted coset sums T(a) = Σ_{x∈a+H} 1_A(x)·e(−xξ₀/N) only involve the Fourier coefficients of 1_A at ξ₀ + Σ, so T is constant on each coset of K. The T(a) add up to the coefficient at ξ₀, which is nonzero because d ∉ S. So on some coset of K, all q cosets of H have the same nonzero twisted sum, and each of them meets A. That gives kg/N ≥ q, which is (ii). For (iii): a sum of p-power roots of unity is congruent to its number of terms modulo 1 − ζ, so those q counts are congruent mod p, and each is at least 1. ∎
+
+With Σ = {0} this is the generalized fiber lemma above. Fibering and congruences modulo 1 − ζ are standard tools (Coven–Meyerowitz, Łaba–Londner). What is ours is this packaging as a census filter.
+
+**The five, as polynomial arguments** (each checkable by hand):
+
+- **|A| = 20, three shadows without 2** (each contains 6, 10, 30). B(X) = A(−X) vanishes at every 15th root of unity ζ ≠ 1, since −ζ has order 6, 10 or 30. So B ≡ c·(1 + X + ⋯ + X¹⁴) mod X¹⁵ − 1, and A(−1) = B(1) = 15c. But A(−1) ≡ |A| = 20 (mod 2) and |A(−1)| ≤ 20, so A(−1) = 0. Then Φ₂ divides A, so 2 would be in the shadow.
+- **|A| = 60, shadow = every divisor except 2, 9 and 45.** The same with 45 in place of 15 (−ζ has order 6, 10, 18, 30 or 90): 45 | A(−1), A(−1) is even and |A(−1)| ≤ 60, so A(−1) = 0.
+- **|A| = 30, shadow {3, 5, 6, 15, 20, 36, 60, 180}.**
+  - C(X) = A(iX) vanishes at the 45th roots of unity of orders 5, 9, 15 and 45, because iζ then has order 20, 36, 60 or 180.
+  - So C mod X⁴⁵ − 1 is (X⁴⁵ − 1)/(X³ − 1) times a polynomial of degree ≤ 2, and its coefficients repeat with period 3.
+  - The coefficient at X^j is the twisted sum Σ_t 1_A(j + 45t)·i^(j+45t) over the 4-point fiber j + 45ℤ. If the three repeating values were all 0, then A(i) = C(1) = 0, and 4 would be in the shadow.
+  - So for some r, all 15 fibers with j ≡ r (mod 3) meet A, which puts at least 15 points in the coset r + 3ℤ. But 3 ∈ S, so A is equidistributed mod 3 and that coset has only 30/3 = 10.
+
+**Checks of the lemma (all passed).**
+
+- **Exhaustive.** We took every subset of ℤ_N for N = 12, 18, 20, 24, 28, 30, and 36 (for ℤ₃₆, with one element fixed, by translation invariance), computed exactly with integer remainders mod Φ_d (`realized.c`, which matches an independent Python brute force on ℤ₁₂). The lemma excludes none of the 1,889 realized (shadow, size) pairs.
+- **The test has teeth.** On ℤ₃₆ the lemma forbids 3,123 (shadow, size) pairs on 140 of the 152 realized shadows; the old fiber bound forbids 257 of them.
+- **Structured sets.** 16,000 structured sets in ℤ₆₀, ℤ₇₂, ℤ₉₀ and ℤ₁₈₀ (unions of cosets, CRT product sets, tile-like products, perturbations), with exact shadows: the lemma excludes none of them.
+
+**How much of the census it explains** (Observed). Run alone on all 45,580 pairs, the lemma closes 42,231 (92.7%) in 2.6 s: 13,814 by the count (ii) and 28,417 by the congruence (iii). For 42,207 of them CP-SAT had also found no set (relaxed 19,540 of 20,405, forced 15,774 of 17,930, exact 6,893 of 7,221). The other 24 are the 19 fiber-lemma pairs and the last five. So 42,207 pairs now have two independent verdicts, and the other 3,349 rest on CP-SAT alone.
+
+**What it does and does not mean.**
+
+- It is Fuglede in ℤ₁₈₀, computer-assisted. It is not refereed, not in Lean, and not dimension 1, which needs every N.
+- Before we call it new, three things are needed:
+  - an independent re-run of the 3,349 solver-only pairs and of the clique-number stage (the referee role Alo usually takes);
+  - a literature check, since a 2026 paper could already cover N = p²q²r;
+  - in time, a human-readable proof that handles the remaining mechanisms by lemma, as section 3 of the methods page suggests.
+- For the next orders (252, 300, 396, …): run the lemma first, so that the solver sees only what it leaves.
+
 ## Honesty notes
 
 - Nothing here proves or refutes Fuglede in dimension 1. Section 2's checks are in proven cases. Sections 3a–3d are lenses and known theorems, drawn.

@@ -63,3 +63,17 @@ The shards journal to `pairs_180.s<i>of4.jsonl` and resume from it. Validated on
 
 - **Forced divisors.** When sets of size k with shadow ⊇ S exist, `realize_pairs.py` now asks, for each missing divisor d, whether every such set also vanishes at d. If so, the pair is closed, and so is every larger shadow that still leaves d out. Only shadows with no single forced divisor reach the full exact model. On ℤ₉₀ this closed 593 of 632 pairs and cut most shards from up to 39 s to 1–2 s.
 - **Pooling.** `supervisor180c.sh` pools whatever is still undecided across all journals into one list (`remaining.py`, which is also the final audit), re-splits it and escalates: 4×1 workers at 120 s, 2×2 at 900 s, then 1×4 at 3,600 s and 7,200 s.
+
+## Result and the twisted-coset lemma (added 2026-11-29)
+
+**The census is complete: all 45,580 (shadow, size) pairs are decided, and none is realized.** The run data is in [`run/`](run/) (journals, logs, pair lists; the same files as on branch `z180-run`). To re-audit:
+
+```bash
+cd run && python3 ../remaining.py
+```
+
+It prints `"undecided": 0, "candidates": 0`, with 20,405 relaxed-infeasible, 17,930 forced-divisor, 7,221 exact-infeasible, 19 fiber-lemma and 5 twisted-coset-lemma verdicts.
+
+- **`twist_lemma.py`.** The twisted-coset lemma, which generalizes `fiber_lemma.py` and adds a congruence mod p (statement and proof in its docstring and in journey §6). It closed the last 5 pairs, which CP-SAT had not decided in 900 s each (`run/pairs_180_twist.jsonl`). Run alone on every pair, it closes 42,231 of 45,580 in about 3 s: `python3 twist_lemma.py 180 run/pairs_180.json`.
+- **`realized.c`.** Every realized (shadow, size) pair of ℤ_N, by exhaustive Gray-code enumeration with exact integer remainders mod Φ_d. Usage `realized N L prefix`: it enumerates the low L elements on top of a fixed prefix of the high ones, so prefixes run in parallel. It matches an independent Python brute force on ℤ₁₂. `run36.sh` does ℤ₃₆ with one element fixed (shadows are translation-invariant), 8 × 2³² subsets in about 10 minutes on 4 cores. Outputs are in [`realized_out/`](realized_out/).
+- **`validate_twist.py`.** Soundness test: the lemma must allow every realized pair. On ℤ₁₂, ℤ₁₈, ℤ₂₀, ℤ₂₄, ℤ₂₈, ℤ₃₀ and ℤ₃₆ (1,889 realized pairs) there are 0 violations. On 16,000 structured sets of ℤ₆₀, ℤ₇₂, ℤ₉₀ and ℤ₁₈₀ with exact shadows there are also 0 violations. The lemma forbids sizes on 140 of the 152 realized shadows of ℤ₃₆, so the test has teeth. Run `python3 validate_twist.py 12 18 20 24 28 30 36 -- 60 72 90 180` (about a minute).

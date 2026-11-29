@@ -1,0 +1,7 @@
+{"N": 180, "pairs": 942, "already_decided": 0}
+UNKNOWN 36 [2, 3, 6, 9, 10, 12, 18, 20, 36, 60, 180] OPTIMAL UNKNOWN
+UNKNOWN 36 [2, 3, 6, 9, 12, 15, 18, 20, 36, 60, 180] OPTIMAL UNKNOWN
+UNKNOWN 36 [2, 3, 6, 9, 12, 18, 20, 30, 36, 60, 180] OPTIMAL UNKNOWN
+UNKNOWN 36 [3, 4, 6, 9, 10, 12, 18, 20, 30, 36, 60, 90, 180] OPTIMAL UNKNOWN
+k=36: 942 shadows; decided 938; solver calls 419; 1538s
+INCOMPLETE {"N": 180, "shard": "0/4", "pairs": 942, "decided": {"forced_divisor": 933, "exact_infeasible": 5}, "undecided": 4, "seconds_this_run": 1538}
