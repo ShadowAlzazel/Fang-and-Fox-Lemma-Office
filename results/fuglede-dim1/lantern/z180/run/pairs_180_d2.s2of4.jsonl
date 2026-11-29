@@ -7,3 +7,4 @@
 {"k": 30, "m": 52058, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 600.0}
 {"k": 30, "m": 87498, "result": "exact_infeasible"}
 {"k": 30, "m": 39898, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 600.0}
+{"k": 30, "m": 87962, "result": "exact_infeasible"}
