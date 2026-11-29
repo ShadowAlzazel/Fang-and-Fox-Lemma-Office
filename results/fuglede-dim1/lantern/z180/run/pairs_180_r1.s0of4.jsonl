@@ -132,3 +132,6 @@
 {"k": 36, "m": 130851, "masks": [130851], "result": "forced_divisor", "d": 4}
 {"k": 36, "m": 130947, "masks": [130947], "result": "forced_divisor", "d": 4}
 {"k": 36, "m": 130977, "masks": [130977, 130993, 131041, 131057], "result": "forced_divisor", "d": 3}
+{"k": 36, "m": 122614, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
+{"k": 36, "m": 130932, "masks": [130932, 131060], "result": "forced_divisor", "d": 2}
+{"k": 36, "m": 131056, "masks": [131056], "result": "forced_divisor", "d": 2}
