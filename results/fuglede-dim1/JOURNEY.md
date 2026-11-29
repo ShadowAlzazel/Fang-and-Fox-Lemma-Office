@@ -199,6 +199,16 @@ The dense shadows (many divisors, large cliques) are where the time goes: the se
 - **Tested, mixed: unit symmetry.** Multiplication by a unit fixes 0 and preserves G_S, and moves any second clique vertex of order d onto N/d, so only |S| second vertices need trying (`omega_sym.c`). It is correct (byte-identical on ℤ₆₀ to ℤ₁₂₀) and fast on most hard level-12 shadows, but splitting the search loses the global colouring bound, so it is not uniformly faster. Not used in the run.
 - **To try: the Delsarte LP bound.** Average the autocorrelation of a clique over the unit group. That gives a feasible point of a linear program with one variable g_d ≥ 0 per divisor d ∈ S: maximize 1 + Σ φ(d) g_d subject to 1 + Σ c_d(j) g_d ≥ 0 for every divisor j of N, where c_d(j) is Ramanujan's sum. Its optimum bounds ω(G_S). It has at most 17 variables, so it is cheap. To be part of a proof it needs exact rational dual certificates, not floating point.
 
+### From exact clique numbers to bounds (added 2026-11-29)
+
+On the dense levels even the bounded search was slow: level 12 ran for 90 minutes without finishing. Exact clique numbers turn out to be unnecessary there. A spectral set A with shadow S has |A| = ω(G_S), and k₀(S) = ∏_{p^j ∈ S} p divides |A| (the factors Φ_{p^j} of the mask). So for every shadow it is enough to check the multiples of k₀(S) between valid bounds lb ≤ ω ≤ ub, and only the sizes that would fail (T1) or (T2) need the exact realizability model.
+
+- **lb** comes from exact smaller shadows, by monotonicity.
+- **ub** is the clique-coclique bound with the exact complementary shadow.
+- **Effect.** The divisibility condition alone rules out more than half of the hard level-12 shadows. Levels 12 to 17 (9,402 shadows) need only 3,099 (shadow, size) checks.
+- **Validation.** On ℤ₁₂₀, with only levels ≤ 8 treated as exact, the bounds contain the true value for all 9,949 denser shadows, and every genuinely suspicious pair is a candidate. On ℤ₉₀ the sharded solver closes all 632 pairs; the two that needed a longer retry are the near-miss family above.
+- **The ℤ₁₈₀ run** is now 45,580 pairs: 42,481 from the exact levels 0–11 and 3,099 from the dense levels, in 4 journaled shards with escalating retries.
+
 ## Honesty notes
 
 - Nothing here proves or refutes Fuglede in dimension 1. Section 2's checks are in proven cases. Sections 3a–3d are lenses and known theorems, drawn.

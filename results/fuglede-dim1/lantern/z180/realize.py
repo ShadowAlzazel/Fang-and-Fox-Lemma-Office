@@ -7,7 +7,6 @@ First a relaxed model without the != constraints (shadow contains S); if that is
 case is closed. A realized suspicious shadow would be a spectral set that fails T1 or T2.
 """
 import sys, time, json
-sys.path.insert(0, __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), ".."))
 from shadow import cyclotomic
 from ortools.sat.python import cp_model
 from shadows import Shadows
@@ -41,7 +40,7 @@ def solve(N, k, S, D, tables, exact, limit):
             for i, e in enumerate(exprs):
                 b = m.NewBoolVar(f"nz{d}_{i}"); m.Add(e != 0).OnlyEnforceIf(b); bs.append(b)
             m.AddBoolOr(bs)
-    s = cp_model.CpSolver(); s.parameters.max_time_in_seconds = limit; s.parameters.num_workers = 8
+    s = cp_model.CpSolver(); s.parameters.max_time_in_seconds = limit; s.parameters.num_workers = int(__import__('os').environ.get('CPSAT_WORKERS', '8'))
     st = s.Solve(m)
     A = [a for a in range(N) if st in (cp_model.OPTIMAL, cp_model.FEASIBLE) and s.Value(x[a])]
     return s.StatusName(st), A

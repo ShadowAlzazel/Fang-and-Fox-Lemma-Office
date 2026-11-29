@@ -42,3 +42,19 @@ OFFICE_RUN_WORKTREE=$(realpath ../../../../../office-z180-run) nohup ./persister
 ```
 
 The supervisor skips stage 1 when `om_180.bin` is present, and stage 2 skips every shadow already in `prop_180.jsonl`.
+
+## Current run: bounds instead of exact clique numbers on the dense levels (added 2026-11-29)
+
+Exact clique numbers above level 11 (shadows with 12 or more divisors) were taking hours. They are not needed. A spectral set with shadow S has size ω(G_S), and that size is a multiple of k₀(S) = ∏_{p^j ∈ S} p. So it is enough to check every multiple of k₀ between a lower bound and an upper bound for ω.
+
+- The lower bound comes from exact smaller shadows (ω is monotone).
+- The upper bound is the clique-coclique bound with the exact complementary shadow.
+- Validated on ℤ₁₂₀ (pretending only levels ≤ 8 are exact): the bounds never miss the true value, and all 2,464 genuinely suspicious pairs are among the candidates.
+
+```bash
+python3 bounds_census.py    # needs om_180.ckpt / om_180.level (levels <= 11 exact); writes bounds_pairs_180.json
+python3 build_pairs.py      # pairs_180.json: 42,481 exact pairs + 3,099 dense candidates = 45,580
+nohup ./supervisor180b.sh > /dev/null 2>&1 &   # 4 shards x 1 worker, then retries with 4 workers and longer limits
+```
+
+The shards journal to `pairs_180.s<i>of4.jsonl` and resume from it. Validated on ℤ₉₀ (632 pairs, all closed): the 2 cases that needed a retry were the near-miss family.
