@@ -133,3 +133,7 @@ Both were accepted by the upstream `tools/check.sh` locally (statement: only its
 The proof is their certificate with new data (`../a400814/lantern/cert814.py`, `gen814.py`): the same 105 cell types and substitution table, the minor-star indicator, and one extra step. For the minor stars, the residual of the recurrence maps to a middle vector and then to a −1 eigenvector; all of them vanish at the observed cell. Both files credit @darylmartis.
 
 **Watch.** The proof's check fails until the statement merges. If #88917 is still open an hour after #88888 merges, merge upstream `main` into its branch and push (CLAIMING.md, lesson 3).
+
+### Result (added 2026-11-29, 22:38 UTC)
+
+**Both merged and credited to @ShadowAlzazel.** The statement (#88888) merged first, byte-identical to our file. The proof (#88917) followed after its branch was refreshed against the new `main`, and is listed as "Proof accepted · statement being verified", **18 points**. Neither PR had been picked up by the checker for about 9 hours; merging upstream `main` into each branch (CLAIMING.md, lesson 3) got both checked within an hour.
