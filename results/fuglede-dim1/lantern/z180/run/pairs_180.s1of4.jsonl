@@ -2249,3 +2249,6 @@
 {"k": 20, "m": 88088, "result": "exact_infeasible"}
 {"k": 20, "m": 102473, "result": "exact_infeasible"}
 {"k": 20, "m": 104472, "result": "exact_infeasible"}
+{"k": 20, "m": 16605, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
+{"k": 20, "m": 16845, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
+{"k": 20, "m": 16857, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
