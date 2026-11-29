@@ -93,3 +93,9 @@
 {"k": 90, "m": 92091, "masks": [92091, 98235, 126907, 128955, 131003], "result": "forced_divisor", "d": 10}
 {"k": 90, "m": 95611, "masks": [95611, 97659, 130427], "result": "forced_divisor", "d": 18}
 {"k": 90, "m": 96171, "masks": [96171, 96235, 98219, 130987], "result": "forced_divisor", "d": 6}
+{"k": 90, "m": 97707, "masks": [97707], "result": "forced_divisor", "d": 10}
+{"k": 90, "m": 128315, "masks": [128315, 128827, 130363], "result": "forced_divisor", "d": 10}
+{"k": 90, "m": 81787, "masks": [81787], "result": "forced_divisor", "d": 90}
+{"k": 90, "m": 95227, "masks": [95227, 96251], "result": "forced_divisor", "d": 30}
+{"k": 90, "m": 124795, "result": "exact_infeasible"}
+{"k": 90, "m": 127979, "masks": [127979], "result": "forced_divisor", "d": 6}

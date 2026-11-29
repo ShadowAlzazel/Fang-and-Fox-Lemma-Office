@@ -9,3 +9,4 @@
 2026-11-29T06:33:03Z round 1: 1932 pairs, 4 shards x 1 workers, limit 120 s
 2026-11-29T07:35:00Z supervisor D started (pooling, big groups split across shards): {"pairs": 45580, "decided": {"exact_infeasible": 7198, "relaxed_infeasible": 20172, "forced_divisor": 17716}, "undecided": 494, "of_which_unknown_so_far": 57, "candidates": 0}
 2026-11-29T07:35:00Z round 1: 494 pairs, 4 shards x 1 workers, limit 120 s
+2026-11-29T08:33:26Z round 2: 62 pairs, 4 shards x 1 workers, limit 600 s
