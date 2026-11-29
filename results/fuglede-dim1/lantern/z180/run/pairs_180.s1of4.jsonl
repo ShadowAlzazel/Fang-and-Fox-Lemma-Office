@@ -2220,3 +2220,5 @@
 {"k": 20, "m": 69705, "result": "exact_infeasible"}
 {"k": 20, "m": 71704, "result": "exact_infeasible"}
 {"k": 20, "m": 16589, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
+{"k": 20, "m": 16601, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
+{"k": 20, "m": 16841, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
