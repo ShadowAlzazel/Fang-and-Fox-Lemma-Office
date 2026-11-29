@@ -31,3 +31,7 @@ UNKNOWN 20 [4, 5, 6, 10, 12, 18, 20, 30, 60] OPTIMAL UNKNOWN
 UNKNOWN 20 [4, 5, 6, 10, 12, 20, 30, 36, 60] OPTIMAL UNKNOWN
 UNKNOWN 20 [4, 5, 6, 10, 12, 18, 20, 30, 36, 60] OPTIMAL UNKNOWN
 UNKNOWN 20 [4, 5, 6, 10, 12, 18, 20, 30, 60, 90] OPTIMAL UNKNOWN
+UNKNOWN 20 [4, 5, 6, 10, 12, 20, 30, 36, 60, 180] OPTIMAL UNKNOWN
+k=20: 2749 shadows; decided 2743; solver calls 586; 2606s
+k=45: 256 shadows; decided 256; solver calls 783; 2654s
+INCOMPLETE {"N": 180, "shard": "1/4", "pairs": 11394, "decided": {"exact_infeasible": 2038, "relaxed_infeasible": 6377, "forced_divisor": 2973}, "undecided": 6, "seconds_this_run": 2654}
