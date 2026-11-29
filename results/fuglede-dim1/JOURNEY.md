@@ -106,6 +106,23 @@ The discrete shadow of this picture is the digit tile {Σ εₖ4ᵏ} ⊂ ℤ_{4^
 - **Replay (not done).** Compiling it means running the repository's build and verify scripts under its pinned Lean 4.23.0 and Mathlib, which is third-party code, and Lean can execute code at compile time. This session's safety check blocked it, and we left it for ShadowAlzazel to decide. GitHub's web pages for that repository are not reachable from this session, so we could not read its CI result either.
 - **Status:** **Claimed**, statement faithful on reading, kernel replay pending.
 
+## 4b. Update, 2026-11-29: the T2 replay passed
+
+ShadowAlzazel approved the replay on 2026-11-28. This section adds to section 4 and leaves its text as written then.
+
+- **What ran.** [infinityscroll/coven-meyerowitz-t2](https://github.com/infinityscroll/coven-meyerowitz-t2) at commit `46d6973` (13 Sep 2026), folder `formal/`, through its own `verify_characterization.sh`. Toolchain: the official Lean 4.23.0 release (commit `50aaf68`); Mathlib from the standard `lake exe cache get`.
+- **Safeguards.** We read the scripts and scanned every Lean source first: no `#eval`, `run_cmd`, `IO` or `initialize`. The compile step ran with every proxy variable removed, so the third-party code had no network access.
+- **Result.** Receipt `status=PASS`, finished 2026-11-29 00:25 UTC. Five checks passed: the full T2 replay and the four characterization modules (definitions, T1, sufficiency, semantics audit).
+- **Axioms.** `#print axioms` for the three headline theorems, `FullCovenMeyerowitz.integer_tile_cyclotomic_product`, `finite_integer_tiling_T2` and `arbitrary_integer_tile_T2`, reports only `propext`, `Classical.choice` and `Quot.sound`, Lean's standard axioms. None of the 176 axiom reports in the log contains `sorryAx`.
+
+What this does and does not settle:
+
+- The Lean kernel accepts (T2) for every finite tile of ℤ, in the form section 4 read as faithful. That is a machine check of the proof, not a referee report: the paper is still an unrefereed preprint, and faithfulness rests on our reading of the statement.
+- **Tile ⇒ spectral in dimension 1 now follows on paper.** Every finite tile of ℤ satisfies (T1) (Coven–Meyerowitz 1999) and (T2) (this claim), and T1 + T2 imply spectral (Łaba 2002). The proven reduction in section 1 (Dutkay–Lai) carries this from ℤ to tiles of ℝ.
+- **The open half is spectral ⇒ tile.** In ℤ₁₈₀ that was already the only open direction (section 1), so next steps 1 and 2 are unchanged and are now the live ones. Step 3 is done.
+- **No credit yet.** The Left to Solve problem `dim_1` asks for both directions, and the chain above is not in Lean end to end.
+- **Status:** **Claimed** (unrefereed), kernel replay **passed** on our machine.
+
 ## 5. Next steps
 
 1. **ℤ₁₈₀, spectral ⇒ tile.** Search by shadow, not by set:
