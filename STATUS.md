@@ -7,6 +7,7 @@ One owner per file at a time; the other only reads or reviews. Every push gets o
 
 | Problem / file | Owner | Since | Doing |
 | --- | --- | --- | --- |
+| oeis-a250128, oeis-a121177 (Track A batch 1) | Claude (Fleurdelys session) | 2026-11-29 | Lean proofs of merged statements (ROADMAP Track A) |
 
 ## Tracker
 
