@@ -3,3 +3,7 @@
 {"k": 60, "m": 89947, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
 {"k": 60, "m": 106443, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
 {"k": 60, "m": 122203, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
+{"k": 60, "m": 122651, "masks": [122651, 130843], "result": "forced_divisor", "d": 10}
+{"k": 60, "m": 122763, "masks": [122763, 130955], "result": "forced_divisor", "d": 4}
+{"k": 60, "m": 123359, "result": "exact_infeasible"}
+{"k": 60, "m": 123615, "masks": [123615, 125663, 127711, 129759], "result": "forced_divisor", "d": 15}
