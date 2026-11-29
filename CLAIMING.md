@@ -248,3 +248,23 @@ Credit check on the site: all four statements show "stated it in Lean" by @Shado
 ### Corrected checklist step 7
 
 7. If the problem was unformalized: open PR 1 (statement) and PR 2 (proof) together, from two one-file branches cut from upstream `main`. PR 2 fails its check until PR 1 merges. Watch PR 1; as soon as it merges, merge upstream `main` into the PR 2 branch and push, so its check re-runs and it merges. If either PR is green but still open after an hour, do the same for it.
+
+## Community problem proposals (added 2026-11-29)
+
+Since 2026-11-29 (upstream commits `dc39482511` and `0245fce9bd`; announced by the site's founder on X at 10:35 UTC), anyone can add an open problem that is not listed yet.
+
+- **Proposal.** One file, `content/proposals/<id>.json`, with these keys: `id`, `title`, `statement` (markdown + TeX), `why_open`, `references` (1–10 https links), `fields` (from the list in `tools/proposal_check.py`), `proposer` (must be the PR author), and optionally `authors` and `year`.
+  - Check it locally with `python3 -I tools/proposal_check.py content/proposals/<id>.json`.
+  - Its HTML filter rejects any `<` followed by a letter, even inside math, so write `$r > p^2q^2$`, not `$p^2q^2 < r$`.
+  - The PR title must be `Problem proposal: <title>`, and the PR adds only that file.
+- **The vote.** A bot tallies every 30 minutes (`tools/proposal_vote.py`) and merges when all of these hold:
+  - 3 approvals of the current version, from reviewers whose GitHub accounts are at least 60 days old and who already have a merged contribution here;
+  - no request for changes (one objection blocks until it is answered);
+  - the PR has been open at least 48 hours;
+  - no maintainer hold.
+- **After the merge.** The problem is listed under "Community proposals", credited to the proposer, priced as difficulty 60, open: about 50 points for the first Lean proof.
+  - A Lean statement `statements/<id>.lean` is still needed before anyone can prove it.
+  - The proposer has no head start on the proof. Same lesson as before: have statement and proof ready to open together.
+- **Review reports.** The same page lets two established contributors confirm a report that a formal statement is mistranslated, or that a "new" result was known. Confirmed reports are credited on a reviewers' board.
+
+Our first proposal: Fuglede spectral ⇒ tile in ℤ₁₈₀, branch `oma/proposal-fuglede-z180` on the fork. The census is disclosed in its `why_open` text.

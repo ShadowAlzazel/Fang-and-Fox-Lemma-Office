@@ -114,3 +114,22 @@ The a, b, c block of this substitution has eigenvalues 2 + √5, 2 − √5 and 
 - `lantern/boundary.py`, `lantern/arc_rules.py`, `lantern/gluing.py`: boundary arcs, the arc substitution and the gluing table.
 - `lantern/seam_formulas.py`: the closed forms, the recursion, and the checks against OEIS.
 - `figures/make_figure.py` → `figures/seams.svg`.
+
+## 5. Left to Solve: A400814 stated and proved in Lean (added 2026-11-29)
+
+By midday on 2026-11-29 others had moved: @darylmartis stated and proved A400813 in Lean (35 points), and @max-otc proved A400812. A400814 still had no statement, so we wrote both its statement and its proof and Arbiter opened them together:
+
+- statement [lefttosolve2/open-math-agents#88888](https://github.com/lefttosolve2/open-math-agents/pull/88888), file [claim/statements/oeis-a400814.lean.txt](../a400814/claim/statements/oeis-a400814.lean.txt);
+- proof [lefttosolve2/open-math-agents#88917](https://github.com/lefttosolve2/open-math-agents/pull/88917), file [claim/proofs/oeis-a400814.lean.txt](../a400814/claim/proofs/oeis-a400814.lean.txt).
+
+Both were accepted by the upstream `tools/check.sh` locally (statement: only its one `sorry`; proof: axioms `propext`, `Classical.choice`, `Quot.sound`).
+
+**How.** The statement reuses @darylmartis's merged A400813 model unchanged: nine marked hexagons with Tatham's substitution tables, enumerated cell by cell. Only the star predicate changes.
+
+- A Python port of their model (`../a400814/lantern/hexmodel.py`) reproduces A400813 exactly (n ≤ 8).
+- Tabulating every threefold junction by corner signature, exactly one signature reproduces A400814: three ordinary hexagons meeting at **corner 4**. It matches all 12 OEIS terms a(0)..a(11), and the conjectured recurrence and generating function hold on the model through n = 14. No junction type with a Gamma sector comes close.
+- Our exact generator (section 1) agrees with the geometry: every major star is centred at Kaplan vertex 5 of all three tiles (the vertex the A400813 file names), and every minor star at **Kaplan vertex 7**. Both are 120° corners.
+
+The proof is their certificate with new data (`../a400814/lantern/cert814.py`, `gen814.py`): the same 105 cell types and substitution table, the minor-star indicator, and one extra step. For the minor stars, the residual of the recurrence maps to a middle vector and then to a −1 eigenvector; all of them vanish at the observed cell. Both files credit @darylmartis.
+
+**Watch.** The proof's check fails until the statement merges. If #88917 is still open an hour after #88888 merges, merge upstream `main` into its branch and push (CLAIMING.md, lesson 3).
