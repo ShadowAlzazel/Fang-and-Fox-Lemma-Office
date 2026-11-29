@@ -4663,3 +4663,13 @@
 {"k": 18, "m": 87094, "masks": [87094, 95286, 119862, 128054], "result": "forced_divisor", "d": 12}
 {"k": 18, "m": 87142, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
 {"k": 18, "m": 87218, "result": "exact_infeasible"}
+{"k": 18, "m": 87266, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
+{"k": 18, "m": 87334, "masks": [87334, 95526, 120102, 128294], "result": "forced_divisor", "d": 12}
+{"k": 18, "m": 87346, "masks": [87346, 95538, 120114, 128306], "result": "forced_divisor", "d": 4}
+{"k": 18, "m": 87458, "masks": [87458, 95650, 120226, 128418], "result": "forced_divisor", "d": 4}
+{"k": 18, "m": 87590, "masks": [87590, 95782, 120358, 128550], "result": "forced_divisor", "d": 12}
+{"k": 18, "m": 87602, "masks": [87602, 87730, 95794, 120370, 95922, 120498, 128562, 128690], "result": "forced_divisor", "d": 4}
+{"k": 18, "m": 87714, "masks": [87714, 95906, 120482, 128674], "result": "forced_divisor", "d": 4}
+{"k": 18, "m": 87842, "masks": [87842, 96034, 120610, 128802], "result": "forced_divisor", "d": 4}
+{"k": 18, "m": 89126, "result": "exact_infeasible"}
+{"k": 18, "m": 89138, "masks": [89138, 97330, 121906, 130098], "result": "forced_divisor", "d": 4}
