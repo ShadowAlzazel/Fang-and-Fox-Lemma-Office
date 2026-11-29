@@ -14,3 +14,5 @@
 {"k": 18, "m": 34918, "result": "unknown", "relaxed": "UNKNOWN", "exact": "UNKNOWN", "limit": 120.0}
 {"k": 18, "m": 87138, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
 {"k": 18, "m": 87142, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
+{"k": 18, "m": 87266, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
+{"k": 20, "m": 19676, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
