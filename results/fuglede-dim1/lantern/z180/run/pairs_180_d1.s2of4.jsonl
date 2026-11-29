@@ -84,3 +84,5 @@
 {"k": 30, "m": 65491, "masks": [65491], "result": "relaxed_infeasible"}
 {"k": 30, "m": 126964, "masks": [126964], "result": "relaxed_infeasible"}
 {"k": 36, "m": 89779, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
+{"k": 60, "m": 89947, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
+{"k": 60, "m": 124319, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 120.0}
