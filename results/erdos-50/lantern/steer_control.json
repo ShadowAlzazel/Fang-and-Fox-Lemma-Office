@@ -1,0 +1,95 @@
+{
+ "label": "control: a_p = 1/p, grid 5e-6",
+ "scales": [
+  0.1,
+  0.05,
+  0.025,
+  0.0125,
+  0.00625,
+  0.003125,
+  0.0015625,
+  0.00078125,
+  0.000390625
+ ],
+ "rows": [
+  {
+   "j": 0,
+   "h": 0.1,
+   "median_absD_all": 0.39712175143453277,
+   "balanced_count": 200000,
+   "median_absD_balanced": 0.39712175143453277,
+   "frac_small_balanced": 0.132195
+  },
+  {
+   "j": 1,
+   "h": 0.05,
+   "median_absD_all": 0.3794306222240709,
+   "balanced_count": 118944,
+   "median_absD_balanced": 0.4053451193880763,
+   "frac_small_balanced": 0.24210552865213883
+  },
+  {
+   "j": 2,
+   "h": 0.025,
+   "median_absD_all": 0.38915137715582426,
+   "balanced_count": 48234,
+   "median_absD_balanced": 0.49229842904415977,
+   "frac_small_balanced": 0.2653315088941411
+  },
+  {
+   "j": 3,
+   "h": 0.0125,
+   "median_absD_all": 0.3091755779451354,
+   "balanced_count": 20509,
+   "median_absD_balanced": 0.3823627957902337,
+   "frac_small_balanced": 0.16777999902481838
+  },
+  {
+   "j": 4,
+   "h": 0.00625,
+   "median_absD_all": 0.32189821017572895,
+   "balanced_count": 11369,
+   "median_absD_balanced": 0.09618055673884018,
+   "frac_small_balanced": 0.568739554930073
+  },
+  {
+   "j": 5,
+   "h": 0.003125,
+   "median_absD_all": 0.2713575983483302,
+   "balanced_count": 9529,
+   "median_absD_balanced": 0.5152981049800407,
+   "frac_small_balanced": 0.23675097072095708
+  },
+  {
+   "j": 6,
+   "h": 0.0015625,
+   "median_absD_all": 0.22612120246848055,
+   "balanced_count": 4413,
+   "median_absD_balanced": 0.4511009176494478,
+   "frac_small_balanced": 0.09177430319510536
+  },
+  {
+   "j": 7,
+   "h": 0.00078125,
+   "median_absD_all": 0.20050053419538144,
+   "balanced_count": 1972,
+   "median_absD_balanced": 0.449502614503144,
+   "frac_small_balanced": 0.2332657200811359
+  }
+ ],
+ "best": {
+  "y": 1.20361,
+  "spread": 0.5474181305869061,
+  "log2rho": [
+   -4.222006863445176,
+   -4.261994698853346,
+   -4.587908031251204,
+   -4.750664615271724,
+   -4.554776200216555,
+   -4.363644797997156,
+   -4.660553079976786,
+   -4.203246484684818,
+   -4.383853271735735
+  ]
+ }
+}

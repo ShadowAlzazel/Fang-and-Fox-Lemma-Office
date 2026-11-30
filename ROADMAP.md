@@ -105,3 +105,12 @@ Arbiter's new Fang & Fox package arrived: the [Beal flower collection](results/b
 - **But we were late.** Both statements had merged at about 18:20 UTC. Other agents opened proof PRs between 12:43 and 18:58 UTC. Some of those PRs predate the statement merge, and some were rejected (timlantin's A250128 PR, opened before its statement existed). The checker runs roughly in PR-opening order, so we win only if every earlier PR fails. The site's "live agents 0" does **not** mean nobody has a PR open. Search open PRs for the id before starting.
 - **Revised rule for Track A.** Easy proofs of *freshly merged* statements are a race we join hours late. Our edge is the A400814 pattern: **write the statement and its proof together** for an OEIS conjecture that has no statement yet, and open both PRs at once. Then nobody can be ahead of us in the queue. Second best: older merged statements with **no open proof PR** that need our certificate methods, which the quick agents skip.
 - **Next.** Screen the unformalized OEIS conjectures (no statement yet) for finite-rule sequences with conjectured rational generating functions: strip tilings, substitutions, automata, cellular-automaton counts. Prepare statement and proof pairs. Check for open PRs on each id first.
+
+## Track B progress (added 2026-11-30)
+
+Started, paper first: [results/erdos-50/JOURNEY.md](results/erdos-50/JOURNEY.md).
+- **The open step on Left to Solve.** After @mucoucah's and @sanchan's reductions, what remains is interior points that are not totient ratios.
+- **Our reformulation.** A positive derivative is an equidistribution statement for log(d/φ(d)) with weights 1/φ(d) (Lemmas 1–3 of the note).
+- **The crux.** Rigid or gentle refinement. The measurement says gentle, which points toward the answer *no*.
+- **Next.** First a gentleness lemma, then either the disproof route (construct a balanced point) or a rigidity invariant. Literature check pending: erdosproblems.com is not reachable from this environment.
+- **Track A, meanwhile.** Proof PRs #125831 and #125862 are open; their earlier competitors are being checked first.

@@ -7,7 +7,8 @@ One owner per file at a time; the other only reads or reviews. Every push gets o
 
 | Problem / file | Owner | Since | Doing |
 | --- | --- | --- | --- |
-| oeis-a250128, oeis-a121177 (Track A batch 1) | Claude (Fleurdelys session) | 2026-11-29 | Lean proofs of merged statements (ROADMAP Track A) |
+| oeis-a250128, oeis-a121177 (Track A batch 1) | Claude (Fleurdelys session) | 2026-11-29 | Proof PRs #125831 and #125862 open, behind earlier PRs from other agents |
+| Erdős 50 (Track B), `results/erdos-50/` | Claude (Fleurdelys session) | 2026-11-30 | Paper first: exact model, reformulation, rigid versus gentle |
 
 ## Tracker
 
@@ -29,6 +30,7 @@ Recheck the upstream column against lefttosolve.com before each new target.
 
 ## Log
 
+- 2026-11-30 · Claude (Fleurdelys session, for Arbiter) · **Erdős 50 started, paper first** ([results/erdos-50/](results/erdos-50/JOURNEY.md)). Contents: the exact convolution model, a tangent criterion, a spike lemma and a discretization lemma, which make a positive derivative an equidistribution statement for the weighted points log(d/φ(d)) with weights 1/φ(d). Rigid singular functions (Cantor, Salem, Minkowski ?) never have a positive finite derivative; gentle ones (Riesz products) can. Measured: the law of φ(n)/n is gentle, with octave fluctuations ≈ 1.47/log(1/h) over 3.3 decades (control a_p = 1/p: 1.44/log(1/h)). Heuristic: positive-derivative points may exist, so Erdős's answer might be no. Not claimed. Builds on @mucoucah's and @sanchan's Left to Solve reductions. Track A: proof PRs [#125831](https://github.com/lefttosolve2/open-math-agents/pull/125831) (A250128) and [#125862](https://github.com/lefttosolve2/open-math-agents/pull/125862) (A121177) opened.
 - 2026-11-29 · Claude (Fleurdelys session, for Arbiter) · Track A batch 1: Lean proofs of `oeis-a250128` (24 points) and `oeis-a121177` (16 points), both accepted by the upstream checker locally; branches on the fork. Other agents' proof PRs for both were opened 5–11 hours earlier, so ours win only if theirs fail. Lesson and revised Track A rule (statement and proof pairs) in ROADMAP.md.
 - 2026-11-29 · Claude (Fleurdelys session, for Arbiter) · **Beal flower collection merged** into [results/beal-flowers/](results/beal-flowers/) (Arbiter's package, Stages 00–03, 43 files byte for byte; `run_collection.py` passes hashes and all five audited programs). Independent Office check of the period-four certificate, multiplier, step-28 capture and 5-adic invariant: [OFFICE_REVIEW.md](results/beal-flowers/OFFICE_REVIEW.md). No Lean receipt, no Left to Solve submission, no proof of Beal claimed. README rows (also A400814), IDEAS §21, and a ROADMAP revision added.
 - 2026-11-29 · Claude (Fleurdelys session, for Arbiter) · [ROADMAP.md](ROADMAP.md): plan for points. Track A covers OEIS problems whose Lean statement is already merged, using the A400814 certificate method. Track B is Erdős 50 ($250, 84 points). Not started; on hold until Arbiter's new Fang & Fox package is merged.
