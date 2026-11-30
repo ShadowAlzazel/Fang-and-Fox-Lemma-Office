@@ -122,3 +122,17 @@ Arbiter: we do not follow the Left to Solve reductions for Erdős 50; we use our
 - **Lean target:** `Erdos50.erdos_50` itself or its negation, built from our own lemmas.
 
 Details: [results/erdos-50/JOURNEY.md](results/erdos-50/JOURNEY.md), section 8.
+
+## Track B, steps 1 and 2 (added 2026-11-30)
+
+- **Step 1 (journey section 9).** Lemma 4, the last-prime identity, and Theorem 5, the Huxley reduction. A positive derivative forces the finite core A_{h^{−θ}} to hold mass 2Dh + o(h) near the point, for every θ > 12/17.
+- **Step 2 (journey section 10).**
+  - Lemma 9 (@mucoucah's R2, re-derived from the spike lemma) keeps every heavy atom away from such a point. So by Corollary 10 the light atoms carry everything.
+  - Globally the light atoms carry only 1 − F(1/θ) of the core (Dickman): 25% at Huxley's limit, 9% at the Cramér limit. A balanced point needs them over-represented by a factor of 4.0 to 10.6 at every scale.
+  - Measured at h = 7.8·10⁻⁵: 6–24% of allowed windows are full.
+  - Side results: distinct atoms (Lemma 8), Wiener-level Fourier energy that sees only seven atoms, and Proposition 11 (sketch: μ lives on a set of Hausdorff dimension 0).
+- **Direction.** Section 5's heuristic for *no* is weakened, and both answers remain open. Both routes now meet at one finite object: the light part of the core near the point.
+- **Next (step 3).**
+  - Branching odds: does a full allowed window have full allowed children?
+  - A Cramér-model computation for the lumpy core at θ = 1/2.
+  - For the proof route, a Rankin-tilt bound on how far light atoms can be over-represented.

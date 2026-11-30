@@ -264,3 +264,188 @@ The mass-weighted share of the smooth part follows 1 − L_Q/L_{P₀}: for examp
 1. A construction of a balanced point (answer *no*) must make the core A_{h^{−θ}} put the right mass near y at every scale h. Everything else is automatic, through Theorem 5 run in reverse; the converse direction is still to be written.
 2. **The Fourier view of the core.** Â_P(ξ) = ∏_{p<P}(1 − 1/p + e^{iξa_p}/p), with ξ ≈ 1/h ≫ P. Controlling the core is controlling oscillatory products whose phases ξ·a_p ≈ ξ/p run over the primes. That is the classical territory of exponential sums over primes with smooth phases (Vinogradov, van der Corput). It is also exactly where the Fang & Fox Fourier and shadow toolkit and the Black Swan "Fourier levels" apply.
 3. A proof of *yes* would need a rigidity inside this core.
+
+## 10. Step 2: who carries the mass near a point (added 2026-11-30)
+
+Step 1 left one finite object per scale: the core A_{h^{−θ}} near y. Step 2 looks at the core in three ways.
+- A scale recursion shows how the density at scale h is built from the core and from coarser scales.
+- The core's Fourier energy turns out to see only seven atoms.
+- **The main finding** splits the core into heavy and light atoms. At a point with a derivative, only light atoms may carry the mass, and globally they carry little of it.
+
+Notation is as in section 9, plus:
+- ρ_h(y) = μ(B(y, h))/2h, the local density;
+- κ_h(y) = A_{P₀}(B(y, h))/2h with P₀ = h^{−θ}, the core density;
+- θ_h = L_Q/L_{P₀}, with Q = 1/h; Mertens gives θ_h → θ.
+
+### 10a. The scale recursion (Proposition 7; Proven, sketch)
+
+**Proposition 7.** Let θ > 12/17, and let
+
+  R_h(y) = (1/((1 − θ_h)·log Q))·∫_{a_Q}^{a_{P₀}} dμ(y − δ)/δ.
+
+Integrating by parts shows that R_h is a logarithmic average of the left-hand densities μ([y − δ, y])/δ over h ≲ δ ≲ h^θ. Write ρ̃_h(y) = A_Q(B(y, h))/2h for the density of the discretized law, which Lemma 3′ ties to ρ_h. Then for every y,
+
+  ρ̃_h(y) = θ_h·κ_h(y) + (1 − θ_h)·R_h(y) + E_h(y),
+
+where |E_h(y)| is at most ε(h) times the largest local density at scales between h and h^θ, with ε(h) → 0.
+
+*Proof sketch.* Apply Lemma 4 to J = B(y, h), and estimate the smooth part exactly as in the proof of Theorem 5. Without a derivative, the near range and the top edge are bounded by the local densities there instead of by D. ∎
+
+**Innovation form.** ρ̃_h − R_h = θ_h·(κ_h − R_h) + E_h. The only new information at scale h is how far the core sits from the logarithmic average of the coarser scales. At a point with G′(y) = D, both R_h and κ_h tend to D.
+
+**Measured (Observed).** [`lantern/step2_core.py`](lantern/step2_core.py), θ = 3/4: 1,200 Lebesgue-random and 1,200 μ-random points in [0.25, 1.25], at h = 10⁻² down to 7.8·10⁻⁵ in octaves.
+- *Lebesgue points.* The median of log₂(κ_h/R_h) rises from −0.94 to −0.51, and its quartiles narrow from (−2.55, 0.03) to (−1.40, 0.12). So the core sits about 30% below the coarse average: a Lebesgue-typical point drifts down (section 10d).
+- *μ points.* The median falls from +2.53 to +0.83, while the upper quartile grows from 3.9 to between 7 and 9. These are the heavy atoms of 10c.
+- *Octave changes.* At Lebesgue points the median octave-to-octave change of log₂(κ_h/R_h) falls from 1.46 at the coarsest octave to 0.62 at the finest.
+- *Persistence.*
+  - Of the Lebesgue points with |log₂(κ/R)| ≤ 1 at one octave, 56% stay so at the next octave at the coarsest scales, and 78% at the finest.
+  - With the band ±0.5, the figures are 36% and 49%.
+  - No sampled point stays within ±0.5 at all eight octaves; 3 stay within ±1.
+
+### 10b. Distinct atoms, and what the Fourier energy sees (Lemma 8; Proven)
+
+**Lemma 8.** The atoms s_d = log(d/φ(d)), for squarefree d, are pairwise distinct.
+
+*Proof.* Suppose two different sets of primes S and T give the same sum. Remove the primes they share. Then S and T are disjoint and not both empty, and
+
+  ∏_{p∈S} p·∏_{p∈T}(p − 1) = ∏_{p∈T} p·∏_{p∈S}(p − 1).
+
+Let q be the largest prime in S ∪ T, say q ∈ S. Then q divides the left side. On the right, the primes of T differ from q, and each p − 1 with p ∈ S is smaller than q. So q does not divide the right side. ∎
+
+**Consequence (Wiener's theorem).** The mean of |Â_P|² over [−T, T] tends, as T → ∞, to the sum of the squared atom masses:
+
+  W_P² = Σ_d w_d² = L_P²·∏_{p<P}(1 + 1/(p − 1)²) ≍ 1/log² P.
+
+Over one octave band [T, 2T], the mean equals W_P² plus the pair correlation of the atoms at distances about 1/T.
+
+**Measured (Observed).** [`lantern/step2_bands.py`](lantern/step2_bands.py), 20,000 random frequencies per octave band, P = 10³ and 10⁴:
+- *Above 2P.* In every band from 2P up to 2¹⁴P, the mean of |Â_P|² is between 0.97 and 1.02 times W_P²; the standard error is 0.9%.
+- *Near ξ ≈ P.* There is a dip: 0.88 and 0.91 in [P, 2P]. There the phases ξ·a_p ≈ ξ/p of the largest primes are of order 1, not yet spread around the circle.
+- *Below P/2.* There is an excess, rising to 3.6 (P = 10³) and 2.2 (P = 10⁴) in the band at P/64. This is the coarse structure of μ.
+- *Log grid.* On a logarithmic grid over [P, 10⁴P], the median of |Â_P|/W_P is 0.73, the 99th percentile 2.35, and the maximum 3.3 (P = 10³) and 3.4 (P = 10⁴).
+
+So in L² the core's atoms look like a Poisson cloud at every fine scale.
+
+**But W_P² is a statement about seven atoms.** The atoms d = 1, 2, 3, 5, 6, 7, 10 carry 93.9% of the product ∏_p(1 + 1/(p − 1)²) = 2.826. Mean-square Fourier information sees little beyond the heaviest atoms, and 10c shows that the question lives in the light ones. So a Fourier attack must remove the heavy atoms first. One way keeps the product form, the tilt
+
+  A_P^{(σ)} = L_P·Σ_d φ(d)^{σ−1}·δ_{s_d}, with Fourier transform L_P·∏_{p<P}(1 + (p − 1)^{σ−1}·e^{iξa_p}).
+
+By Rankin's trick, the mass on atoms with φ(d) ≥ X is at most X^{−σ} times the tilted mass.
+
+### 10c. Heavy and light atoms (Lemma 9, Corollary 10; the main finding)
+
+Fix τ > 0. At scale h, call an atom s_d of the core A_{P₀} **heavy** if its weight w_d = L_{P₀}/φ(d) exceeds τh. A heavy atom alone adds more than τ/2 to κ_h. The other atoms are **light**.
+
+**Lemma 9 (no heavy atom near a point with a derivative).** Suppose G′(y) = D ∈ [0, ∞). Then
+
+  φ(d)·δ_d·log(1/δ_d) → ∞ as δ_d = |y − s_d| → 0.
+
+This is @mucoucah's log-ratio divergence (reduction R2, credited in section 1), restated in our coordinates. It is also the remark after Lemma 2, made precise. Such a y is never itself an atom: the spike of an atom at y would give μ([y, y + t]) ≥ c/log(1/t), which is far more than O(t).
+
+*Proof.* Fix η > 0.
+- First suppose d has no prime factor above 1/(ηδ_d). Lemma 2 puts mass at least (e^{−γ} − o(1))/(φ(d)·log(1/δ_d)) in [s_d, s_d + ηδ_d], to the right of s_d.
+  - If s_d < y, this mass lies inside B(y, δ_d) and outside B(y, (1 − η)δ_d).
+  - If s_d > y, it lies inside B(y, (1 + η)δ_d) and outside B(y, δ_d).
+- Either way, M(r) = μ(B(y, r)) grows by at least that much while r moves by ηδ_d. A derivative gives M(r) = 2Dr + o(r), so the growth is at most 2Dηδ_d + o(δ_d). Hence φ(d)·δ_d·log(1/δ_d) ≥ e^{−γ}/(2Dη + o(1)), and η was arbitrary.
+- If instead d has a prime factor above 1/(ηδ_d), then φ(d)·δ_d ≥ 1/(2η) directly. ∎
+
+**Corollary 10 (only light atoms near a balanced point).** Let G′(y) = D > 0 and θ > 12/17. For every τ > 0 and all small h, no atom of A_{h^{−θ}} within h of y is heavy. So the light atoms alone carry the window mass of Theorem 5:
+
+  (light part of A_{h^{−θ}})(B(y, h)) = 2Dh + o(h).
+
+*Proof.* By Mertens, w_d = L_{P₀}/φ(d) = (1 + o(1))·e^{−γ}/(θ·φ(d)·log(1/h)). For an atom at distance δ ≤ h, Lemma 9 together with δ·log(1/δ) ≤ h·log(1/h) gives φ(d)·h·log(1/h) → ∞. So w_d = o(h). ∎
+
+**How much do the light atoms carry? (Recalled and Observed.)**
+- *Recalled, classical.* Under A_{P₀}, log d/log P₀ has the limiting density e^{−γ}ρ(u), where ρ is Dickman's function. This is the law of the smooth part of a random integer.
+- At fixed τ, an atom is heavy at scale h when d is below 1/h up to logarithmic factors. So the heavy share tends to F(1/θ), with F(u) = e^{−γ}∫₀^u ρ(t) dt. For 1 ≤ u ≤ 2 this is F(u) = e^{−γ}(2u − u log u − 1).
+
+| θ | F(1/θ) | heavy share measured at h = 7.8·10⁻⁵: τ = 1, τ = 1/8 | light share 1 − F(1/θ) | factor 1/(1 − F(1/θ)) |
+| --- | --- | --- | --- | --- |
+| 1/2 (Cramér limit) | 0.906 | 0.914, 0.968 | 0.094 | 10.6 |
+| 0.6 | 0.832 | 0.829, 0.913 | 0.168 | 6.0 |
+| 2/3 (RH limit) | 0.781 | 0.773, 0.868 | 0.219 | 4.6 |
+| 12/17 (Huxley limit) | 0.752 | not measured | 0.248 | 4.0 |
+| 3/4 | 0.720 | 0.696, 0.808 | 0.280 | 3.6 |
+| 0.85 | 0.652 | 0.607, 0.737 | 0.348 | 2.9 |
+
+- The τ = 1 measurements sit within 0.05 of the Dickman values.
+- The τ = 1/8 ones are higher and drift down toward them as h falls (from 0.92 to 0.81 over eight octaves at θ = 3/4). The heavy threshold is d ≈ 1/(τh·log(1/h)) rather than 1/h. That moves u by about (log log(1/h) + log(1/τ))/(θ·log(1/h)), so the convergence is slow.
+
+**So a point with a positive derivative is a point where light atoms are over-represented by the factor in the last column, at every scale.** Globally, light atoms carry:
+- 28% of the core at θ = 3/4;
+- 25% in the core that Huxley's theorem forces us to keep (θ just above 12/17);
+- 22% under RH;
+- 9% at the Cramér limit.
+
+**Measured: how often are the allowed windows full? (Observed.)** [`lantern/step2_light.py`](lantern/step2_light.py) uses the same sample points as 10a.
+- At h = 7.8·10⁻⁵, take the Lebesgue-random windows that hold no heavy atom. These are the only windows that Lemma 9 allows near a balanced point.
+- The table shows how often the light atoms alone reach the coarse average R_h:
+
+| θ | 0.85 | 3/4 | 2/3 | 0.6 | 1/2 |
+| --- | --- | --- | --- | --- | --- |
+| median of light/R (τ = 1) | 0.83 | 0.64 | 0.44 | 0.30 | 0.09 |
+| light/R ≥ 1, τ = 1 | 33% | 24% | 18% | 14% | 6% |
+| light/R ≥ 1, τ = 1/8 | 23% | 13% | 6.5% | 4.1% | 1.0% |
+
+- *Where the heavy atoms are.* At θ = 3/4 they sit in only 7.5% of Lebesgue windows at the finest scale (19% at h = 10⁻²), yet they carry 82% of the Lebesgue-averaged core. At μ points they are in about 55% of windows and carry 99% of the core.
+- *Trend in h.* At every θ, the median of light/R in heavy-free windows rises as h falls. Over the eight octaves it goes from 0.45 to 0.64 at θ = 3/4, and from 0.00 to 0.09 at θ = 1/2.
+- *Already over-represented.* Near Lebesgue points the light atoms are over-represented by about a factor of 2 at θ = 3/4: median 0.64 against a global share of 0.30.
+  - They are the spike tails of heavier atoms: combs of children d′p at s_{d′} + a_p.
+  - A comb is smooth at scale h once its spacing, about log p/p², falls below h, that is, roughly once p > h^{−1/2}.
+
+![Left: the share of heavy-free windows whose light atoms reach a fraction x of the coarse average, for θ from 1/2 to 3/4. Right: the heavy share of the core against θ, measured and Dickman.](figures/fig_light.png)
+
+**What this means (Heuristic).**
+1. **At the Cramér limit the light core is lumpy.** The combs of primes near h^{−1/2} have spacing about h·log(1/h)/2, which is more than h. So an allowed window catches light mass only now and then.
+2. **The decisive object is the light part of A_{h^{−1/2}} near y.**
+   - Suppose primes in short intervals behave as Cramér's model predicts. Then Theorem 5 applies for every θ > 1/2.
+   - A balanced point then needs heavy-free windows full of lumpy light atoms at every scale, about ten times their typical share.
+   - Unconditionally, the same holds for θ just above 12/17, with the factor 4.0.
+3. **This weakens section 5's case for *no*.**
+   - Section 5 argued from gentleness alone. Lemma 9 adds a constraint that section 5 ignored: the heavy atoms carry most of the expected mass, and a balanced point must keep away from all of them.
+   - Under that constraint, full allowed windows are a minority at every θ we measured: 6–33% of allowed windows. These are frequencies, not yet the branching odds.
+   - It is not yet a case for *yes*. The trends in h are upward, and our scales are far from asymptotic: P₀ ≤ 113 at θ = 1/2.
+
+### 10d. How fast the density runs off (Observed; Proposition 11, Proven, sketch)
+
+Medians of ρ_h over 12 octaves, h = 0.1 down to 4.9·10⁻⁵:
+- **Lebesgue points:** ρ_h ≈ c/log(1/h), with c between 1.42 and 1.73 at every scale. A typical point loses density only logarithmically; this is the drift seen in 10a.
+- **μ points:** ρ_h grows like a power, about h^{−0.24}. log₂ρ_h rises by 0.24 per octave on average, from −0.61 to +2.17.
+
+**Proposition 11 (μ lives on a set of Hausdorff dimension 0).** For μ-almost every y,
+
+  lim inf_{h→0} log μ(B(y, h))/log h = 0.
+
+Hence μ is carried by a set of Hausdorff dimension 0.
+
+*Proof sketch.* Write y = Σ_{p | n} a_p for a random n, the events p | n being independent with probability 1/p. Fix ε > 0.
+- With probability about ε (Mertens), n has no prime factor in [Q^ε, Q). Then the part d of n below Q is its part below Q^ε. With probability at least F(2) = 0.906, d ≤ Q^{2ε}, because the logarithm of the smooth part has the same law at every scale.
+- The primes ≥ Q move y by at most 1/Q, with probability 1 − O(1/log Q).
+- Every n′ with the same primes below Q, and a tail at most 1/Q, lies within 1/Q of y. So μ(B(y, 1/Q)) ≥ (1 − o(1))·L_Q/φ(d) ≥ c·Q^{−2ε}/log Q.
+- Take Q_k = exp(exp(Ck)) with C large. Then the blocks [Q_k^ε, Q_k) are disjoint, the events are nearly independent, and they happen infinitely often almost surely (conditional Borel–Cantelli).
+So the lower local dimension is at most 2ε, for every ε > 0. The dimension statement is the standard density lemma: Falconer, *Techniques in Fractal Geometry*, Proposition 2.3, as we recall it. ∎
+
+We have not seen Proposition 11 stated, but it is close to Erdős's own singularity argument and is probably known; a literature check is pending.
+- Erdős proved that μ is singular. Proposition 11 is a much stronger form: μ sits on a set of Hausdorff dimension 0.
+- Points with a positive derivative have local dimension exactly 1 and a convergent density. Both Lebesgue measure and μ give the set of such points measure zero, so these points must be constructed, or ruled out, by hand.
+
+### 10e. Where step 2 leaves the two routes
+
+- **Disproof (answer *no*).**
+  - At every scale, and for every admissible θ, we need a heavy-free window whose light atoms reach the coarse average.
+  - The nested windows must keep finding such a child, with odds of at least about one half per octave.
+  - Next measurement: the branching odds themselves, that is, whether a full allowed window has full allowed children.
+- **Proof (answer *yes*).** Show that the light atoms of the core cannot be over-represented by the factor 1/(1 − F(1/θ)) at every scale. Candidate tools: the Rankin tilt of 10b, which keeps the product form, and the comb structure of the children d′p near the Cramér limit.
+- **Both routes now point at one finite object:** the light part of A_{h^{−θ}} near y. Here θ is just above 12/17 unconditionally, 2/3 under RH, and 1/2 under Cramér.
+- **Literature, still pending:** the erdosproblems.com forum, Erdős 1939, Tucker's theorem, and Proposition 11.
+
+**Reproduce step 2.** Run these in a directory that holds `fine/` from the section "Reproduce":
+
+```bash
+python3 step2_core.py 0.75                                                      # 10a, a few minutes
+for t in 0.5 0.6 0.667 0.75 0.85; do python3 step2_light.py $t 1,0.125; done   # 10c and 10d, seconds each
+python3 step2_bands.py 1000,10000 20000                                         # 10b, about 20 seconds
+python3 fig_step2.py                                                            # figures/fig_light.png
+```
+
+Raw numbers are in `lantern/step2_theta0.75.json`, `lantern/step2_light_theta*.json` and `lantern/step2_bands.json`. The per-point arrays (`.npz`) are not committed; `step2_light.py` rebuilds them in seconds.

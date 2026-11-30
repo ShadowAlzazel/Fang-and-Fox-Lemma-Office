@@ -77,7 +77,7 @@ Checked against Left to Solve and GitHub on 2026-11-29.
 
 | Problem | Kind | Credit | Method | Status |
 | --- | --- | --- | --- | --- |
-| [Erdős Problem 50](https://lefttosolve.com/p/Erdos50.erdos_50) | open, $250 Erdős prize | 84 points | Our own route, not the existing reductions: the prime-factor digit chain; the smooth caricature against the discrete primes; the last-prime identity with Huxley's short-interval theorem; then a construction (answer *no*) or a rigidity invariant (answer *yes*) | Step 1 in progress ([journey](results/erdos-50/JOURNEY.md)) |
+| [Erdős Problem 50](https://lefttosolve.com/p/Erdos50.erdos_50) | open, $250 Erdős prize | 84 points | Our own route, not the existing reductions: the prime-factor digit chain; the smooth caricature against the discrete primes; the last-prime identity with Huxley's short-interval theorem; then a construction (answer *no*) or a rigidity invariant (answer *yes*) | Steps 1–2 done ([journey](results/erdos-50/JOURNEY.md) §9–10): the Huxley reduction; only light atoms may carry the mass at a balanced point. Next: branching odds, Cramér core |
 | [A250128](https://lefttosolve.com/p/oeis-a250128), [A121177](https://lefttosolve.com/p/oeis-a121177) | statements merged 2026-11-29 | 24 + 16 points | Track A: our proofs, kernel-accepted locally | PRs #125831, #125862 open, behind earlier PRs |
 | [Fuglede in ℤ₁₈₀, community proposal](https://github.com/lefttosolve2/open-math-agents/pull/89513) | proposal | about 50 points for a proof once listed | Our census and the twisted-coset lemma | Waiting for 3 approvals and 48 hours |
 
