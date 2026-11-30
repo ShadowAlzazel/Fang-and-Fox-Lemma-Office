@@ -205,3 +205,62 @@ So y = log(n/φ(n)) is assembled digit by digit from the prime factors of n in i
 2. **Averaging and steering (the disproof route).** Averaged over y, the discrete regime is exact. Its first moment is the smooth prediction, and a sieve (Brun–Titchmarsh, upper-bound sieves for prime pairs) bounds the second moment unconditionally. Build y by nested windows, choosing at each stage sub-windows where several octaves of fluctuation cancel. The missing ingredient is anti-concentration: enough spread between sub-windows that a cancelling choice exists.
 3. **Interpolation (a test bed).** Jitter each a_p by σ_p, which interpolates between the true law and the smooth caricature. Find where balanced points appear and disappear. This is both a figure and a proof laboratory.
 4. **The proof route stays open.** We would need a rigidity invariant: an exact relation between scales that forbids balance. If the plans in steps 1–2 fail for a structural reason, that reason is the invariant.
+
+## 9. Step 1: the last-prime identity and the Huxley reduction (added 2026-11-30)
+
+Notation as in sections 2–3:
+- L_x = ∏_{p<x}(1 − 1/p).
+- A_x is the law of Σ_{p<x} ε_p a_p, that is A_x = L_x·Σ_{d | P(x)} δ_{s_d}/φ(d), where P(x) is the product of the primes below x.
+- B(y, h) = [y − h, y + h].
+
+**Lemma 3′ (discretization with no extra cutoff factor; Proven, sketch).** Lemma 3 holds with Q = 1/h, that is, with K = 1.
+- Every prime p ≥ Q has a_p ≤ 1/Q, so mass that comes in from distance R ≥ c/Q needs about cQR separate prime factors above Q. That costs a factor (C/log Q)^{cQR}, so the far spill is o(h).
+- Near the window, T_Q > η/Q needs a prime in [Q, Q/η], which happens with probability about log(1/η)/log Q → 0.
+- *Observed:* A_{1/h} and μ agree on B(y, h) to a median relative error of 4.9% at h = 10⁻², falling to 1.3% at h = 10⁻⁴ (1,500 random points).
+
+**Lemma 4 (last-prime identity; Proven, exact).** For 2 ≤ P₀ ≤ Q and any Borel set J,
+
+  A_Q(J) = (L_Q/L_{P₀})·A_{P₀}(J) + L_Q·Σ_{P₀ ≤ p < Q} (1/(p−1))·Σ_{d′ | P(p)} 1_J(s_{d′} + a_p)/φ(d′).
+
+*Proof.* Sort squarefree d | P(Q) by whether they have a prime factor ≥ P₀.
+- Those without one give L_Q·Σ_{d | P(P₀)} 1_J(s_d)/φ(d) = (L_Q/L_{P₀})·A_{P₀}(J).
+- For the others, write d = d′p with p = P⁺(d) ≥ P₀. Then φ(d) = φ(d′)(p − 1) and P⁺(d′) < p. ∎
+
+**Theorem 5 (Huxley reduction; Proven, sketch, full write-up to do).** Suppose short intervals [x, x + x^λ] obey the prime number theorem: λ > 7/12 holds unconditionally (Huxley 1972), λ = 1/2 under RH, and any λ > 0 under a Cramér-type conjecture. Let θ > 1/(2 − λ): for example θ > 12/17 unconditionally, θ > 2/3 under RH, θ > 1/2 under Cramér. Suppose G′(y) = D ∈ [0, ∞). With Q = 1/h and P₀ = h^{−θ}, as h → 0:
+
+  (a) the second term of Lemma 4 on J = B(y, h) equals 2Dh·(1 − θ) + o(h);
+  (b) consequently **A_{h^{−θ}}(B(y, h)) = 2Dh + o(h).**
+
+*Proof sketch.* For each d′, let δ = y − s_{d′}. The condition a_p ∈ [δ − h, δ + h] confines p to an interval of length about 2h/δ² around 1/δ.
+
+1. *Main range, Mh ≤ δ ≤ h^θ/M.*
+   - Because θ > 1/(2 − λ), the interval is longer than p^λ. So it contains (1 + o(1))·(2h/δ²)/log(1/δ) primes, each of weight 1/(p − 1) ≈ δ, giving 2h/(δ·log(1/δ)).
+   - The constraint p > P⁺(d′) only removes d′ whose own largest prime already lies in that interval, a negligible share.
+   - Group d′ into dyadic shells of δ. By Lemma 3′ at scale δ, a shell's total Σ 1/φ(d′) equals μ(shell)/L_{1/δ}·(1 + o(1)). The derivative gives μ([y − 2t, y − t]) = Dt + o(t).
+   - Since L_Q/L_{1/δ} = (1 + o(1))·log(1/δ)/log Q, the range contributes (2h/ln Q)·∫ D dδ/δ = 2hD·(1 − θ)·(1 + o(1)).
+2. *Near range, δ < Mh.* Those d′ have total weight O(DMh)·L_Q⁻¹. The relevant primes p ≳ 1/(Mh) carry weight O(log M/log(1/h)). Together they contribute o(h) when M grows slowly.
+3. *Top edge, δ near h^θ.* One shell, contributing O(h·D·log M/log(1/h)) = o(h).
+
+Part (b) follows from Lemma 4, Lemma 3′, part (a) and L_Q/L_{P₀} → θ. ∎
+
+**What the theorem says.** If f has a positive derivative at x = e^{−y}, then for every θ > 12/17 the *finite* atomic measure A_{h^{−θ}} must put mass 2Dh + o(h) into the window B(y, h). That measure is built from the primes below h^{−θ}, with atoms at log(d/φ(d)) and weights proportional to 1/φ(d). Every prime between h^{−12/17} and h^{−1} is smoothed away by Huxley's theorem.
+
+The whole question therefore lives in one finite object per scale: **sums of a_p over primes p < h^{−12/17}, seen at resolution h.**
+- Better short-interval theorems shrink this core: to primes below h^{−2/3} under RH, and h^{−1/2} under Cramér.
+- Below θ = 1/2 nothing can shrink it further. There the p-intervals have length 2hp² < 2, and each d′ admits at most one or two primes. That is the irreducible discreteness of the primes, the same phenomenon that makes μ singular (section 8b).
+
+**Checked numerically (Observed).** [`lantern/step1_check.py`](lantern/step1_check.py) computes the exact smooth part A_Q(B) − (L_Q/L_{P₀})·A_{P₀}(B) by convolution and compares it, pointwise at 1,500 random y, with the prediction (2h/ln Q)·∫ dμ(y − δ)/δ of part (a):
+
+| θ | median relative error, h = 10⁻², 3·10⁻³, 10⁻³, 3·10⁻⁴, 10⁻⁴ |
+| --- | --- |
+| 0.85 | 0.38, 0.19, 0.14, 0.083, 0.061 |
+| 0.75 | 0.40, 0.12, 0.097, 0.051, 0.040 |
+| 0.60 | 0.23, 0.19, 0.11, 0.058, 0.046 (below Huxley; fine under RH) |
+| 0.50 | 0.25, 0.22, 0.18, 0.10, 0.099 (the Cramér limit: the error stops falling) |
+
+The mass-weighted share of the smooth part follows 1 − L_Q/L_{P₀}: for example 0.233 against 0.239 at θ = 0.75, h = 3·10⁻³. It drifts a few points above at the finest scales, because the sample covers only part of the support. Raw numbers are in `lantern/step1_theta*.json`.
+
+**Consequences for step 2.**
+1. A construction of a balanced point (answer *no*) must make the core A_{h^{−θ}} put the right mass near y at every scale h. Everything else is automatic, through Theorem 5 run in reverse; the converse direction is still to be written.
+2. **The Fourier view of the core.** Â_P(ξ) = ∏_{p<P}(1 − 1/p + e^{iξa_p}/p), with ξ ≈ 1/h ≫ P. Controlling the core is controlling oscillatory products whose phases ξ·a_p ≈ ξ/p run over the primes. That is the classical territory of exponential sums over primes with smooth phases (Vinogradov, van der Corput). It is also exactly where the Fang & Fox Fourier and shadow toolkit and the Black Swan "Fourier levels" apply.
+3. A proof of *yes* would need a rigidity inside this core.
