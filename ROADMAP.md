@@ -114,3 +114,11 @@ Started, paper first: [results/erdos-50/JOURNEY.md](results/erdos-50/JOURNEY.md)
 - **The crux.** Rigid or gentle refinement. The measurement says gentle, which points toward the answer *no*.
 - **Next.** First a gentleness lemma, then either the disproof route (construct a balanced point) or a rigidity invariant. Literature check pending: erdosproblems.com is not reachable from this environment.
 - **Track A, meanwhile.** Proof PRs #125831 and #125862 are open; their earlier competitors are being checked first.
+
+## Track B, direction (added 2026-11-30)
+
+Arbiter: we do not follow the Left to Solve reductions for Erdős 50; we use our own method.
+- **Our route:** the prime-factor digit chain; the smooth caricature, which is absolutely continuous by Tucker's theorem, against the discrete primes; the last-prime identity splitting each window into a smooth regime and a discrete regime; then either a nested construction of a balanced point (answer *no*) or a rigidity invariant (answer *yes*).
+- **Lean target:** `Erdos50.erdos_50` itself or its negation, built from our own lemmas.
+
+Details: [results/erdos-50/JOURNEY.md](results/erdos-50/JOURNEY.md), section 8.

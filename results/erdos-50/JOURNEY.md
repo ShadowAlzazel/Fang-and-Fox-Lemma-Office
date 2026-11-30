@@ -164,3 +164,44 @@ python3 figures.py
 ```
 
 `control_law.py` is `exact_law.py` with a_p replaced by 1/p. `figures.py` needs matplotlib.
+
+## 8. Our route, independent of the Left to Solve reductions (added 2026-11-30)
+
+Arbiter's direction: we do not follow the existing reductions (R1, R2 and their H1/H2 splits) step by step, and we use our own method. Those reductions assume the answer is *yes* and look for a contradiction at each remaining kind of point. Our measurements point the other way, so the natural method is different: a construction. Sections 1 and 3 keep the credit lines for others' formal work. Nothing below depends on their hypotheses. Our Lean target, when we get there, is `Erdos50.erdos_50` itself or its negation.
+
+### 8a. The prime factors are the digits (Proven, exact)
+
+The density of {n : the smallest prime factor of n is p} is L_p/p, where L_p = ∏_{q<p}(1 − 1/q). Given that, divisibility by the larger primes is still independent. Hence the exact identity
+
+  μ = Σ_p (L_p/p)·τ_{a_p} ν_{>p},  ν_{>p} = law of Σ_{q>p} ε_q a_q,
+
+and the same identity for each ν_{>p}, with q running over primes above p.
+
+So y = log(n/φ(n)) is assembled digit by digit from the prime factors of n in increasing order, q₁ < q₂ < ⋯. It is a Markov digit expansion: from q, the next digit is r > q with probability (1/r)·∏_{q<r′<r}(1 − 1/r′) ≈ log q/(r log r). This is a cousin of the Egyptian-fraction and Sylvester expansions in Fang & Fox. Classically, the values log log q_k form approximately a Poisson process of rate 1.
+
+### 8b. Why the measure is singular: the primes are discrete (Proven or recalled, as marked)
+
+**The smooth caricature.** Replace the primes by a smooth density in the log-log scale: a Poisson process of rate 1 in u = log log p, with jumps e^{−e^u} ≈ 1/p.
+- The law of the sum is infinitely divisible, with Lévy measure of density 1/(t·log(1/t)) near 0. That measure is infinite and absolutely continuous.
+- By Tucker's theorem (as we recall it: Sato, *Lévy Processes and Infinitely Divisible Distributions*, Theorem 27.7; to be checked), the law is **absolutely continuous**.
+- So in the caricature, every interior point has a positive finite derivative, and the answer to Erdős's question would be no. The control a_p = 1/p is still discrete, which is why it behaves like the true law and not like the caricature.
+
+**The true law (Heuristic reconstruction of Erdős's mechanism, to be checked against his paper).**
+- For a point y drawn from μ, its own digits give approximations s_{q₁⋯q_k} with error about a_{q_{k+1}} ≈ 1/q_{k+1}.
+- A rare large gap, log q_{k+1} ≫ log(q₁⋯q_k), makes φ(q₁⋯q_k)·|y − s_{q₁⋯q_k}| tiny.
+- In the Poisson picture such gaps occur infinitely often almost surely. By Lemma 2, they force infinite upper density at μ-almost every point, so μ is singular to Lebesgue measure.
+
+**So the question sits exactly between two worlds.** In the smooth model every interior point has a positive derivative. With the true primes, the measure is singular. A balanced point must avoid the large-gap events at every scale (bounded type) *and* still see the right amount of mass. Bounded type alone is not enough: Lebesgue-typical points are of bounded type, and their density tends to 0.
+
+### 8c. Our plan
+
+1. **The last-prime identity and the two regimes (next, paper).** At scale h with cutoff Q, group the atoms of A_Q by their largest prime p:
+
+   A_Q(J) = L_Q·1_J(0) + Σ_{p<Q} π_{p,Q}·A_p(J − a_p),  π_{p,Q} = (1/p)·∏_{p<q<Q}(1 − 1/q).
+
+   - **Smooth regime.** For p ≥ h^{−12/17}, primes in the needed short intervals obey the prime number theorem (Huxley). This part of the window mass is then a smooth integral over coarser scales, gentle at every point.
+   - **Discrete regime.** For p < h^{−12/17}, the window sees primes in very short intervals.
+   - **Self-consistency (Heuristic).** At a balanced point, the discrete regime must supply a fraction of about 12/17 ≈ 0.71 of the mass at every scale. So a construction has to control it, and cannot avoid it.
+2. **Averaging and steering (the disproof route).** Averaged over y, the discrete regime is exact. Its first moment is the smooth prediction, and a sieve (Brun–Titchmarsh, upper-bound sieves for prime pairs) bounds the second moment unconditionally. Build y by nested windows, choosing at each stage sub-windows where several octaves of fluctuation cancel. The missing ingredient is anti-concentration: enough spread between sub-windows that a cancelling choice exists.
+3. **Interpolation (a test bed).** Jitter each a_p by σ_p, which interpolates between the true law and the smooth caricature. Find where balanced points appear and disappear. This is both a figure and a proof laboratory.
+4. **The proof route stays open.** We would need a rigidity invariant: an exact relation between scales that forbids balance. If the plans in steps 1–2 fail for a structural reason, that reason is the invariant.
