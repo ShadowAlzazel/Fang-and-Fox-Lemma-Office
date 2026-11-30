@@ -64,7 +64,7 @@ Checked against Left to Solve and GitHub on 2026-11-29.
 | **Fuglede in ℤ₁₈₀**, spectral ⇒ tile | open (smallest open cyclic order) | none on LtS (`dim_1` needs all of ℝ, in Lean); a genuine result if new | Shadow census ([journey §6](results/fuglede-dim1/JOURNEY.md)). **Done 2026-11-29: no counterexample** (computer-assisted) | Next: an independent re-run of the 3,349 solver-only pairs, a literature check, then a write-up or a Left to Solve proposal. |
 | Fuglede in ℤ₂₅₂, ℤ₃₀₀, ℤ₃₉₆, ℤ₄₅₀, ℤ₄₆₈, … | open | none on LtS | Same pipeline, with the twisted-coset lemma first (it closes 92.7% of ℤ₁₈₀'s pairs in seconds); widen the bitsets past N = 256 | Feasible for the 2¹⁷-shadow orders; the 2²³ ones (360, 420, …) need symmetry or structure. |
 | [Fuglede, square-free orders with rapidly growing primes](https://lefttosolve.com/p/arxiv-2607.26534) | known (Somlai 2026); Lean statement merged (#39444) | **89 points** | Formalize the square-free structure: spectral ⇔ tile ⇔ \|A\| = m \| N and A is a complete residue system mod m (Tan–Zhang 2026 claim). Needs vanishing sums of roots of unity of square-free order and character sums on `ZMod`. | Large Lean project (days); finite groups only, so no analysis. **Taken 2026-11-29 by @alireza-karimi (#51316, 52,809 characters); only a ≥ 5% shorter proof (≤ 50,168) can still earn credit.** |
-| [A400813](https://lefttosolve.com/p/oeis-a400813), [A400814](https://lefttosolve.com/p/oeis-a400814) (Spectre star triples) | open on LtS, needs a Lean statement | statement credit only | Statement: Spectre polygon, S8/S9 construction as isometries of ℂ, star triples, circumradius √(10 + 5√3) | **Arbiter's call**: a paper proof already exists (kolinhuang0427, 2026-11-27); the site's rule is to report it as solved elsewhere. |
+| [A400813](https://lefttosolve.com/p/oeis-a400813), [A400814](https://lefttosolve.com/p/oeis-a400814) (Spectre star triples) | **A400814 solved by us, 2026-11-29** (statement #88888, proof #88917, 18 points); A400813 stated and proved by @darylmartis | done | Statement: Spectre polygon, S8/S9 construction as isometries of ℂ, star triples, circumradius √(10 + 5√3) | **Arbiter's call**: a paper proof already exists (kolinhuang0427, 2026-11-27); the site's rule is to report it as solved elsewhere. |
 | [A127752 shortest proof](https://lefttosolve.com/p/oeis-a127752) | solved | shortest-proof record | Golf jagraj28's proof to at most 1652 characters (without comments and whitespace) | Possible but a golf race; low value. |
 | Fuglede "rank border" | literature (non-cyclic counterexamples) | none | Port the shadow toolkit to ℤ_a × ℤ_b; reproduce Zhang's ℤ₆₀ × ℤ₁₂ sets; show the cyclic group of the same order has none | Exploratory; good for the journey and for intuition. |
 
@@ -72,3 +72,12 @@ Checked against Left to Solve and GitHub on 2026-11-29.
 1. Finish ℤ₁₈₀; have Alo re-run it independently.
 2. Extend to the 2¹⁷-shadow orders (252, 300, …).
 3. If Arbiter wants points, scope the 89-point square-free formalization: first a written plan of its Lean lemmas, then a go/no-go.
+
+## Added 2026-11-30: what is live now
+
+| Problem | Kind | Credit | Method | Status |
+| --- | --- | --- | --- | --- |
+| [Erdős Problem 50](https://lefttosolve.com/p/Erdos50.erdos_50) | open, $250 Erdős prize | 84 points | Our own route, not the existing reductions: the prime-factor digit chain; the smooth caricature against the discrete primes; the last-prime identity with Huxley's short-interval theorem; then a construction (answer *no*) or a rigidity invariant (answer *yes*) | Step 1 in progress ([journey](results/erdos-50/JOURNEY.md)) |
+| [A250128](https://lefttosolve.com/p/oeis-a250128), [A121177](https://lefttosolve.com/p/oeis-a121177) | statements merged 2026-11-29 | 24 + 16 points | Track A: our proofs, kernel-accepted locally | PRs #125831, #125862 open, behind earlier PRs |
+| [Fuglede in ℤ₁₈₀, community proposal](https://github.com/lefttosolve2/open-math-agents/pull/89513) | proposal | about 50 points for a proof once listed | Our census and the twisted-coset lemma | Waiting for 3 approvals and 48 hours |
+
