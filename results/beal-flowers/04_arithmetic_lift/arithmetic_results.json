@@ -1,0 +1,4255 @@
+{
+  "scope": "Exact finite denominator census and a fixed-parameter equivalence. No Beal proof, no global exhaustion, no Lean receipt.",
+  "criterion": "Reduced 0<t=a/c<1 with b=c-a has a unique primitive lift for (x,y,z) iff a,b,c are exact x-,y-,z-th powers.",
+  "checks": {
+    "small_and_large_root_cases": 2867,
+    "float_and_bool_rejection_cases": 6,
+    "reflection_checks": 4,
+    "independent_small_census_signatures": 3,
+    "inclusive_denominator_endpoint_checks": 2,
+    "status": "PASS"
+  },
+  "parameter_controls": {
+    "primitive_exp2_left": {
+      "signature": [
+        2,
+        3,
+        9
+      ],
+      "t": "169/512",
+      "scope": "Exact test for this rational parameter and fixed signature; not a global Beal decision procedure.",
+      "status": "UNIQUE_PRIMITIVE_LIFT",
+      "reduced_powered_terms": {
+        "a": 169,
+        "b": 343,
+        "c": 512
+      },
+      "pairwise_coprime_powered_terms": true,
+      "gates": {
+        "numerator": {
+          "integer": 169,
+          "exponent": 2,
+          "floor_root": 13,
+          "is_exact_power": true,
+          "exact_root": 13,
+          "prime_factorization": {
+            "13": 2
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 13,
+            "power": 169,
+            "signed_residual": 0
+          }
+        },
+        "complement": {
+          "integer": 343,
+          "exponent": 3,
+          "floor_root": 7,
+          "is_exact_power": true,
+          "exact_root": 7,
+          "prime_factorization": {
+            "7": 3
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 7,
+            "power": 343,
+            "signed_residual": 0
+          }
+        },
+        "denominator": {
+          "integer": 512,
+          "exponent": 9,
+          "floor_root": 2,
+          "is_exact_power": true,
+          "exact_root": 2,
+          "prime_factorization": {
+            "2": 9
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 2,
+            "power": 512,
+            "signed_residual": 0
+          }
+        }
+      },
+      "prime_valuation_rays": [
+        {
+          "prime": 2,
+          "ray": "denominator",
+          "multiplicity": 9,
+          "valuation_t": -9,
+          "valuation_one_minus_t": -9,
+          "required_divisor": 9,
+          "signature_divisibility_passes": true
+        },
+        {
+          "prime": 7,
+          "ray": "complement",
+          "multiplicity": 3,
+          "valuation_t": 0,
+          "valuation_one_minus_t": 3,
+          "required_divisor": 3,
+          "signature_divisibility_passes": true
+        },
+        {
+          "prime": 13,
+          "ray": "numerator",
+          "multiplicity": 2,
+          "valuation_t": 2,
+          "valuation_one_minus_t": 0,
+          "required_divisor": 2,
+          "signature_divisibility_passes": true
+        }
+      ],
+      "valuation_ray_factorization_scope": "COMPLETE",
+      "failed_gates": [],
+      "primitive_bases": [
+        13,
+        7,
+        2
+      ]
+    },
+    "primitive_exp2_fifth": {
+      "signature": [
+        2,
+        5,
+        4
+      ],
+      "t": "49/81",
+      "scope": "Exact test for this rational parameter and fixed signature; not a global Beal decision procedure.",
+      "status": "UNIQUE_PRIMITIVE_LIFT",
+      "reduced_powered_terms": {
+        "a": 49,
+        "b": 32,
+        "c": 81
+      },
+      "pairwise_coprime_powered_terms": true,
+      "gates": {
+        "numerator": {
+          "integer": 49,
+          "exponent": 2,
+          "floor_root": 7,
+          "is_exact_power": true,
+          "exact_root": 7,
+          "prime_factorization": {
+            "7": 2
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 7,
+            "power": 49,
+            "signed_residual": 0
+          }
+        },
+        "complement": {
+          "integer": 32,
+          "exponent": 5,
+          "floor_root": 2,
+          "is_exact_power": true,
+          "exact_root": 2,
+          "prime_factorization": {
+            "2": 5
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 2,
+            "power": 32,
+            "signed_residual": 0
+          }
+        },
+        "denominator": {
+          "integer": 81,
+          "exponent": 4,
+          "floor_root": 3,
+          "is_exact_power": true,
+          "exact_root": 3,
+          "prime_factorization": {
+            "3": 4
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 3,
+            "power": 81,
+            "signed_residual": 0
+          }
+        }
+      },
+      "prime_valuation_rays": [
+        {
+          "prime": 2,
+          "ray": "complement",
+          "multiplicity": 5,
+          "valuation_t": 0,
+          "valuation_one_minus_t": 5,
+          "required_divisor": 5,
+          "signature_divisibility_passes": true
+        },
+        {
+          "prime": 3,
+          "ray": "denominator",
+          "multiplicity": 4,
+          "valuation_t": -4,
+          "valuation_one_minus_t": -4,
+          "required_divisor": 4,
+          "signature_divisibility_passes": true
+        },
+        {
+          "prime": 7,
+          "ray": "numerator",
+          "multiplicity": 2,
+          "valuation_t": 2,
+          "valuation_one_minus_t": 0,
+          "required_divisor": 2,
+          "signature_divisibility_passes": true
+        }
+      ],
+      "valuation_ray_factorization_scope": "COMPLETE",
+      "failed_gates": [],
+      "primitive_bases": [
+        7,
+        2,
+        3
+      ]
+    },
+    "primitive_exp2_right": {
+      "signature": [
+        3,
+        7,
+        2
+      ],
+      "t": "4913/5041",
+      "scope": "Exact test for this rational parameter and fixed signature; not a global Beal decision procedure.",
+      "status": "UNIQUE_PRIMITIVE_LIFT",
+      "reduced_powered_terms": {
+        "a": 4913,
+        "b": 128,
+        "c": 5041
+      },
+      "pairwise_coprime_powered_terms": true,
+      "gates": {
+        "numerator": {
+          "integer": 4913,
+          "exponent": 3,
+          "floor_root": 17,
+          "is_exact_power": true,
+          "exact_root": 17,
+          "prime_factorization": {
+            "17": 3
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 17,
+            "power": 4913,
+            "signed_residual": 0
+          }
+        },
+        "complement": {
+          "integer": 128,
+          "exponent": 7,
+          "floor_root": 2,
+          "is_exact_power": true,
+          "exact_root": 2,
+          "prime_factorization": {
+            "2": 7
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 2,
+            "power": 128,
+            "signed_residual": 0
+          }
+        },
+        "denominator": {
+          "integer": 5041,
+          "exponent": 2,
+          "floor_root": 71,
+          "is_exact_power": true,
+          "exact_root": 71,
+          "prime_factorization": {
+            "71": 2
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 71,
+            "power": 5041,
+            "signed_residual": 0
+          }
+        }
+      },
+      "prime_valuation_rays": [
+        {
+          "prime": 2,
+          "ray": "complement",
+          "multiplicity": 7,
+          "valuation_t": 0,
+          "valuation_one_minus_t": 7,
+          "required_divisor": 7,
+          "signature_divisibility_passes": true
+        },
+        {
+          "prime": 17,
+          "ray": "numerator",
+          "multiplicity": 3,
+          "valuation_t": 3,
+          "valuation_one_minus_t": 0,
+          "required_divisor": 3,
+          "signature_divisibility_passes": true
+        },
+        {
+          "prime": 71,
+          "ray": "denominator",
+          "multiplicity": 2,
+          "valuation_t": -2,
+          "valuation_one_minus_t": -2,
+          "required_divisor": 2,
+          "signature_divisibility_passes": true
+        }
+      ],
+      "valuation_ray_factorization_scope": "COMPLETE",
+      "failed_gates": [],
+      "primitive_bases": [
+        17,
+        2,
+        71
+      ]
+    },
+    "nonprimitive_335": {
+      "signature": [
+        3,
+        3,
+        5
+      ],
+      "t": "1/9",
+      "scope": "Exact test for this rational parameter and fixed signature; not a global Beal decision procedure.",
+      "status": "NO_PRIMITIVE_LIFT_FOR_THIS_SIGNATURE",
+      "reduced_powered_terms": {
+        "a": 1,
+        "b": 8,
+        "c": 9
+      },
+      "pairwise_coprime_powered_terms": true,
+      "gates": {
+        "numerator": {
+          "integer": 1,
+          "exponent": 3,
+          "floor_root": 1,
+          "is_exact_power": true,
+          "exact_root": 1,
+          "prime_factorization": {},
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 1,
+            "power": 1,
+            "signed_residual": 0
+          }
+        },
+        "complement": {
+          "integer": 8,
+          "exponent": 3,
+          "floor_root": 2,
+          "is_exact_power": true,
+          "exact_root": 2,
+          "prime_factorization": {
+            "2": 3
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 2,
+            "power": 8,
+            "signed_residual": 0
+          }
+        },
+        "denominator": {
+          "integer": 9,
+          "exponent": 5,
+          "floor_root": 1,
+          "is_exact_power": false,
+          "exact_root": null,
+          "prime_factorization": {
+            "3": 2
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [
+            {
+              "prime": 3,
+              "valuation": 2,
+              "required_modulus": 5,
+              "valuation_remainder": 2
+            }
+          ],
+          "nearest_power": {
+            "root": 1,
+            "power": 1,
+            "signed_residual": 8
+          }
+        }
+      },
+      "prime_valuation_rays": [
+        {
+          "prime": 2,
+          "ray": "complement",
+          "multiplicity": 3,
+          "valuation_t": 0,
+          "valuation_one_minus_t": 3,
+          "required_divisor": 3,
+          "signature_divisibility_passes": true
+        },
+        {
+          "prime": 3,
+          "ray": "denominator",
+          "multiplicity": 2,
+          "valuation_t": -2,
+          "valuation_one_minus_t": -2,
+          "required_divisor": 5,
+          "signature_divisibility_passes": false
+        }
+      ],
+      "valuation_ray_factorization_scope": "COMPLETE",
+      "failed_gates": [
+        "denominator"
+      ],
+      "primitive_bases": null
+    },
+    "nonprimitive_343": {
+      "signature": [
+        3,
+        4,
+        3
+      ],
+      "t": "1/8",
+      "scope": "Exact test for this rational parameter and fixed signature; not a global Beal decision procedure.",
+      "status": "NO_PRIMITIVE_LIFT_FOR_THIS_SIGNATURE",
+      "reduced_powered_terms": {
+        "a": 1,
+        "b": 7,
+        "c": 8
+      },
+      "pairwise_coprime_powered_terms": true,
+      "gates": {
+        "numerator": {
+          "integer": 1,
+          "exponent": 3,
+          "floor_root": 1,
+          "is_exact_power": true,
+          "exact_root": 1,
+          "prime_factorization": {},
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 1,
+            "power": 1,
+            "signed_residual": 0
+          }
+        },
+        "complement": {
+          "integer": 7,
+          "exponent": 4,
+          "floor_root": 1,
+          "is_exact_power": false,
+          "exact_root": null,
+          "prime_factorization": {
+            "7": 1
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [
+            {
+              "prime": 7,
+              "valuation": 1,
+              "required_modulus": 4,
+              "valuation_remainder": 1
+            }
+          ],
+          "nearest_power": {
+            "root": 1,
+            "power": 1,
+            "signed_residual": 6
+          }
+        },
+        "denominator": {
+          "integer": 8,
+          "exponent": 3,
+          "floor_root": 2,
+          "is_exact_power": true,
+          "exact_root": 2,
+          "prime_factorization": {
+            "2": 3
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 2,
+            "power": 8,
+            "signed_residual": 0
+          }
+        }
+      },
+      "prime_valuation_rays": [
+        {
+          "prime": 2,
+          "ray": "denominator",
+          "multiplicity": 3,
+          "valuation_t": -3,
+          "valuation_one_minus_t": -3,
+          "required_divisor": 3,
+          "signature_divisibility_passes": true
+        },
+        {
+          "prime": 7,
+          "ray": "complement",
+          "multiplicity": 1,
+          "valuation_t": 0,
+          "valuation_one_minus_t": 1,
+          "required_divisor": 4,
+          "signature_divisibility_passes": false
+        }
+      ],
+      "valuation_ray_factorization_scope": "COMPLETE",
+      "failed_gates": [
+        "complement"
+      ],
+      "primitive_bases": null
+    },
+    "collision_half": {
+      "signature": [
+        3,
+        3,
+        5
+      ],
+      "t": "1/2",
+      "scope": "Exact test for this rational parameter and fixed signature; not a global Beal decision procedure.",
+      "status": "NO_PRIMITIVE_LIFT_FOR_THIS_SIGNATURE",
+      "reduced_powered_terms": {
+        "a": 1,
+        "b": 1,
+        "c": 2
+      },
+      "pairwise_coprime_powered_terms": true,
+      "gates": {
+        "numerator": {
+          "integer": 1,
+          "exponent": 3,
+          "floor_root": 1,
+          "is_exact_power": true,
+          "exact_root": 1,
+          "prime_factorization": {},
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 1,
+            "power": 1,
+            "signed_residual": 0
+          }
+        },
+        "complement": {
+          "integer": 1,
+          "exponent": 3,
+          "floor_root": 1,
+          "is_exact_power": true,
+          "exact_root": 1,
+          "prime_factorization": {},
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 1,
+            "power": 1,
+            "signed_residual": 0
+          }
+        },
+        "denominator": {
+          "integer": 2,
+          "exponent": 5,
+          "floor_root": 1,
+          "is_exact_power": false,
+          "exact_root": null,
+          "prime_factorization": {
+            "2": 1
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [
+            {
+              "prime": 2,
+              "valuation": 1,
+              "required_modulus": 5,
+              "valuation_remainder": 1
+            }
+          ],
+          "nearest_power": {
+            "root": 1,
+            "power": 1,
+            "signed_residual": 1
+          }
+        }
+      },
+      "prime_valuation_rays": [
+        {
+          "prime": 2,
+          "ray": "denominator",
+          "multiplicity": 1,
+          "valuation_t": -1,
+          "valuation_one_minus_t": -1,
+          "required_divisor": 5,
+          "signature_divisibility_passes": false
+        }
+      ],
+      "valuation_ray_factorization_scope": "COMPLETE",
+      "failed_gates": [
+        "denominator"
+      ],
+      "primitive_bases": null
+    },
+    "near_miss_125_343": {
+      "signature": [
+        3,
+        3,
+        3
+      ],
+      "t": "125/343",
+      "scope": "Exact test for this rational parameter and fixed signature; not a global Beal decision procedure.",
+      "status": "NO_PRIMITIVE_LIFT_FOR_THIS_SIGNATURE",
+      "reduced_powered_terms": {
+        "a": 125,
+        "b": 218,
+        "c": 343
+      },
+      "pairwise_coprime_powered_terms": true,
+      "gates": {
+        "numerator": {
+          "integer": 125,
+          "exponent": 3,
+          "floor_root": 5,
+          "is_exact_power": true,
+          "exact_root": 5,
+          "prime_factorization": {
+            "5": 3
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 5,
+            "power": 125,
+            "signed_residual": 0
+          }
+        },
+        "complement": {
+          "integer": 218,
+          "exponent": 3,
+          "floor_root": 6,
+          "is_exact_power": false,
+          "exact_root": null,
+          "prime_factorization": {
+            "2": 1,
+            "109": 1
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [
+            {
+              "prime": 2,
+              "valuation": 1,
+              "required_modulus": 3,
+              "valuation_remainder": 1
+            },
+            {
+              "prime": 109,
+              "valuation": 1,
+              "required_modulus": 3,
+              "valuation_remainder": 1
+            }
+          ],
+          "nearest_power": {
+            "root": 6,
+            "power": 216,
+            "signed_residual": 2
+          }
+        },
+        "denominator": {
+          "integer": 343,
+          "exponent": 3,
+          "floor_root": 7,
+          "is_exact_power": true,
+          "exact_root": 7,
+          "prime_factorization": {
+            "7": 3
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 7,
+            "power": 343,
+            "signed_residual": 0
+          }
+        }
+      },
+      "prime_valuation_rays": [
+        {
+          "prime": 2,
+          "ray": "complement",
+          "multiplicity": 1,
+          "valuation_t": 0,
+          "valuation_one_minus_t": 1,
+          "required_divisor": 3,
+          "signature_divisibility_passes": false
+        },
+        {
+          "prime": 5,
+          "ray": "numerator",
+          "multiplicity": 3,
+          "valuation_t": 3,
+          "valuation_one_minus_t": 0,
+          "required_divisor": 3,
+          "signature_divisibility_passes": true
+        },
+        {
+          "prime": 7,
+          "ray": "denominator",
+          "multiplicity": 3,
+          "valuation_t": -3,
+          "valuation_one_minus_t": -3,
+          "required_divisor": 3,
+          "signature_divisibility_passes": true
+        },
+        {
+          "prime": 109,
+          "ray": "complement",
+          "multiplicity": 1,
+          "valuation_t": 0,
+          "valuation_one_minus_t": 1,
+          "required_divisor": 3,
+          "signature_divisibility_passes": false
+        }
+      ],
+      "valuation_ray_factorization_scope": "COMPLETE",
+      "failed_gates": [
+        "complement"
+      ],
+      "primitive_bases": null
+    },
+    "certified_cycle_negative": {
+      "signature": [
+        2,
+        3,
+        9
+      ],
+      "t": "-37/20",
+      "scope": "Exact test for this rational parameter and fixed signature; not a global Beal decision procedure.",
+      "status": "OUTSIDE_POSITIVE_EQUALITY_INTERVAL",
+      "primitive_bases": null,
+      "gates": null
+    },
+    "same_map_one_ninth_z2": {
+      "signature": [
+        3,
+        3,
+        2
+      ],
+      "t": "1/9",
+      "scope": "Exact test for this rational parameter and fixed signature; not a global Beal decision procedure.",
+      "status": "UNIQUE_PRIMITIVE_LIFT",
+      "reduced_powered_terms": {
+        "a": 1,
+        "b": 8,
+        "c": 9
+      },
+      "pairwise_coprime_powered_terms": true,
+      "gates": {
+        "numerator": {
+          "integer": 1,
+          "exponent": 3,
+          "floor_root": 1,
+          "is_exact_power": true,
+          "exact_root": 1,
+          "prime_factorization": {},
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 1,
+            "power": 1,
+            "signed_residual": 0
+          }
+        },
+        "complement": {
+          "integer": 8,
+          "exponent": 3,
+          "floor_root": 2,
+          "is_exact_power": true,
+          "exact_root": 2,
+          "prime_factorization": {
+            "2": 3
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 2,
+            "power": 8,
+            "signed_residual": 0
+          }
+        },
+        "denominator": {
+          "integer": 9,
+          "exponent": 2,
+          "floor_root": 3,
+          "is_exact_power": true,
+          "exact_root": 3,
+          "prime_factorization": {
+            "3": 2
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 3,
+            "power": 9,
+            "signed_residual": 0
+          }
+        }
+      },
+      "prime_valuation_rays": [
+        {
+          "prime": 2,
+          "ray": "complement",
+          "multiplicity": 3,
+          "valuation_t": 0,
+          "valuation_one_minus_t": 3,
+          "required_divisor": 3,
+          "signature_divisibility_passes": true
+        },
+        {
+          "prime": 3,
+          "ray": "denominator",
+          "multiplicity": 2,
+          "valuation_t": -2,
+          "valuation_one_minus_t": -2,
+          "required_divisor": 2,
+          "signature_divisibility_passes": true
+        }
+      ],
+      "valuation_ray_factorization_scope": "COMPLETE",
+      "failed_gates": [],
+      "primitive_bases": [
+        1,
+        2,
+        3
+      ]
+    },
+    "small_same_map_z2": {
+      "signature": [
+        3,
+        3,
+        2
+      ],
+      "t": "1331/51984",
+      "scope": "Exact test for this rational parameter and fixed signature; not a global Beal decision procedure.",
+      "status": "UNIQUE_PRIMITIVE_LIFT",
+      "reduced_powered_terms": {
+        "a": 1331,
+        "b": 50653,
+        "c": 51984
+      },
+      "pairwise_coprime_powered_terms": true,
+      "gates": {
+        "numerator": {
+          "integer": 1331,
+          "exponent": 3,
+          "floor_root": 11,
+          "is_exact_power": true,
+          "exact_root": 11,
+          "prime_factorization": {
+            "11": 3
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 11,
+            "power": 1331,
+            "signed_residual": 0
+          }
+        },
+        "complement": {
+          "integer": 50653,
+          "exponent": 3,
+          "floor_root": 37,
+          "is_exact_power": true,
+          "exact_root": 37,
+          "prime_factorization": {
+            "37": 3
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 37,
+            "power": 50653,
+            "signed_residual": 0
+          }
+        },
+        "denominator": {
+          "integer": 51984,
+          "exponent": 2,
+          "floor_root": 228,
+          "is_exact_power": true,
+          "exact_root": 228,
+          "prime_factorization": {
+            "2": 4,
+            "3": 2,
+            "19": 2
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 228,
+            "power": 51984,
+            "signed_residual": 0
+          }
+        }
+      },
+      "prime_valuation_rays": [
+        {
+          "prime": 2,
+          "ray": "denominator",
+          "multiplicity": 4,
+          "valuation_t": -4,
+          "valuation_one_minus_t": -4,
+          "required_divisor": 2,
+          "signature_divisibility_passes": true
+        },
+        {
+          "prime": 3,
+          "ray": "denominator",
+          "multiplicity": 2,
+          "valuation_t": -2,
+          "valuation_one_minus_t": -2,
+          "required_divisor": 2,
+          "signature_divisibility_passes": true
+        },
+        {
+          "prime": 11,
+          "ray": "numerator",
+          "multiplicity": 3,
+          "valuation_t": 3,
+          "valuation_one_minus_t": 0,
+          "required_divisor": 3,
+          "signature_divisibility_passes": true
+        },
+        {
+          "prime": 19,
+          "ray": "denominator",
+          "multiplicity": 2,
+          "valuation_t": -2,
+          "valuation_one_minus_t": -2,
+          "required_divisor": 2,
+          "signature_divisibility_passes": true
+        },
+        {
+          "prime": 37,
+          "ray": "complement",
+          "multiplicity": 3,
+          "valuation_t": 0,
+          "valuation_one_minus_t": 3,
+          "required_divisor": 3,
+          "signature_divisibility_passes": true
+        }
+      ],
+      "valuation_ray_factorization_scope": "COMPLETE",
+      "failed_gates": [],
+      "primitive_bases": [
+        11,
+        37,
+        228
+      ]
+    },
+    "small_same_map_z5": {
+      "signature": [
+        3,
+        3,
+        5
+      ],
+      "t": "1331/51984",
+      "scope": "Exact test for this rational parameter and fixed signature; not a global Beal decision procedure.",
+      "status": "NO_PRIMITIVE_LIFT_FOR_THIS_SIGNATURE",
+      "reduced_powered_terms": {
+        "a": 1331,
+        "b": 50653,
+        "c": 51984
+      },
+      "pairwise_coprime_powered_terms": true,
+      "gates": {
+        "numerator": {
+          "integer": 1331,
+          "exponent": 3,
+          "floor_root": 11,
+          "is_exact_power": true,
+          "exact_root": 11,
+          "prime_factorization": {
+            "11": 3
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 11,
+            "power": 1331,
+            "signed_residual": 0
+          }
+        },
+        "complement": {
+          "integer": 50653,
+          "exponent": 3,
+          "floor_root": 37,
+          "is_exact_power": true,
+          "exact_root": 37,
+          "prime_factorization": {
+            "37": 3
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 37,
+            "power": 50653,
+            "signed_residual": 0
+          }
+        },
+        "denominator": {
+          "integer": 51984,
+          "exponent": 5,
+          "floor_root": 8,
+          "is_exact_power": false,
+          "exact_root": null,
+          "prime_factorization": {
+            "2": 4,
+            "3": 2,
+            "19": 2
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [
+            {
+              "prime": 2,
+              "valuation": 4,
+              "required_modulus": 5,
+              "valuation_remainder": 4
+            },
+            {
+              "prime": 3,
+              "valuation": 2,
+              "required_modulus": 5,
+              "valuation_remainder": 2
+            },
+            {
+              "prime": 19,
+              "valuation": 2,
+              "required_modulus": 5,
+              "valuation_remainder": 2
+            }
+          ],
+          "nearest_power": {
+            "root": 9,
+            "power": 59049,
+            "signed_residual": -7065
+          }
+        }
+      },
+      "prime_valuation_rays": [
+        {
+          "prime": 2,
+          "ray": "denominator",
+          "multiplicity": 4,
+          "valuation_t": -4,
+          "valuation_one_minus_t": -4,
+          "required_divisor": 5,
+          "signature_divisibility_passes": false
+        },
+        {
+          "prime": 3,
+          "ray": "denominator",
+          "multiplicity": 2,
+          "valuation_t": -2,
+          "valuation_one_minus_t": -2,
+          "required_divisor": 5,
+          "signature_divisibility_passes": false
+        },
+        {
+          "prime": 11,
+          "ray": "numerator",
+          "multiplicity": 3,
+          "valuation_t": 3,
+          "valuation_one_minus_t": 0,
+          "required_divisor": 3,
+          "signature_divisibility_passes": true
+        },
+        {
+          "prime": 19,
+          "ray": "denominator",
+          "multiplicity": 2,
+          "valuation_t": -2,
+          "valuation_one_minus_t": -2,
+          "required_divisor": 5,
+          "signature_divisibility_passes": false
+        },
+        {
+          "prime": 37,
+          "ray": "complement",
+          "multiplicity": 3,
+          "valuation_t": 0,
+          "valuation_one_minus_t": 3,
+          "required_divisor": 3,
+          "signature_divisibility_passes": true
+        }
+      ],
+      "valuation_ray_factorization_scope": "COMPLETE",
+      "failed_gates": [
+        "denominator"
+      ],
+      "primitive_bases": null
+    },
+    "same_map_4913_z5": {
+      "signature": [
+        3,
+        7,
+        5
+      ],
+      "t": "4913/5041",
+      "scope": "Exact test for this rational parameter and fixed signature; not a global Beal decision procedure.",
+      "status": "NO_PRIMITIVE_LIFT_FOR_THIS_SIGNATURE",
+      "reduced_powered_terms": {
+        "a": 4913,
+        "b": 128,
+        "c": 5041
+      },
+      "pairwise_coprime_powered_terms": true,
+      "gates": {
+        "numerator": {
+          "integer": 4913,
+          "exponent": 3,
+          "floor_root": 17,
+          "is_exact_power": true,
+          "exact_root": 17,
+          "prime_factorization": {
+            "17": 3
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 17,
+            "power": 4913,
+            "signed_residual": 0
+          }
+        },
+        "complement": {
+          "integer": 128,
+          "exponent": 7,
+          "floor_root": 2,
+          "is_exact_power": true,
+          "exact_root": 2,
+          "prime_factorization": {
+            "2": 7
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [],
+          "nearest_power": {
+            "root": 2,
+            "power": 128,
+            "signed_residual": 0
+          }
+        },
+        "denominator": {
+          "integer": 5041,
+          "exponent": 5,
+          "floor_root": 5,
+          "is_exact_power": false,
+          "exact_root": null,
+          "prime_factorization": {
+            "71": 2
+          },
+          "factorization_status": "COMPLETE",
+          "valuation_defects": [
+            {
+              "prime": 71,
+              "valuation": 2,
+              "required_modulus": 5,
+              "valuation_remainder": 2
+            }
+          ],
+          "nearest_power": {
+            "root": 5,
+            "power": 3125,
+            "signed_residual": 1916
+          }
+        }
+      },
+      "prime_valuation_rays": [
+        {
+          "prime": 2,
+          "ray": "complement",
+          "multiplicity": 7,
+          "valuation_t": 0,
+          "valuation_one_minus_t": 7,
+          "required_divisor": 7,
+          "signature_divisibility_passes": true
+        },
+        {
+          "prime": 17,
+          "ray": "numerator",
+          "multiplicity": 3,
+          "valuation_t": 3,
+          "valuation_one_minus_t": 0,
+          "required_divisor": 3,
+          "signature_divisibility_passes": true
+        },
+        {
+          "prime": 71,
+          "ray": "denominator",
+          "multiplicity": 2,
+          "valuation_t": -2,
+          "valuation_one_minus_t": -2,
+          "required_divisor": 5,
+          "signature_divisibility_passes": false
+        }
+      ],
+      "valuation_ray_factorization_scope": "COMPLETE",
+      "failed_gates": [
+        "denominator"
+      ],
+      "primitive_bases": null
+    }
+  },
+  "equality_representation_controls": {
+    "given_primitive": {
+      "bases": [
+        13,
+        7,
+        2
+      ],
+      "signature": [
+        2,
+        3,
+        9
+      ],
+      "equation_residual": 0,
+      "base_gcd": 1,
+      "t": "169/512",
+      "is_equality": true,
+      "powered_terms_gcd": 1,
+      "common_exponent_lcm": 18,
+      "powered_gcd_is_exact_lcm_power": true,
+      "powered_gcd_lcm_root": 1,
+      "primitive_lift": {
+        "signature": [
+          2,
+          3,
+          9
+        ],
+        "t": "169/512",
+        "scope": "Exact test for this rational parameter and fixed signature; not a global Beal decision procedure.",
+        "status": "UNIQUE_PRIMITIVE_LIFT",
+        "reduced_powered_terms": {
+          "a": 169,
+          "b": 343,
+          "c": 512
+        },
+        "pairwise_coprime_powered_terms": true,
+        "gates": {
+          "numerator": {
+            "integer": 169,
+            "exponent": 2,
+            "floor_root": 13,
+            "is_exact_power": true,
+            "exact_root": 13,
+            "prime_factorization": {
+              "13": 2
+            },
+            "factorization_status": "COMPLETE",
+            "valuation_defects": [],
+            "nearest_power": {
+              "root": 13,
+              "power": 169,
+              "signed_residual": 0
+            }
+          },
+          "complement": {
+            "integer": 343,
+            "exponent": 3,
+            "floor_root": 7,
+            "is_exact_power": true,
+            "exact_root": 7,
+            "prime_factorization": {
+              "7": 3
+            },
+            "factorization_status": "COMPLETE",
+            "valuation_defects": [],
+            "nearest_power": {
+              "root": 7,
+              "power": 343,
+              "signed_residual": 0
+            }
+          },
+          "denominator": {
+            "integer": 512,
+            "exponent": 9,
+            "floor_root": 2,
+            "is_exact_power": true,
+            "exact_root": 2,
+            "prime_factorization": {
+              "2": 9
+            },
+            "factorization_status": "COMPLETE",
+            "valuation_defects": [],
+            "nearest_power": {
+              "root": 2,
+              "power": 512,
+              "signed_residual": 0
+            }
+          }
+        },
+        "prime_valuation_rays": [
+          {
+            "prime": 2,
+            "ray": "denominator",
+            "multiplicity": 9,
+            "valuation_t": -9,
+            "valuation_one_minus_t": -9,
+            "required_divisor": 9,
+            "signature_divisibility_passes": true
+          },
+          {
+            "prime": 7,
+            "ray": "complement",
+            "multiplicity": 3,
+            "valuation_t": 0,
+            "valuation_one_minus_t": 3,
+            "required_divisor": 3,
+            "signature_divisibility_passes": true
+          },
+          {
+            "prime": 13,
+            "ray": "numerator",
+            "multiplicity": 2,
+            "valuation_t": 2,
+            "valuation_one_minus_t": 0,
+            "required_divisor": 2,
+            "signature_divisibility_passes": true
+          }
+        ],
+        "valuation_ray_factorization_scope": "COMPLETE",
+        "failed_gates": [],
+        "primitive_bases": [
+          13,
+          7,
+          2
+        ]
+      }
+    },
+    "its_nonprimitive_weighted_scaling": {
+      "bases": [
+        6656,
+        448,
+        8
+      ],
+      "signature": [
+        2,
+        3,
+        9
+      ],
+      "equation_residual": 0,
+      "base_gcd": 8,
+      "t": "169/512",
+      "is_equality": true,
+      "powered_terms_gcd": 262144,
+      "common_exponent_lcm": 18,
+      "powered_gcd_is_exact_lcm_power": true,
+      "powered_gcd_lcm_root": 2,
+      "primitive_lift": {
+        "signature": [
+          2,
+          3,
+          9
+        ],
+        "t": "169/512",
+        "scope": "Exact test for this rational parameter and fixed signature; not a global Beal decision procedure.",
+        "status": "UNIQUE_PRIMITIVE_LIFT",
+        "reduced_powered_terms": {
+          "a": 169,
+          "b": 343,
+          "c": 512
+        },
+        "pairwise_coprime_powered_terms": true,
+        "gates": {
+          "numerator": {
+            "integer": 169,
+            "exponent": 2,
+            "floor_root": 13,
+            "is_exact_power": true,
+            "exact_root": 13,
+            "prime_factorization": {
+              "13": 2
+            },
+            "factorization_status": "COMPLETE",
+            "valuation_defects": [],
+            "nearest_power": {
+              "root": 13,
+              "power": 169,
+              "signed_residual": 0
+            }
+          },
+          "complement": {
+            "integer": 343,
+            "exponent": 3,
+            "floor_root": 7,
+            "is_exact_power": true,
+            "exact_root": 7,
+            "prime_factorization": {
+              "7": 3
+            },
+            "factorization_status": "COMPLETE",
+            "valuation_defects": [],
+            "nearest_power": {
+              "root": 7,
+              "power": 343,
+              "signed_residual": 0
+            }
+          },
+          "denominator": {
+            "integer": 512,
+            "exponent": 9,
+            "floor_root": 2,
+            "is_exact_power": true,
+            "exact_root": 2,
+            "prime_factorization": {
+              "2": 9
+            },
+            "factorization_status": "COMPLETE",
+            "valuation_defects": [],
+            "nearest_power": {
+              "root": 2,
+              "power": 512,
+              "signed_residual": 0
+            }
+          }
+        },
+        "prime_valuation_rays": [
+          {
+            "prime": 2,
+            "ray": "denominator",
+            "multiplicity": 9,
+            "valuation_t": -9,
+            "valuation_one_minus_t": -9,
+            "required_divisor": 9,
+            "signature_divisibility_passes": true
+          },
+          {
+            "prime": 7,
+            "ray": "complement",
+            "multiplicity": 3,
+            "valuation_t": 0,
+            "valuation_one_minus_t": 3,
+            "required_divisor": 3,
+            "signature_divisibility_passes": true
+          },
+          {
+            "prime": 13,
+            "ray": "numerator",
+            "multiplicity": 2,
+            "valuation_t": 2,
+            "valuation_one_minus_t": 0,
+            "required_divisor": 2,
+            "signature_divisibility_passes": true
+          }
+        ],
+        "valuation_ray_factorization_scope": "COMPLETE",
+        "failed_gates": [],
+        "primitive_bases": [
+          13,
+          7,
+          2
+        ]
+      }
+    },
+    "nonprimitive_335": {
+      "bases": [
+        3,
+        6,
+        3
+      ],
+      "signature": [
+        3,
+        3,
+        5
+      ],
+      "equation_residual": 0,
+      "base_gcd": 3,
+      "t": "1/9",
+      "is_equality": true,
+      "powered_terms_gcd": 27,
+      "common_exponent_lcm": 15,
+      "powered_gcd_is_exact_lcm_power": false,
+      "powered_gcd_lcm_root": null,
+      "primitive_lift": {
+        "signature": [
+          3,
+          3,
+          5
+        ],
+        "t": "1/9",
+        "scope": "Exact test for this rational parameter and fixed signature; not a global Beal decision procedure.",
+        "status": "NO_PRIMITIVE_LIFT_FOR_THIS_SIGNATURE",
+        "reduced_powered_terms": {
+          "a": 1,
+          "b": 8,
+          "c": 9
+        },
+        "pairwise_coprime_powered_terms": true,
+        "gates": {
+          "numerator": {
+            "integer": 1,
+            "exponent": 3,
+            "floor_root": 1,
+            "is_exact_power": true,
+            "exact_root": 1,
+            "prime_factorization": {},
+            "factorization_status": "COMPLETE",
+            "valuation_defects": [],
+            "nearest_power": {
+              "root": 1,
+              "power": 1,
+              "signed_residual": 0
+            }
+          },
+          "complement": {
+            "integer": 8,
+            "exponent": 3,
+            "floor_root": 2,
+            "is_exact_power": true,
+            "exact_root": 2,
+            "prime_factorization": {
+              "2": 3
+            },
+            "factorization_status": "COMPLETE",
+            "valuation_defects": [],
+            "nearest_power": {
+              "root": 2,
+              "power": 8,
+              "signed_residual": 0
+            }
+          },
+          "denominator": {
+            "integer": 9,
+            "exponent": 5,
+            "floor_root": 1,
+            "is_exact_power": false,
+            "exact_root": null,
+            "prime_factorization": {
+              "3": 2
+            },
+            "factorization_status": "COMPLETE",
+            "valuation_defects": [
+              {
+                "prime": 3,
+                "valuation": 2,
+                "required_modulus": 5,
+                "valuation_remainder": 2
+              }
+            ],
+            "nearest_power": {
+              "root": 1,
+              "power": 1,
+              "signed_residual": 8
+            }
+          }
+        },
+        "prime_valuation_rays": [
+          {
+            "prime": 2,
+            "ray": "complement",
+            "multiplicity": 3,
+            "valuation_t": 0,
+            "valuation_one_minus_t": 3,
+            "required_divisor": 3,
+            "signature_divisibility_passes": true
+          },
+          {
+            "prime": 3,
+            "ray": "denominator",
+            "multiplicity": 2,
+            "valuation_t": -2,
+            "valuation_one_minus_t": -2,
+            "required_divisor": 5,
+            "signature_divisibility_passes": false
+          }
+        ],
+        "valuation_ray_factorization_scope": "COMPLETE",
+        "failed_gates": [
+          "denominator"
+        ],
+        "primitive_bases": null
+      }
+    },
+    "nonprimitive_343": {
+      "bases": [
+        7,
+        7,
+        14
+      ],
+      "signature": [
+        3,
+        4,
+        3
+      ],
+      "equation_residual": 0,
+      "base_gcd": 7,
+      "t": "1/8",
+      "is_equality": true,
+      "powered_terms_gcd": 343,
+      "common_exponent_lcm": 12,
+      "powered_gcd_is_exact_lcm_power": false,
+      "powered_gcd_lcm_root": null,
+      "primitive_lift": {
+        "signature": [
+          3,
+          4,
+          3
+        ],
+        "t": "1/8",
+        "scope": "Exact test for this rational parameter and fixed signature; not a global Beal decision procedure.",
+        "status": "NO_PRIMITIVE_LIFT_FOR_THIS_SIGNATURE",
+        "reduced_powered_terms": {
+          "a": 1,
+          "b": 7,
+          "c": 8
+        },
+        "pairwise_coprime_powered_terms": true,
+        "gates": {
+          "numerator": {
+            "integer": 1,
+            "exponent": 3,
+            "floor_root": 1,
+            "is_exact_power": true,
+            "exact_root": 1,
+            "prime_factorization": {},
+            "factorization_status": "COMPLETE",
+            "valuation_defects": [],
+            "nearest_power": {
+              "root": 1,
+              "power": 1,
+              "signed_residual": 0
+            }
+          },
+          "complement": {
+            "integer": 7,
+            "exponent": 4,
+            "floor_root": 1,
+            "is_exact_power": false,
+            "exact_root": null,
+            "prime_factorization": {
+              "7": 1
+            },
+            "factorization_status": "COMPLETE",
+            "valuation_defects": [
+              {
+                "prime": 7,
+                "valuation": 1,
+                "required_modulus": 4,
+                "valuation_remainder": 1
+              }
+            ],
+            "nearest_power": {
+              "root": 1,
+              "power": 1,
+              "signed_residual": 6
+            }
+          },
+          "denominator": {
+            "integer": 8,
+            "exponent": 3,
+            "floor_root": 2,
+            "is_exact_power": true,
+            "exact_root": 2,
+            "prime_factorization": {
+              "2": 3
+            },
+            "factorization_status": "COMPLETE",
+            "valuation_defects": [],
+            "nearest_power": {
+              "root": 2,
+              "power": 8,
+              "signed_residual": 0
+            }
+          }
+        },
+        "prime_valuation_rays": [
+          {
+            "prime": 2,
+            "ray": "denominator",
+            "multiplicity": 3,
+            "valuation_t": -3,
+            "valuation_one_minus_t": -3,
+            "required_divisor": 3,
+            "signature_divisibility_passes": true
+          },
+          {
+            "prime": 7,
+            "ray": "complement",
+            "multiplicity": 1,
+            "valuation_t": 0,
+            "valuation_one_minus_t": 1,
+            "required_divisor": 4,
+            "signature_divisibility_passes": false
+          }
+        ],
+        "valuation_ray_factorization_scope": "COMPLETE",
+        "failed_gates": [
+          "complement"
+        ],
+        "primitive_bases": null
+      }
+    },
+    "one_ninth_primitive_z2": {
+      "bases": [
+        1,
+        2,
+        3
+      ],
+      "signature": [
+        3,
+        3,
+        2
+      ],
+      "equation_residual": 0,
+      "base_gcd": 1,
+      "t": "1/9",
+      "is_equality": true,
+      "powered_terms_gcd": 1,
+      "common_exponent_lcm": 6,
+      "powered_gcd_is_exact_lcm_power": true,
+      "powered_gcd_lcm_root": 1,
+      "primitive_lift": {
+        "signature": [
+          3,
+          3,
+          2
+        ],
+        "t": "1/9",
+        "scope": "Exact test for this rational parameter and fixed signature; not a global Beal decision procedure.",
+        "status": "UNIQUE_PRIMITIVE_LIFT",
+        "reduced_powered_terms": {
+          "a": 1,
+          "b": 8,
+          "c": 9
+        },
+        "pairwise_coprime_powered_terms": true,
+        "gates": {
+          "numerator": {
+            "integer": 1,
+            "exponent": 3,
+            "floor_root": 1,
+            "is_exact_power": true,
+            "exact_root": 1,
+            "prime_factorization": {},
+            "factorization_status": "COMPLETE",
+            "valuation_defects": [],
+            "nearest_power": {
+              "root": 1,
+              "power": 1,
+              "signed_residual": 0
+            }
+          },
+          "complement": {
+            "integer": 8,
+            "exponent": 3,
+            "floor_root": 2,
+            "is_exact_power": true,
+            "exact_root": 2,
+            "prime_factorization": {
+              "2": 3
+            },
+            "factorization_status": "COMPLETE",
+            "valuation_defects": [],
+            "nearest_power": {
+              "root": 2,
+              "power": 8,
+              "signed_residual": 0
+            }
+          },
+          "denominator": {
+            "integer": 9,
+            "exponent": 2,
+            "floor_root": 3,
+            "is_exact_power": true,
+            "exact_root": 3,
+            "prime_factorization": {
+              "3": 2
+            },
+            "factorization_status": "COMPLETE",
+            "valuation_defects": [],
+            "nearest_power": {
+              "root": 3,
+              "power": 9,
+              "signed_residual": 0
+            }
+          }
+        },
+        "prime_valuation_rays": [
+          {
+            "prime": 2,
+            "ray": "complement",
+            "multiplicity": 3,
+            "valuation_t": 0,
+            "valuation_one_minus_t": 3,
+            "required_divisor": 3,
+            "signature_divisibility_passes": true
+          },
+          {
+            "prime": 3,
+            "ray": "denominator",
+            "multiplicity": 2,
+            "valuation_t": -2,
+            "valuation_one_minus_t": -2,
+            "required_divisor": 2,
+            "signature_divisibility_passes": true
+          }
+        ],
+        "valuation_ray_factorization_scope": "COMPLETE",
+        "failed_gates": [],
+        "primitive_bases": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "small_same_map_primitive_z2": {
+      "bases": [
+        11,
+        37,
+        228
+      ],
+      "signature": [
+        3,
+        3,
+        2
+      ],
+      "equation_residual": 0,
+      "base_gcd": 1,
+      "t": "1331/51984",
+      "is_equality": true,
+      "powered_terms_gcd": 1,
+      "common_exponent_lcm": 6,
+      "powered_gcd_is_exact_lcm_power": true,
+      "powered_gcd_lcm_root": 1,
+      "primitive_lift": {
+        "signature": [
+          3,
+          3,
+          2
+        ],
+        "t": "1331/51984",
+        "scope": "Exact test for this rational parameter and fixed signature; not a global Beal decision procedure.",
+        "status": "UNIQUE_PRIMITIVE_LIFT",
+        "reduced_powered_terms": {
+          "a": 1331,
+          "b": 50653,
+          "c": 51984
+        },
+        "pairwise_coprime_powered_terms": true,
+        "gates": {
+          "numerator": {
+            "integer": 1331,
+            "exponent": 3,
+            "floor_root": 11,
+            "is_exact_power": true,
+            "exact_root": 11,
+            "prime_factorization": {
+              "11": 3
+            },
+            "factorization_status": "COMPLETE",
+            "valuation_defects": [],
+            "nearest_power": {
+              "root": 11,
+              "power": 1331,
+              "signed_residual": 0
+            }
+          },
+          "complement": {
+            "integer": 50653,
+            "exponent": 3,
+            "floor_root": 37,
+            "is_exact_power": true,
+            "exact_root": 37,
+            "prime_factorization": {
+              "37": 3
+            },
+            "factorization_status": "COMPLETE",
+            "valuation_defects": [],
+            "nearest_power": {
+              "root": 37,
+              "power": 50653,
+              "signed_residual": 0
+            }
+          },
+          "denominator": {
+            "integer": 51984,
+            "exponent": 2,
+            "floor_root": 228,
+            "is_exact_power": true,
+            "exact_root": 228,
+            "prime_factorization": {
+              "2": 4,
+              "3": 2,
+              "19": 2
+            },
+            "factorization_status": "COMPLETE",
+            "valuation_defects": [],
+            "nearest_power": {
+              "root": 228,
+              "power": 51984,
+              "signed_residual": 0
+            }
+          }
+        },
+        "prime_valuation_rays": [
+          {
+            "prime": 2,
+            "ray": "denominator",
+            "multiplicity": 4,
+            "valuation_t": -4,
+            "valuation_one_minus_t": -4,
+            "required_divisor": 2,
+            "signature_divisibility_passes": true
+          },
+          {
+            "prime": 3,
+            "ray": "denominator",
+            "multiplicity": 2,
+            "valuation_t": -2,
+            "valuation_one_minus_t": -2,
+            "required_divisor": 2,
+            "signature_divisibility_passes": true
+          },
+          {
+            "prime": 11,
+            "ray": "numerator",
+            "multiplicity": 3,
+            "valuation_t": 3,
+            "valuation_one_minus_t": 0,
+            "required_divisor": 3,
+            "signature_divisibility_passes": true
+          },
+          {
+            "prime": 19,
+            "ray": "denominator",
+            "multiplicity": 2,
+            "valuation_t": -2,
+            "valuation_one_minus_t": -2,
+            "required_divisor": 2,
+            "signature_divisibility_passes": true
+          },
+          {
+            "prime": 37,
+            "ray": "complement",
+            "multiplicity": 3,
+            "valuation_t": 0,
+            "valuation_one_minus_t": 3,
+            "required_divisor": 3,
+            "signature_divisibility_passes": true
+          }
+        ],
+        "valuation_ray_factorization_scope": "COMPLETE",
+        "failed_gates": [],
+        "primitive_bases": [
+          11,
+          37,
+          228
+        ]
+      }
+    },
+    "small_same_map_nonprimitive_z5": {
+      "bases": [
+        2508,
+        8436,
+        228
+      ],
+      "signature": [
+        3,
+        3,
+        5
+      ],
+      "equation_residual": 0,
+      "base_gcd": 228,
+      "t": "1331/51984",
+      "is_equality": true,
+      "powered_terms_gcd": 11852352,
+      "common_exponent_lcm": 15,
+      "powered_gcd_is_exact_lcm_power": false,
+      "powered_gcd_lcm_root": null,
+      "primitive_lift": {
+        "signature": [
+          3,
+          3,
+          5
+        ],
+        "t": "1331/51984",
+        "scope": "Exact test for this rational parameter and fixed signature; not a global Beal decision procedure.",
+        "status": "NO_PRIMITIVE_LIFT_FOR_THIS_SIGNATURE",
+        "reduced_powered_terms": {
+          "a": 1331,
+          "b": 50653,
+          "c": 51984
+        },
+        "pairwise_coprime_powered_terms": true,
+        "gates": {
+          "numerator": {
+            "integer": 1331,
+            "exponent": 3,
+            "floor_root": 11,
+            "is_exact_power": true,
+            "exact_root": 11,
+            "prime_factorization": {
+              "11": 3
+            },
+            "factorization_status": "COMPLETE",
+            "valuation_defects": [],
+            "nearest_power": {
+              "root": 11,
+              "power": 1331,
+              "signed_residual": 0
+            }
+          },
+          "complement": {
+            "integer": 50653,
+            "exponent": 3,
+            "floor_root": 37,
+            "is_exact_power": true,
+            "exact_root": 37,
+            "prime_factorization": {
+              "37": 3
+            },
+            "factorization_status": "COMPLETE",
+            "valuation_defects": [],
+            "nearest_power": {
+              "root": 37,
+              "power": 50653,
+              "signed_residual": 0
+            }
+          },
+          "denominator": {
+            "integer": 51984,
+            "exponent": 5,
+            "floor_root": 8,
+            "is_exact_power": false,
+            "exact_root": null,
+            "prime_factorization": {
+              "2": 4,
+              "3": 2,
+              "19": 2
+            },
+            "factorization_status": "COMPLETE",
+            "valuation_defects": [
+              {
+                "prime": 2,
+                "valuation": 4,
+                "required_modulus": 5,
+                "valuation_remainder": 4
+              },
+              {
+                "prime": 3,
+                "valuation": 2,
+                "required_modulus": 5,
+                "valuation_remainder": 2
+              },
+              {
+                "prime": 19,
+                "valuation": 2,
+                "required_modulus": 5,
+                "valuation_remainder": 2
+              }
+            ],
+            "nearest_power": {
+              "root": 9,
+              "power": 59049,
+              "signed_residual": -7065
+            }
+          }
+        },
+        "prime_valuation_rays": [
+          {
+            "prime": 2,
+            "ray": "denominator",
+            "multiplicity": 4,
+            "valuation_t": -4,
+            "valuation_one_minus_t": -4,
+            "required_divisor": 5,
+            "signature_divisibility_passes": false
+          },
+          {
+            "prime": 3,
+            "ray": "denominator",
+            "multiplicity": 2,
+            "valuation_t": -2,
+            "valuation_one_minus_t": -2,
+            "required_divisor": 5,
+            "signature_divisibility_passes": false
+          },
+          {
+            "prime": 11,
+            "ray": "numerator",
+            "multiplicity": 3,
+            "valuation_t": 3,
+            "valuation_one_minus_t": 0,
+            "required_divisor": 3,
+            "signature_divisibility_passes": true
+          },
+          {
+            "prime": 19,
+            "ray": "denominator",
+            "multiplicity": 2,
+            "valuation_t": -2,
+            "valuation_one_minus_t": -2,
+            "required_divisor": 5,
+            "signature_divisibility_passes": false
+          },
+          {
+            "prime": 37,
+            "ray": "complement",
+            "multiplicity": 3,
+            "valuation_t": 0,
+            "valuation_one_minus_t": 3,
+            "required_divisor": 3,
+            "signature_divisibility_passes": true
+          }
+        ],
+        "valuation_ray_factorization_scope": "COMPLETE",
+        "failed_gates": [
+          "denominator"
+        ],
+        "primitive_bases": null
+      }
+    },
+    "same_map_higher_z_nonprimitive": {
+      "bases": [
+        12790108965704445186424080638140775298007,
+        91697001436898062,
+        1165087474585497590531111
+      ],
+      "signature": [
+        3,
+        7,
+        5
+      ],
+      "equation_residual": 0,
+      "base_gcd": 45848500718449031,
+      "t": "4913/5041",
+      "is_equality": true,
+      "powered_terms_gcd": 425868942525069414562025046418328947646696506434056000068567871511425924092333570026246714158707369910515497058997111,
+      "common_exponent_lcm": 105,
+      "powered_gcd_is_exact_lcm_power": false,
+      "powered_gcd_lcm_root": null,
+      "primitive_lift": {
+        "signature": [
+          3,
+          7,
+          5
+        ],
+        "t": "4913/5041",
+        "scope": "Exact test for this rational parameter and fixed signature; not a global Beal decision procedure.",
+        "status": "NO_PRIMITIVE_LIFT_FOR_THIS_SIGNATURE",
+        "reduced_powered_terms": {
+          "a": 4913,
+          "b": 128,
+          "c": 5041
+        },
+        "pairwise_coprime_powered_terms": true,
+        "gates": {
+          "numerator": {
+            "integer": 4913,
+            "exponent": 3,
+            "floor_root": 17,
+            "is_exact_power": true,
+            "exact_root": 17,
+            "prime_factorization": {
+              "17": 3
+            },
+            "factorization_status": "COMPLETE",
+            "valuation_defects": [],
+            "nearest_power": {
+              "root": 17,
+              "power": 4913,
+              "signed_residual": 0
+            }
+          },
+          "complement": {
+            "integer": 128,
+            "exponent": 7,
+            "floor_root": 2,
+            "is_exact_power": true,
+            "exact_root": 2,
+            "prime_factorization": {
+              "2": 7
+            },
+            "factorization_status": "COMPLETE",
+            "valuation_defects": [],
+            "nearest_power": {
+              "root": 2,
+              "power": 128,
+              "signed_residual": 0
+            }
+          },
+          "denominator": {
+            "integer": 5041,
+            "exponent": 5,
+            "floor_root": 5,
+            "is_exact_power": false,
+            "exact_root": null,
+            "prime_factorization": {
+              "71": 2
+            },
+            "factorization_status": "COMPLETE",
+            "valuation_defects": [
+              {
+                "prime": 71,
+                "valuation": 2,
+                "required_modulus": 5,
+                "valuation_remainder": 2
+              }
+            ],
+            "nearest_power": {
+              "root": 5,
+              "power": 3125,
+              "signed_residual": 1916
+            }
+          }
+        },
+        "prime_valuation_rays": [
+          {
+            "prime": 2,
+            "ray": "complement",
+            "multiplicity": 7,
+            "valuation_t": 0,
+            "valuation_one_minus_t": 7,
+            "required_divisor": 7,
+            "signature_divisibility_passes": true
+          },
+          {
+            "prime": 17,
+            "ray": "numerator",
+            "multiplicity": 3,
+            "valuation_t": 3,
+            "valuation_one_minus_t": 0,
+            "required_divisor": 3,
+            "signature_divisibility_passes": true
+          },
+          {
+            "prime": 71,
+            "ray": "denominator",
+            "multiplicity": 2,
+            "valuation_t": -2,
+            "valuation_one_minus_t": -2,
+            "required_divisor": 5,
+            "signature_divisibility_passes": false
+          }
+        ],
+        "valuation_ray_factorization_scope": "COMPLETE",
+        "failed_gates": [
+          "denominator"
+        ],
+        "primitive_bases": null
+      }
+    }
+  },
+  "z_blindness_pairs": [
+    {
+      "same_dynamic_data": {
+        "x": 3,
+        "y": 3,
+        "t": "1/9"
+      },
+      "z2_primitive_bases": [
+        1,
+        2,
+        3
+      ],
+      "z5_primitive_bases": null,
+      "explanation": "The beta--Newton map depends on x,y,t and does not include z."
+    },
+    {
+      "same_dynamic_data": {
+        "x": 3,
+        "y": 3,
+        "t": "1331/51984"
+      },
+      "z2_primitive_bases": [
+        11,
+        37,
+        228
+      ],
+      "z5_primitive_bases": null,
+      "z5_nonprimitive_exact_equality": "2508^3+8436^3=228^5",
+      "explanation": "A smaller all-bases-greater-than-one control with the identical degree-five beta--Newton map."
+    },
+    {
+      "same_dynamic_data": {
+        "x": 3,
+        "y": 7,
+        "t": "4913/5041"
+      },
+      "z2_primitive_bases": [
+        17,
+        2,
+        71
+      ],
+      "z5_primitive_bases": null,
+      "z5_nonprimitive_exact_equality": "(17*71^21)^3+(2*71^9)^7=(71^13)^5",
+      "explanation": "Even bases greater than one give the same selected Newton map with different primitive-lift status when z changes."
+    }
+  ],
+  "censuses": [
+    {
+      "signature": [
+        2,
+        3,
+        9
+      ],
+      "denominator_bound_inclusive": 1048576,
+      "ordered_summands": true,
+      "base_one_allowed": true,
+      "powered_pair_count_before_coprimality": 86963,
+      "primitive_pair_gate_count": 53199,
+      "full_primitive_lift_count": 1,
+      "full_primitive_lifts": [
+        {
+          "A": 13,
+          "B": 7,
+          "C": 2,
+          "a": 169,
+          "b": 343,
+          "c": 512,
+          "t": "169/512"
+        }
+      ],
+      "nearest_nonzero_residual_examples": [
+        {
+          "A": 1,
+          "B": 1,
+          "a": 1,
+          "b": 1,
+          "c": 2,
+          "t": "1/2",
+          "C_floor": 1,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 1,
+          "nearest_C_power": 1,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 22,
+          "B": 3,
+          "a": 484,
+          "b": 27,
+          "c": 511,
+          "t": "484/511",
+          "C_floor": 1,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 2,
+          "nearest_C_power": 512,
+          "equation_residual_to_nearest_C": -1
+        },
+        {
+          "A": 1,
+          "B": 8,
+          "a": 1,
+          "b": 512,
+          "c": 513,
+          "t": "1/513",
+          "C_floor": 2,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 2,
+          "nearest_C_power": 512,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 1,
+          "B": 27,
+          "a": 1,
+          "b": 19683,
+          "c": 19684,
+          "t": "1/19684",
+          "C_floor": 3,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 3,
+          "nearest_C_power": 19683,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 1,
+          "B": 64,
+          "a": 1,
+          "b": 262144,
+          "c": 262145,
+          "t": "1/262145",
+          "C_floor": 4,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 4,
+          "nearest_C_power": 262144,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 512,
+          "B": 1,
+          "a": 262144,
+          "b": 1,
+          "c": 262145,
+          "t": "262144/262145",
+          "C_floor": 4,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 4,
+          "nearest_C_power": 262144,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 110,
+          "B": 63,
+          "a": 12100,
+          "b": 250047,
+          "c": 262147,
+          "t": "12100/262147",
+          "C_floor": 4,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 4,
+          "nearest_C_power": 262144,
+          "equation_residual_to_nearest_C": 3
+        },
+        {
+          "A": 2,
+          "B": 1,
+          "a": 4,
+          "b": 1,
+          "c": 5,
+          "t": "4/5",
+          "C_floor": 1,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 1,
+          "nearest_C_power": 1,
+          "equation_residual_to_nearest_C": 4
+        },
+        {
+          "A": 2,
+          "B": 27,
+          "a": 4,
+          "b": 19683,
+          "c": 19687,
+          "t": "4/19687",
+          "C_floor": 3,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 3,
+          "nearest_C_power": 19683,
+          "equation_residual_to_nearest_C": 4
+        },
+        {
+          "A": 17,
+          "B": 6,
+          "a": 289,
+          "b": 216,
+          "c": 505,
+          "t": "289/505",
+          "C_floor": 1,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 2,
+          "nearest_C_power": 512,
+          "equation_residual_to_nearest_C": -7
+        },
+        {
+          "A": 21,
+          "B": 4,
+          "a": 441,
+          "b": 64,
+          "c": 505,
+          "t": "441/505",
+          "C_floor": 1,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 2,
+          "nearest_C_power": 512,
+          "equation_residual_to_nearest_C": -7
+        },
+        {
+          "A": 1,
+          "B": 2,
+          "a": 1,
+          "b": 8,
+          "c": 9,
+          "t": "1/9",
+          "C_floor": 1,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 1,
+          "nearest_C_power": 1,
+          "equation_residual_to_nearest_C": 8
+        }
+      ],
+      "scope": "Complete only for reduced denominator c<=H. Zero hits gives no conclusion above H or at other signatures."
+    },
+    {
+      "signature": [
+        2,
+        5,
+        4
+      ],
+      "denominator_bound_inclusive": 1048576,
+      "ordered_summands": true,
+      "base_one_allowed": true,
+      "powered_pair_count_before_coprimality": 14032,
+      "primitive_pair_gate_count": 8820,
+      "full_primitive_lift_count": 1,
+      "full_primitive_lifts": [
+        {
+          "A": 7,
+          "B": 2,
+          "C": 3,
+          "a": 49,
+          "b": 32,
+          "c": 81,
+          "t": "49/81"
+        }
+      ],
+      "nearest_nonzero_residual_examples": [
+        {
+          "A": 1,
+          "B": 1,
+          "a": 1,
+          "b": 1,
+          "c": 2,
+          "t": "1/2",
+          "C_floor": 1,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 1,
+          "nearest_C_power": 1,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 4,
+          "B": 1,
+          "a": 16,
+          "b": 1,
+          "c": 17,
+          "t": "16/17",
+          "C_floor": 2,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 2,
+          "nearest_C_power": 16,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 9,
+          "B": 1,
+          "a": 81,
+          "b": 1,
+          "c": 82,
+          "t": "81/82",
+          "C_floor": 3,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 3,
+          "nearest_C_power": 81,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 15,
+          "B": 2,
+          "a": 225,
+          "b": 32,
+          "c": 257,
+          "t": "225/257",
+          "C_floor": 4,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 4,
+          "nearest_C_power": 256,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 16,
+          "B": 1,
+          "a": 256,
+          "b": 1,
+          "c": 257,
+          "t": "256/257",
+          "C_floor": 4,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 4,
+          "nearest_C_power": 256,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 25,
+          "B": 1,
+          "a": 625,
+          "b": 1,
+          "c": 626,
+          "t": "625/626",
+          "C_floor": 5,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 5,
+          "nearest_C_power": 625,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 36,
+          "B": 1,
+          "a": 1296,
+          "b": 1,
+          "c": 1297,
+          "t": "1296/1297",
+          "C_floor": 6,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 6,
+          "nearest_C_power": 1296,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 49,
+          "B": 1,
+          "a": 2401,
+          "b": 1,
+          "c": 2402,
+          "t": "2401/2402",
+          "C_floor": 7,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 7,
+          "nearest_C_power": 2401,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 64,
+          "B": 1,
+          "a": 4096,
+          "b": 1,
+          "c": 4097,
+          "t": "4096/4097",
+          "C_floor": 8,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 8,
+          "nearest_C_power": 4096,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 81,
+          "B": 1,
+          "a": 6561,
+          "b": 1,
+          "c": 6562,
+          "t": "6561/6562",
+          "C_floor": 9,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 9,
+          "nearest_C_power": 6561,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 100,
+          "B": 1,
+          "a": 10000,
+          "b": 1,
+          "c": 10001,
+          "t": "10000/10001",
+          "C_floor": 10,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 10,
+          "nearest_C_power": 10000,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 121,
+          "B": 1,
+          "a": 14641,
+          "b": 1,
+          "c": 14642,
+          "t": "14641/14642",
+          "C_floor": 11,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 11,
+          "nearest_C_power": 14641,
+          "equation_residual_to_nearest_C": 1
+        }
+      ],
+      "scope": "Complete only for reduced denominator c<=H. Zero hits gives no conclusion above H or at other signatures."
+    },
+    {
+      "signature": [
+        3,
+        3,
+        5
+      ],
+      "denominator_bound_inclusive": 1048576,
+      "ordered_summands": true,
+      "base_one_allowed": true,
+      "powered_pair_count_before_coprimality": 9018,
+      "primitive_pair_gate_count": 5539,
+      "full_primitive_lift_count": 0,
+      "full_primitive_lifts": [],
+      "nearest_nonzero_residual_examples": [
+        {
+          "A": 1,
+          "B": 1,
+          "a": 1,
+          "b": 1,
+          "c": 2,
+          "t": "1/2",
+          "C_floor": 1,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 1,
+          "nearest_C_power": 1,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 1,
+          "B": 32,
+          "a": 1,
+          "b": 32768,
+          "c": 32769,
+          "t": "1/32769",
+          "C_floor": 8,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 8,
+          "nearest_C_power": 32768,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 32,
+          "B": 1,
+          "a": 32768,
+          "b": 1,
+          "c": 32769,
+          "t": "32768/32769",
+          "C_floor": 8,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 8,
+          "nearest_C_power": 32768,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 2,
+          "B": 3,
+          "a": 8,
+          "b": 27,
+          "c": 35,
+          "t": "8/35",
+          "C_floor": 2,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 2,
+          "nearest_C_power": 32,
+          "equation_residual_to_nearest_C": 3
+        },
+        {
+          "A": 3,
+          "B": 2,
+          "a": 27,
+          "b": 8,
+          "c": 35,
+          "t": "27/35",
+          "C_floor": 2,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 2,
+          "nearest_C_power": 32,
+          "equation_residual_to_nearest_C": 3
+        },
+        {
+          "A": 3,
+          "B": 10,
+          "a": 27,
+          "b": 1000,
+          "c": 1027,
+          "t": "27/1027",
+          "C_floor": 4,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 4,
+          "nearest_C_power": 1024,
+          "equation_residual_to_nearest_C": 3
+        },
+        {
+          "A": 10,
+          "B": 3,
+          "a": 1000,
+          "b": 27,
+          "c": 1027,
+          "t": "1000/1027",
+          "C_floor": 4,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 4,
+          "nearest_C_power": 1024,
+          "equation_residual_to_nearest_C": 3
+        },
+        {
+          "A": 1,
+          "B": 3,
+          "a": 1,
+          "b": 27,
+          "c": 28,
+          "t": "1/28",
+          "C_floor": 1,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 2,
+          "nearest_C_power": 32,
+          "equation_residual_to_nearest_C": -4
+        },
+        {
+          "A": 3,
+          "B": 1,
+          "a": 27,
+          "b": 1,
+          "c": 28,
+          "t": "27/28",
+          "C_floor": 1,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 2,
+          "nearest_C_power": 32,
+          "equation_residual_to_nearest_C": -4
+        },
+        {
+          "A": 23,
+          "B": 53,
+          "a": 12167,
+          "b": 148877,
+          "c": 161044,
+          "t": "12167/161044",
+          "C_floor": 10,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 11,
+          "nearest_C_power": 161051,
+          "equation_residual_to_nearest_C": -7
+        },
+        {
+          "A": 53,
+          "B": 23,
+          "a": 148877,
+          "b": 12167,
+          "c": 161044,
+          "t": "148877/161044",
+          "C_floor": 10,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 11,
+          "nearest_C_power": 161051,
+          "equation_residual_to_nearest_C": -7
+        },
+        {
+          "A": 1,
+          "B": 2,
+          "a": 1,
+          "b": 8,
+          "c": 9,
+          "t": "1/9",
+          "C_floor": 1,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 1,
+          "nearest_C_power": 1,
+          "equation_residual_to_nearest_C": 8
+        }
+      ],
+      "scope": "Complete only for reduced denominator c<=H. Zero hits gives no conclusion above H or at other signatures."
+    },
+    {
+      "signature": [
+        3,
+        4,
+        3
+      ],
+      "denominator_bound_inclusive": 1048576,
+      "ordered_summands": true,
+      "base_one_allowed": true,
+      "powered_pair_count_before_coprimality": 2870,
+      "primitive_pair_gate_count": 1796,
+      "full_primitive_lift_count": 0,
+      "full_primitive_lifts": [],
+      "nearest_nonzero_residual_examples": [
+        {
+          "A": 1,
+          "B": 1,
+          "a": 1,
+          "b": 1,
+          "c": 2,
+          "t": "1/2",
+          "C_floor": 1,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 1,
+          "nearest_C_power": 1,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 2,
+          "B": 1,
+          "a": 8,
+          "b": 1,
+          "c": 9,
+          "t": "8/9",
+          "C_floor": 2,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 2,
+          "nearest_C_power": 8,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 3,
+          "B": 1,
+          "a": 27,
+          "b": 1,
+          "c": 28,
+          "t": "27/28",
+          "C_floor": 3,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 3,
+          "nearest_C_power": 27,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 4,
+          "B": 1,
+          "a": 64,
+          "b": 1,
+          "c": 65,
+          "t": "64/65",
+          "C_floor": 4,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 4,
+          "nearest_C_power": 64,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 5,
+          "B": 1,
+          "a": 125,
+          "b": 1,
+          "c": 126,
+          "t": "125/126",
+          "C_floor": 5,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 5,
+          "nearest_C_power": 125,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 6,
+          "B": 1,
+          "a": 216,
+          "b": 1,
+          "c": 217,
+          "t": "216/217",
+          "C_floor": 6,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 6,
+          "nearest_C_power": 216,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 7,
+          "B": 1,
+          "a": 343,
+          "b": 1,
+          "c": 344,
+          "t": "343/344",
+          "C_floor": 7,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 7,
+          "nearest_C_power": 343,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 8,
+          "B": 1,
+          "a": 512,
+          "b": 1,
+          "c": 513,
+          "t": "512/513",
+          "C_floor": 8,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 8,
+          "nearest_C_power": 512,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 9,
+          "B": 1,
+          "a": 729,
+          "b": 1,
+          "c": 730,
+          "t": "729/730",
+          "C_floor": 9,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 9,
+          "nearest_C_power": 729,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 10,
+          "B": 1,
+          "a": 1000,
+          "b": 1,
+          "c": 1001,
+          "t": "1000/1001",
+          "C_floor": 10,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 10,
+          "nearest_C_power": 1000,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 11,
+          "B": 1,
+          "a": 1331,
+          "b": 1,
+          "c": 1332,
+          "t": "1331/1332",
+          "C_floor": 11,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 11,
+          "nearest_C_power": 1331,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 12,
+          "B": 1,
+          "a": 1728,
+          "b": 1,
+          "c": 1729,
+          "t": "1728/1729",
+          "C_floor": 12,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 12,
+          "nearest_C_power": 1728,
+          "equation_residual_to_nearest_C": 1
+        }
+      ],
+      "scope": "Complete only for reduced denominator c<=H. Zero hits gives no conclusion above H or at other signatures."
+    },
+    {
+      "signature": [
+        3,
+        5,
+        7
+      ],
+      "denominator_bound_inclusive": 1048576,
+      "ordered_summands": true,
+      "base_one_allowed": true,
+      "powered_pair_count_before_coprimality": 1424,
+      "primitive_pair_gate_count": 897,
+      "full_primitive_lift_count": 0,
+      "full_primitive_lifts": [],
+      "nearest_nonzero_residual_examples": [
+        {
+          "A": 1,
+          "B": 1,
+          "a": 1,
+          "b": 1,
+          "c": 2,
+          "t": "1/2",
+          "C_floor": 1,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 1,
+          "nearest_C_power": 1,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 5,
+          "B": 1,
+          "a": 125,
+          "b": 1,
+          "c": 126,
+          "t": "125/126",
+          "C_floor": 1,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 2,
+          "nearest_C_power": 128,
+          "equation_residual_to_nearest_C": -2
+        },
+        {
+          "A": 2,
+          "B": 1,
+          "a": 8,
+          "b": 1,
+          "c": 9,
+          "t": "8/9",
+          "C_floor": 1,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 1,
+          "nearest_C_power": 1,
+          "equation_residual_to_nearest_C": 8
+        },
+        {
+          "A": 13,
+          "B": 1,
+          "a": 2197,
+          "b": 1,
+          "c": 2198,
+          "t": "2197/2198",
+          "C_floor": 3,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 3,
+          "nearest_C_power": 2187,
+          "equation_residual_to_nearest_C": 11
+        },
+        {
+          "A": 3,
+          "B": 1,
+          "a": 27,
+          "b": 1,
+          "c": 28,
+          "t": "27/28",
+          "C_floor": 1,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 1,
+          "nearest_C_power": 1,
+          "equation_residual_to_nearest_C": 27
+        },
+        {
+          "A": 5,
+          "B": 2,
+          "a": 125,
+          "b": 32,
+          "c": 157,
+          "t": "125/157",
+          "C_floor": 2,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 2,
+          "nearest_C_power": 128,
+          "equation_residual_to_nearest_C": 29
+        },
+        {
+          "A": 1,
+          "B": 2,
+          "a": 1,
+          "b": 32,
+          "c": 33,
+          "t": "1/33",
+          "C_floor": 1,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 1,
+          "nearest_C_power": 1,
+          "equation_residual_to_nearest_C": 32
+        },
+        {
+          "A": 13,
+          "B": 2,
+          "a": 2197,
+          "b": 32,
+          "c": 2229,
+          "t": "2197/2229",
+          "C_floor": 3,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 3,
+          "nearest_C_power": 2187,
+          "equation_residual_to_nearest_C": 42
+        },
+        {
+          "A": 3,
+          "B": 2,
+          "a": 27,
+          "b": 32,
+          "c": 59,
+          "t": "27/59",
+          "C_floor": 1,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 1,
+          "nearest_C_power": 1,
+          "equation_residual_to_nearest_C": 58
+        },
+        {
+          "A": 4,
+          "B": 1,
+          "a": 64,
+          "b": 1,
+          "c": 65,
+          "t": "64/65",
+          "C_floor": 1,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 2,
+          "nearest_C_power": 128,
+          "equation_residual_to_nearest_C": -63
+        },
+        {
+          "A": 6,
+          "B": 1,
+          "a": 216,
+          "b": 1,
+          "c": 217,
+          "t": "216/217",
+          "C_floor": 2,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 2,
+          "nearest_C_power": 128,
+          "equation_residual_to_nearest_C": 89
+        },
+        {
+          "A": 1,
+          "B": 3,
+          "a": 1,
+          "b": 243,
+          "c": 244,
+          "t": "1/244",
+          "C_floor": 2,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 2,
+          "nearest_C_power": 128,
+          "equation_residual_to_nearest_C": 116
+        }
+      ],
+      "scope": "Complete only for reduced denominator c<=H. Zero hits gives no conclusion above H or at other signatures."
+    },
+    {
+      "signature": [
+        3,
+        3,
+        3
+      ],
+      "denominator_bound_inclusive": 1048576,
+      "ordered_summands": true,
+      "base_one_allowed": true,
+      "powered_pair_count_before_coprimality": 9018,
+      "primitive_pair_gate_count": 5539,
+      "full_primitive_lift_count": 0,
+      "full_primitive_lifts": [],
+      "nearest_nonzero_residual_examples": [
+        {
+          "A": 1,
+          "B": 1,
+          "a": 1,
+          "b": 1,
+          "c": 2,
+          "t": "1/2",
+          "C_floor": 1,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 1,
+          "nearest_C_power": 1,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 1,
+          "B": 2,
+          "a": 1,
+          "b": 8,
+          "c": 9,
+          "t": "1/9",
+          "C_floor": 2,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 2,
+          "nearest_C_power": 8,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 2,
+          "B": 1,
+          "a": 8,
+          "b": 1,
+          "c": 9,
+          "t": "8/9",
+          "C_floor": 2,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 2,
+          "nearest_C_power": 8,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 1,
+          "B": 3,
+          "a": 1,
+          "b": 27,
+          "c": 28,
+          "t": "1/28",
+          "C_floor": 3,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 3,
+          "nearest_C_power": 27,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 3,
+          "B": 1,
+          "a": 27,
+          "b": 1,
+          "c": 28,
+          "t": "27/28",
+          "C_floor": 3,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 3,
+          "nearest_C_power": 27,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 1,
+          "B": 4,
+          "a": 1,
+          "b": 64,
+          "c": 65,
+          "t": "1/65",
+          "C_floor": 4,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 4,
+          "nearest_C_power": 64,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 4,
+          "B": 1,
+          "a": 64,
+          "b": 1,
+          "c": 65,
+          "t": "64/65",
+          "C_floor": 4,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 4,
+          "nearest_C_power": 64,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 1,
+          "B": 5,
+          "a": 1,
+          "b": 125,
+          "c": 126,
+          "t": "1/126",
+          "C_floor": 5,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 5,
+          "nearest_C_power": 125,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 5,
+          "B": 1,
+          "a": 125,
+          "b": 1,
+          "c": 126,
+          "t": "125/126",
+          "C_floor": 5,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 5,
+          "nearest_C_power": 125,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 1,
+          "B": 6,
+          "a": 1,
+          "b": 216,
+          "c": 217,
+          "t": "1/217",
+          "C_floor": 6,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 6,
+          "nearest_C_power": 216,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 6,
+          "B": 1,
+          "a": 216,
+          "b": 1,
+          "c": 217,
+          "t": "216/217",
+          "C_floor": 6,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 6,
+          "nearest_C_power": 216,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 1,
+          "B": 7,
+          "a": 1,
+          "b": 343,
+          "c": 344,
+          "t": "1/344",
+          "C_floor": 7,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 7,
+          "nearest_C_power": 343,
+          "equation_residual_to_nearest_C": 1
+        }
+      ],
+      "scope": "Complete only for reduced denominator c<=H. Zero hits gives no conclusion above H or at other signatures."
+    },
+    {
+      "signature": [
+        3,
+        3,
+        2
+      ],
+      "denominator_bound_inclusive": 1048576,
+      "ordered_summands": true,
+      "base_one_allowed": true,
+      "powered_pair_count_before_coprimality": 9018,
+      "primitive_pair_gate_count": 5539,
+      "full_primitive_lift_count": 6,
+      "full_primitive_lifts": [
+        {
+          "A": 1,
+          "B": 2,
+          "C": 3,
+          "a": 1,
+          "b": 8,
+          "c": 9,
+          "t": "1/9"
+        },
+        {
+          "A": 2,
+          "B": 1,
+          "C": 3,
+          "a": 8,
+          "b": 1,
+          "c": 9,
+          "t": "8/9"
+        },
+        {
+          "A": 11,
+          "B": 37,
+          "C": 228,
+          "a": 1331,
+          "b": 50653,
+          "c": 51984,
+          "t": "1331/51984"
+        },
+        {
+          "A": 37,
+          "B": 11,
+          "C": 228,
+          "a": 50653,
+          "b": 1331,
+          "c": 51984,
+          "t": "50653/51984"
+        },
+        {
+          "A": 56,
+          "B": 65,
+          "C": 671,
+          "a": 175616,
+          "b": 274625,
+          "c": 450241,
+          "t": "175616/450241"
+        },
+        {
+          "A": 65,
+          "B": 56,
+          "C": 671,
+          "a": 274625,
+          "b": 175616,
+          "c": 450241,
+          "t": "274625/450241"
+        }
+      ],
+      "nearest_nonzero_residual_examples": [
+        {
+          "A": 1,
+          "B": 1,
+          "a": 1,
+          "b": 1,
+          "c": 2,
+          "t": "1/2",
+          "C_floor": 1,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 1,
+          "nearest_C_power": 1,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 2,
+          "B": 3,
+          "a": 8,
+          "b": 27,
+          "c": 35,
+          "t": "8/35",
+          "C_floor": 5,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 6,
+          "nearest_C_power": 36,
+          "equation_residual_to_nearest_C": -1
+        },
+        {
+          "A": 3,
+          "B": 2,
+          "a": 27,
+          "b": 8,
+          "c": 35,
+          "t": "27/35",
+          "C_floor": 5,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 6,
+          "nearest_C_power": 36,
+          "equation_residual_to_nearest_C": -1
+        },
+        {
+          "A": 1,
+          "B": 4,
+          "a": 1,
+          "b": 64,
+          "c": 65,
+          "t": "1/65",
+          "C_floor": 8,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 8,
+          "nearest_C_power": 64,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 4,
+          "B": 1,
+          "a": 64,
+          "b": 1,
+          "c": 65,
+          "t": "64/65",
+          "C_floor": 8,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 8,
+          "nearest_C_power": 64,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 1,
+          "B": 9,
+          "a": 1,
+          "b": 729,
+          "c": 730,
+          "t": "1/730",
+          "C_floor": 27,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 27,
+          "nearest_C_power": 729,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 9,
+          "B": 1,
+          "a": 729,
+          "b": 1,
+          "c": 730,
+          "t": "729/730",
+          "C_floor": 27,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 27,
+          "nearest_C_power": 729,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 1,
+          "B": 16,
+          "a": 1,
+          "b": 4096,
+          "c": 4097,
+          "t": "1/4097",
+          "C_floor": 64,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 64,
+          "nearest_C_power": 4096,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 16,
+          "B": 1,
+          "a": 4096,
+          "b": 1,
+          "c": 4097,
+          "t": "4096/4097",
+          "C_floor": 64,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 64,
+          "nearest_C_power": 4096,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 14,
+          "B": 19,
+          "a": 2744,
+          "b": 6859,
+          "c": 9603,
+          "t": "2744/9603",
+          "C_floor": 97,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 98,
+          "nearest_C_power": 9604,
+          "equation_residual_to_nearest_C": -1
+        },
+        {
+          "A": 19,
+          "B": 14,
+          "a": 6859,
+          "b": 2744,
+          "c": 9603,
+          "t": "6859/9603",
+          "C_floor": 97,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 98,
+          "nearest_C_power": 9604,
+          "equation_residual_to_nearest_C": -1
+        },
+        {
+          "A": 1,
+          "B": 25,
+          "a": 1,
+          "b": 15625,
+          "c": 15626,
+          "t": "1/15626",
+          "C_floor": 125,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 125,
+          "nearest_C_power": 15625,
+          "equation_residual_to_nearest_C": 1
+        }
+      ],
+      "scope": "Complete only for reduced denominator c<=H. Zero hits gives no conclusion above H or at other signatures."
+    },
+    {
+      "signature": [
+        3,
+        7,
+        2
+      ],
+      "denominator_bound_inclusive": 1048576,
+      "ordered_summands": true,
+      "base_one_allowed": true,
+      "powered_pair_count_before_coprimality": 654,
+      "primitive_pair_gate_count": 434,
+      "full_primitive_lift_count": 2,
+      "full_primitive_lifts": [
+        {
+          "A": 2,
+          "B": 1,
+          "C": 3,
+          "a": 8,
+          "b": 1,
+          "c": 9,
+          "t": "8/9"
+        },
+        {
+          "A": 17,
+          "B": 2,
+          "C": 71,
+          "a": 4913,
+          "b": 128,
+          "c": 5041,
+          "t": "4913/5041"
+        }
+      ],
+      "nearest_nonzero_residual_examples": [
+        {
+          "A": 1,
+          "B": 1,
+          "a": 1,
+          "b": 1,
+          "c": 2,
+          "t": "1/2",
+          "C_floor": 1,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 1,
+          "nearest_C_power": 1,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 4,
+          "B": 1,
+          "a": 64,
+          "b": 1,
+          "c": 65,
+          "t": "64/65",
+          "C_floor": 8,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 8,
+          "nearest_C_power": 64,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 9,
+          "B": 1,
+          "a": 729,
+          "b": 1,
+          "c": 730,
+          "t": "729/730",
+          "C_floor": 27,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 27,
+          "nearest_C_power": 729,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 16,
+          "B": 1,
+          "a": 4096,
+          "b": 1,
+          "c": 4097,
+          "t": "4096/4097",
+          "C_floor": 64,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 64,
+          "nearest_C_power": 4096,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 25,
+          "B": 1,
+          "a": 15625,
+          "b": 1,
+          "c": 15626,
+          "t": "15625/15626",
+          "C_floor": 125,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 125,
+          "nearest_C_power": 15625,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 1,
+          "B": 4,
+          "a": 1,
+          "b": 16384,
+          "c": 16385,
+          "t": "1/16385",
+          "C_floor": 128,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 128,
+          "nearest_C_power": 16384,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 36,
+          "B": 1,
+          "a": 46656,
+          "b": 1,
+          "c": 46657,
+          "t": "46656/46657",
+          "C_floor": 216,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 216,
+          "nearest_C_power": 46656,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 49,
+          "B": 1,
+          "a": 117649,
+          "b": 1,
+          "c": 117650,
+          "t": "117649/117650",
+          "C_floor": 343,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 343,
+          "nearest_C_power": 117649,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 64,
+          "B": 1,
+          "a": 262144,
+          "b": 1,
+          "c": 262145,
+          "t": "262144/262145",
+          "C_floor": 512,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 512,
+          "nearest_C_power": 262144,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 81,
+          "B": 1,
+          "a": 531441,
+          "b": 1,
+          "c": 531442,
+          "t": "531441/531442",
+          "C_floor": 729,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 729,
+          "nearest_C_power": 531441,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 100,
+          "B": 1,
+          "a": 1000000,
+          "b": 1,
+          "c": 1000001,
+          "t": "1000000/1000001",
+          "C_floor": 1000,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 1000,
+          "nearest_C_power": 1000000,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 3,
+          "B": 1,
+          "a": 27,
+          "b": 1,
+          "c": 28,
+          "t": "27/28",
+          "C_floor": 5,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 5,
+          "nearest_C_power": 25,
+          "equation_residual_to_nearest_C": 3
+        }
+      ],
+      "scope": "Complete only for reduced denominator c<=H. Zero hits gives no conclusion above H or at other signatures."
+    },
+    {
+      "signature": [
+        3,
+        7,
+        5
+      ],
+      "denominator_bound_inclusive": 1048576,
+      "ordered_summands": true,
+      "base_one_allowed": true,
+      "powered_pair_count_before_coprimality": 654,
+      "primitive_pair_gate_count": 434,
+      "full_primitive_lift_count": 0,
+      "full_primitive_lifts": [],
+      "nearest_nonzero_residual_examples": [
+        {
+          "A": 1,
+          "B": 1,
+          "a": 1,
+          "b": 1,
+          "c": 2,
+          "t": "1/2",
+          "C_floor": 1,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 1,
+          "nearest_C_power": 1,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 32,
+          "B": 1,
+          "a": 32768,
+          "b": 1,
+          "c": 32769,
+          "t": "32768/32769",
+          "C_floor": 8,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 8,
+          "nearest_C_power": 32768,
+          "equation_residual_to_nearest_C": 1
+        },
+        {
+          "A": 3,
+          "B": 1,
+          "a": 27,
+          "b": 1,
+          "c": 28,
+          "t": "27/28",
+          "C_floor": 1,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 2,
+          "nearest_C_power": 32,
+          "equation_residual_to_nearest_C": -4
+        },
+        {
+          "A": 2,
+          "B": 1,
+          "a": 8,
+          "b": 1,
+          "c": 9,
+          "t": "8/9",
+          "C_floor": 1,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 1,
+          "nearest_C_power": 1,
+          "equation_residual_to_nearest_C": 8
+        },
+        {
+          "A": 5,
+          "B": 2,
+          "a": 125,
+          "b": 128,
+          "c": 253,
+          "t": "125/253",
+          "C_floor": 3,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 3,
+          "nearest_C_power": 243,
+          "equation_residual_to_nearest_C": 10
+        },
+        {
+          "A": 10,
+          "B": 1,
+          "a": 1000,
+          "b": 1,
+          "c": 1001,
+          "t": "1000/1001",
+          "C_floor": 3,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 4,
+          "nearest_C_power": 1024,
+          "equation_residual_to_nearest_C": -23
+        },
+        {
+          "A": 6,
+          "B": 1,
+          "a": 216,
+          "b": 1,
+          "c": 217,
+          "t": "216/217",
+          "C_floor": 2,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 3,
+          "nearest_C_power": 243,
+          "equation_residual_to_nearest_C": -26
+        },
+        {
+          "A": 4,
+          "B": 1,
+          "a": 64,
+          "b": 1,
+          "c": 65,
+          "t": "64/65",
+          "C_floor": 2,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 2,
+          "nearest_C_power": 32,
+          "equation_residual_to_nearest_C": 33
+        },
+        {
+          "A": 10,
+          "B": 3,
+          "a": 1000,
+          "b": 2187,
+          "c": 3187,
+          "t": "1000/3187",
+          "C_floor": 5,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 5,
+          "nearest_C_power": 3125,
+          "equation_residual_to_nearest_C": 62
+        },
+        {
+          "A": 28,
+          "B": 5,
+          "a": 21952,
+          "b": 78125,
+          "c": 100077,
+          "t": "21952/100077",
+          "C_floor": 10,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 10,
+          "nearest_C_power": 100000,
+          "equation_residual_to_nearest_C": 77
+        },
+        {
+          "A": 7,
+          "B": 4,
+          "a": 343,
+          "b": 16384,
+          "c": 16727,
+          "t": "343/16727",
+          "C_floor": 6,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 7,
+          "nearest_C_power": 16807,
+          "equation_residual_to_nearest_C": -80
+        },
+        {
+          "A": 3,
+          "B": 2,
+          "a": 27,
+          "b": 128,
+          "c": 155,
+          "t": "27/155",
+          "C_floor": 2,
+          "denominator_is_exact_z_power": false,
+          "nearest_C": 3,
+          "nearest_C_power": 243,
+          "equation_residual_to_nearest_C": -88
+        }
+      ],
+      "scope": "Complete only for reduced denominator c<=H. Zero hits gives no conclusion above H or at other signatures."
+    }
+  ],
+  "modular_controls": [
+    {
+      "M": 2,
+      "bases": [
+        2,
+        3,
+        5
+      ],
+      "signature": [
+        3,
+        3,
+        3
+      ],
+      "pairwise_coprime": true,
+      "residual_mod_M": 0,
+      "exact_nonzero_residual": -90
+    },
+    {
+      "M": 2,
+      "bases": [
+        2,
+        3,
+        5
+      ],
+      "signature": [
+        3,
+        5,
+        7
+      ],
+      "pairwise_coprime": true,
+      "residual_mod_M": 0,
+      "exact_nonzero_residual": -77874
+    },
+    {
+      "M": 2,
+      "bases": [
+        2,
+        3,
+        5
+      ],
+      "signature": [
+        3,
+        4,
+        3
+      ],
+      "pairwise_coprime": true,
+      "residual_mod_M": 0,
+      "exact_nonzero_residual": -36
+    },
+    {
+      "M": 6,
+      "bases": [
+        6,
+        7,
+        13
+      ],
+      "signature": [
+        3,
+        3,
+        3
+      ],
+      "pairwise_coprime": true,
+      "residual_mod_M": 0,
+      "exact_nonzero_residual": -1638
+    },
+    {
+      "M": 6,
+      "bases": [
+        6,
+        7,
+        13
+      ],
+      "signature": [
+        3,
+        5,
+        7
+      ],
+      "pairwise_coprime": true,
+      "residual_mod_M": 0,
+      "exact_nonzero_residual": -62731494
+    },
+    {
+      "M": 6,
+      "bases": [
+        6,
+        7,
+        13
+      ],
+      "signature": [
+        3,
+        4,
+        3
+      ],
+      "pairwise_coprime": true,
+      "residual_mod_M": 0,
+      "exact_nonzero_residual": 420
+    },
+    {
+      "M": 30,
+      "bases": [
+        30,
+        31,
+        61
+      ],
+      "signature": [
+        3,
+        3,
+        3
+      ],
+      "pairwise_coprime": true,
+      "residual_mod_M": 0,
+      "exact_nonzero_residual": -170190
+    },
+    {
+      "M": 30,
+      "bases": [
+        30,
+        31,
+        61
+      ],
+      "signature": [
+        3,
+        5,
+        7
+      ],
+      "pairwise_coprime": true,
+      "residual_mod_M": 0,
+      "exact_nonzero_residual": -3142714179870
+    },
+    {
+      "M": 30,
+      "bases": [
+        30,
+        31,
+        61
+      ],
+      "signature": [
+        3,
+        4,
+        3
+      ],
+      "pairwise_coprime": true,
+      "residual_mod_M": 0,
+      "exact_nonzero_residual": 723540
+    },
+    {
+      "M": 210,
+      "bases": [
+        210,
+        211,
+        421
+      ],
+      "signature": [
+        3,
+        3,
+        3
+      ],
+      "pairwise_coprime": true,
+      "residual_mod_M": 0,
+      "exact_nonzero_residual": -55963530
+    },
+    {
+      "M": 210,
+      "bases": [
+        210,
+        211,
+        421
+      ],
+      "signature": [
+        3,
+        5,
+        7
+      ],
+      "pairwise_coprime": true,
+      "residual_mod_M": 0,
+      "exact_nonzero_residual": -2344091679729124290
+    },
+    {
+      "M": 210,
+      "bases": [
+        210,
+        211,
+        421
+      ],
+      "signature": [
+        3,
+        4,
+        3
+      ],
+      "pairwise_coprime": true,
+      "residual_mod_M": 0,
+      "exact_nonzero_residual": 1916761980
+    },
+    {
+      "M": 2310,
+      "bases": [
+        2310,
+        2311,
+        4621
+      ],
+      "signature": [
+        3,
+        3,
+        3
+      ],
+      "pairwise_coprime": true,
+      "residual_mod_M": 0,
+      "exact_nonzero_residual": -74006377830
+    },
+    {
+      "M": 2310,
+      "bases": [
+        2310,
+        2311,
+        4621
+      ],
+      "signature": [
+        3,
+        5,
+        7
+      ],
+      "pairwise_coprime": true,
+      "residual_mod_M": 0,
+      "exact_nonzero_residual": -44993707324989721675721190
+    },
+    {
+      "M": 2310,
+      "bases": [
+        2310,
+        2311,
+        4621
+      ],
+      "signature": [
+        3,
+        4,
+        3
+      ],
+      "pairwise_coprime": true,
+      "residual_mod_M": 0,
+      "exact_nonzero_residual": 28436952015780
+    },
+    {
+      "M": 30030,
+      "bases": [
+        30030,
+        30031,
+        60061
+      ],
+      "signature": [
+        3,
+        3,
+        3
+      ],
+      "pairwise_coprime": true,
+      "residual_mod_M": 0,
+      "exact_nonzero_residual": -162494602460190
+    },
+    {
+      "M": 30030,
+      "bases": [
+        30030,
+        30031,
+        60061
+      ],
+      "signature": [
+        3,
+        5,
+        7
+      ],
+      "pairwise_coprime": true,
+      "residual_mod_M": 0,
+      "exact_nonzero_residual": -2819342977480494221316716936649870
+    },
+    {
+      "M": 30030,
+      "bases": [
+        30030,
+        30031,
+        60061
+      ],
+      "signature": [
+        3,
+        4,
+        3
+      ],
+      "pairwise_coprime": true,
+      "residual_mod_M": 0,
+      "exact_nonzero_residual": 813163614586863540
+    }
+  ],
+  "modular_control_limit": "Every fixed finite modulus admits positive pairwise-coprime residue controls. This does not rule out methods that also use bounds, valuations, varying moduli, descent, or global arithmetic."
+}

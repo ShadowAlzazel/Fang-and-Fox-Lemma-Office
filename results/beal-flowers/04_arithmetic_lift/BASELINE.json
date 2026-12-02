@@ -1,0 +1,229 @@
+{
+  "repository": "ShadowAlzazel/Fang-and-Fox-Lemma-Office",
+  "ref": "5ea5e70fd35633d9f7c6fccba8c136f1d98ab838",
+  "date_checked": "2026-11-30",
+  "beal_files": [
+    {
+      "path": "results/beal-flowers/00_02_originals/README.md",
+      "git_blob_sha": "a5594a2eb162020c34b3148073f169cd762b772e",
+      "size": 1040
+    },
+    {
+      "path": "results/beal-flowers/00_02_originals/beal_journey_stage_00_precursor_rationale.md",
+      "git_blob_sha": "8afeb55f591983e4513dfe3e155f96cba0e1dae2",
+      "size": 15294
+    },
+    {
+      "path": "results/beal-flowers/00_02_originals/beal_journey_stage_01_derivation_the_gift.md",
+      "git_blob_sha": "417ed52a144ed371c1579e599fdf0e2c74aeef2c",
+      "size": 21788
+    },
+    {
+      "path": "results/beal-flowers/00_02_originals/beal_journey_stage_02_log.md",
+      "git_blob_sha": "8bb457867d4acae80cc89fd36a84e8f826333f4d",
+      "size": 14208
+    },
+    {
+      "path": "results/beal-flowers/00_02_originals/stage_01_beal_exact_verification_script.py",
+      "git_blob_sha": "1675d9a363dcf99957eda0faa13113df572c72bd",
+      "size": 13181
+    },
+    {
+      "path": "results/beal-flowers/00_02_originals/stage_01_beal_precursor_berkovich_explorer.html",
+      "git_blob_sha": "262eaebeddea0cbf1fded38483c88b83c8d080f7",
+      "size": 26065
+    },
+    {
+      "path": "results/beal-flowers/00_02_originals/stage_02_beal_belyi_newton_lab_script.py",
+      "git_blob_sha": "36d026ceded7850641583c6deae8f2e35f9a4c32",
+      "size": 15454
+    },
+    {
+      "path": "results/beal-flowers/00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "git_blob_sha": "787687f77c41e02f2036047c41d3c1aa5bb30701",
+      "size": 40068
+    },
+    {
+      "path": "results/beal-flowers/03_arithmetic_audit/CHECKS.json",
+      "git_blob_sha": "22ad24c22b6e11c0b2d04be3c535891a336ecc38",
+      "size": 1560
+    },
+    {
+      "path": "results/beal-flowers/03_arithmetic_audit/HEIGHT_NOTES.md",
+      "git_blob_sha": "20a256e9a295469b7262712e2008f7dd34c385f9",
+      "size": 5468
+    },
+    {
+      "path": "results/beal-flowers/03_arithmetic_audit/INPUTS.json",
+      "git_blob_sha": "a7310dd24133db41632d019066cc957ac9c1f3ea",
+      "size": 1384
+    },
+    {
+      "path": "results/beal-flowers/03_arithmetic_audit/NEW_FILES.json",
+      "git_blob_sha": "d8643eb5e2d8ef47b623bdb156aad84fd824a740",
+      "size": 4391
+    },
+    {
+      "path": "results/beal-flowers/03_arithmetic_audit/README.md",
+      "git_blob_sha": "f2727566bb1f8c128adc2fbfeeb68e2aaf579281",
+      "size": 16582
+    },
+    {
+      "path": "results/beal-flowers/03_arithmetic_audit/STAGE01_AUDIT.md",
+      "git_blob_sha": "377a5e78a184e4b5c9260d483ef537a7b28e7b4e",
+      "size": 9303
+    },
+    {
+      "path": "results/beal-flowers/03_arithmetic_audit/STAGE02_AUDIT.md",
+      "git_blob_sha": "7982895a16f6ebbc01a001cafd31e3c6b9eb3aff",
+      "size": 6082
+    },
+    {
+      "path": "results/beal-flowers/03_arithmetic_audit/audit_dynamics.py",
+      "git_blob_sha": "1fa58231bcde18a09ed6d4dd611297456d28b05c",
+      "size": 6120
+    },
+    {
+      "path": "results/beal-flowers/03_arithmetic_audit/audit_exact_checks.py",
+      "git_blob_sha": "9408449b0cb756a27e80ecf0eb3216ba3f484627",
+      "size": 4741
+    },
+    {
+      "path": "results/beal-flowers/03_arithmetic_audit/audit_exact_results.json",
+      "git_blob_sha": "c135bd44982ff9e6abd5aa9d3b98f14b7fe0606a",
+      "size": 1938
+    },
+    {
+      "path": "results/beal-flowers/03_arithmetic_audit/cycle_certificate.json",
+      "git_blob_sha": "66e2ff57b8f8d385a41f743f58e049f886a632ab",
+      "size": 14788
+    },
+    {
+      "path": "results/beal-flowers/03_arithmetic_audit/cycle_certificate.py",
+      "git_blob_sha": "e1bb8bd9257fa265e88ba3ec51d8e1720d11ae94",
+      "size": 9003
+    },
+    {
+      "path": "results/beal-flowers/03_arithmetic_audit/dynamics_audit_results.json",
+      "git_blob_sha": "f10085674524aee1c0d4d836f6aeac29e2eb0326",
+      "size": 3508
+    },
+    {
+      "path": "results/beal-flowers/03_arithmetic_audit/height_lab.py",
+      "git_blob_sha": "81bf79df60462d24ad377ca764a61c95d1569b83",
+      "size": 13301
+    },
+    {
+      "path": "results/beal-flowers/03_arithmetic_audit/height_results.json",
+      "git_blob_sha": "d8b38bcc34e9d0edc84087929a80e4b4678c75f8",
+      "size": 70677
+    },
+    {
+      "path": "results/beal-flowers/03_arithmetic_audit/plot_stage03.py",
+      "git_blob_sha": "a7d8f70ddfacc869fa76c713d3536ab81045323f",
+      "size": 10425
+    },
+    {
+      "path": "results/beal-flowers/03_arithmetic_audit/requirements-visuals.txt",
+      "git_blob_sha": "e67192e3b400151deb6cb08c7d169881c25557de",
+      "size": 198
+    },
+    {
+      "path": "results/beal-flowers/03_arithmetic_audit/resultant_ledger.py",
+      "git_blob_sha": "766e58224a19fc4cc74aa8e9fecd3e42c14eb21c",
+      "size": 4225
+    },
+    {
+      "path": "results/beal-flowers/03_arithmetic_audit/resultant_results.json",
+      "git_blob_sha": "1edef6131e58ba7862e0742c9cc53eb7f7ef494d",
+      "size": 4335
+    },
+    {
+      "path": "results/beal-flowers/03_arithmetic_audit/stage03_cycle.png",
+      "git_blob_sha": "d81b198860a9ed460f27e4665ad05bc88e65f1e3",
+      "size": 169645
+    },
+    {
+      "path": "results/beal-flowers/03_arithmetic_audit/stage03_flowers.png",
+      "git_blob_sha": "942d6829dbe5c6928d4007cf4351b95801ee46f4",
+      "size": 476331
+    },
+    {
+      "path": "results/beal-flowers/03_arithmetic_audit/stage03_heights.png",
+      "git_blob_sha": "21a6e70f947657c6b674a447623c999545887992",
+      "size": 186424
+    },
+    {
+      "path": "results/beal-flowers/COLLECTION_CHECKS.json",
+      "git_blob_sha": "ed481609ed7969278121b2dd9b3403c718bb9c4d",
+      "size": 1660
+    },
+    {
+      "path": "results/beal-flowers/COLLECTION_MANIFEST.json",
+      "git_blob_sha": "140837b503a920a40affbe01d87f772eaf6bc92b",
+      "size": 12157
+    },
+    {
+      "path": "results/beal-flowers/OFFICE_REVIEW.md",
+      "git_blob_sha": "c76f04fb4cb894eb4f21aa4d03faabd355fe8e3a",
+      "size": 4408
+    },
+    {
+      "path": "results/beal-flowers/PROOF.md",
+      "git_blob_sha": "2525197dccd6de4ad25a961fe45e09db7259d0c5",
+      "size": 6688
+    },
+    {
+      "path": "results/beal-flowers/README.md",
+      "git_blob_sha": "2c71a2a1527587b1ef8484d46e47968e7391d234",
+      "size": 6529
+    },
+    {
+      "path": "results/beal-flowers/docs/FORMULA_CATALOG.md",
+      "git_blob_sha": "91972c297f5325df3f7f99073f08585f59382da5",
+      "size": 25042
+    },
+    {
+      "path": "results/beal-flowers/docs/FUNCTION_INDEX.json",
+      "git_blob_sha": "dc11406c2fc4901cdbe9310c89a901f57f6b5faa",
+      "size": 40307
+    },
+    {
+      "path": "results/beal-flowers/docs/FUNCTION_INDEX.md",
+      "git_blob_sha": "c516ea69492138f45927ede65955a421614931ec",
+      "size": 21658
+    },
+    {
+      "path": "results/beal-flowers/docs/IDEA_ATLAS.md",
+      "git_blob_sha": "2849946357dd8fe15738c5f407512b13e2ae87a5",
+      "size": 27512
+    },
+    {
+      "path": "results/beal-flowers/docs/INTEGRATION.md",
+      "git_blob_sha": "731cfeba9dce2e5f787c7322aca38cd742347c06",
+      "size": 3813
+    },
+    {
+      "path": "results/beal-flowers/docs/SOURCE_MAP.md",
+      "git_blob_sha": "48f22d97a40d50a9d3e786fef388d650f3f79c79",
+      "size": 2711
+    },
+    {
+      "path": "results/beal-flowers/index.html",
+      "git_blob_sha": "da0b08ca99b44478ec08335347a2e61099631c6e",
+      "size": 7798
+    },
+    {
+      "path": "results/beal-flowers/notes.md",
+      "git_blob_sha": "37baa75819244736ffc81dd62233066a80fbca67",
+      "size": 4787
+    },
+    {
+      "path": "results/beal-flowers/run_collection.py",
+      "git_blob_sha": "e043f701e93c8597987a7e6aab062e70adc37f88",
+      "size": 5364
+    }
+  ],
+  "office_review_url": "https://github.com/ShadowAlzazel/Fang-and-Fox-Lemma-Office/blob/5ea5e70fd35633d9f7c6fccba8c136f1d98ab838/results/beal-flowers/OFFICE_REVIEW.md",
+  "stage04_is_new": true
+}

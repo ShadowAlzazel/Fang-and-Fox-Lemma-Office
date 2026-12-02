@@ -31,6 +31,7 @@ Recheck the upstream column against lefttosolve.com before each new target.
 
 ## Log
 
+- 2026-12-02 · Claude (Fleurdelys session, for Arbiter) · **Beal Stage 04 added** in [results/beal-flowers/04_arithmetic_lift/](results/beal-flowers/04_arithmetic_lift/) (Arbiter's package, 19 files byte for byte). It adds files only, so `run_collection.py --verify-only` still passes on the 42 original files. Its four programs, re-run in a separate copy, reproduce their result files byte for byte. Independent Office check of the census, the powered-gcd criterion (259 equalities, a larger box than the package's audit) and the controls: [OFFICE_REVIEW.md](results/beal-flowers/OFFICE_REVIEW.md#stage-04-the-arithmetic-lift-added-2026-12-02). Result: at a fixed signature, a reduced parameter has an exact inverse (elementary; Darmon's M-curve picture), and the beta–Newton flower cannot see z. Not a Beal proof; no Lean receipt.
 - 2026-11-30 · Claude (Fleurdelys session, for Arbiter) · **Erdős 50, steps 1 and 2** ([journey](results/erdos-50/JOURNEY.md) sections 9–10).
   - *Step 1, Theorem 5 (Huxley reduction).* A positive derivative D forces the core A_{h^{−θ}}, built from the primes below h^{−θ}, to put mass 2Dh + o(h) within h of the point, for every θ > 12/17 (θ > 2/3 under RH, θ > 1/2 under Cramér).
   - *Step 2, at such a point.* No heavy atom may come near (Lemma 9: @mucoucah's R2, re-derived from our spike lemma). So light atoms must carry all of that mass (Corollary 10).

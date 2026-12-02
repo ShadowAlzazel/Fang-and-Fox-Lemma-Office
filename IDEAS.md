@@ -178,4 +178,5 @@ flower appearance nor positive height alone supplies it. Lean receipt pending.
 
 - *Checked (Office):* the cycle, multiplier, step-28 capture and 5-adic invariant were recomputed independently ([OFFICE_REVIEW.md](results/beal-flowers/OFFICE_REVIEW.md)).
 - *Bridge:* exact rational interval certificates are a second kernel-checkable shape next to our transfer-matrix certificates; the "one orbit, several absolute values" ledger is the arithmetic version of Fleurdelys's look-alike test (a discriminator must fail for the control).
+- *Stage 04 (added 2026-12-02):* the beta–Newton map depends only on (x, y, t), so none of its invariants can see the third exponent z: 11³ + 37³ = 228² and 2508³ + 8436³ = 228⁵ give the same flower. At a fixed signature the reduced parameter still decides whether a primitive solution exists, by three exact power gates or one valuation tripod per prime (the elementary case of Darmon's M-curve picture). Lesson for any encoding: list what the map forgets before trusting its invariants ([review](results/beal-flowers/OFFICE_REVIEW.md#stage-04-the-arithmetic-lift-added-2026-12-02)).
 
