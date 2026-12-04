@@ -36,3 +36,7 @@ We found no gap.
   - The residual rank r is a computable certificate of cost: the joint enumerator does about 2^r work, times a polynomial.
 - **An Office technique from the check.** When one positive clause sits on a Tseitin core, inclusion–exclusion over "all its literals false" gives the count from two cycle-space dimensions, with no elimination at all. Here that is 2⁴¹ − 2³⁸.
 - **What it does not establish.** Anything for unrestricted 3SAT. The rank can grow linearly (r = 3k for k disjoint clauses), and the joint enumerator returns UNKNOWN above its cap. No uniform width or rank bound is claimed.
+
+## Update (2026-12-04): Black Swan Experiment 11
+
+This package is now also in Black Swan Jeweled Math, byte for byte, as part of [Experiment 11](https://github.com/ShadowAlzazel/black-swan-jeweled-math/blob/d93faa4fbc98be9984c242b252bfa31f29d3f995/experiments/11_3sat_boundaries/README.md). Black Swan's integration checked it with Black Swan's own tools and ran its P = NP tripwire. Experiment 05's contraction gives the four counts 8, 0, 7 · 2³⁸ and 48; Experiment 06's XOR kernel finds the odd tetrahedron's 0 = 1 certificate and rebuilds the other counts from its kernel basis; Experiment 07's Walsh levels and the Gram matrix 8I₆ agree on both tetrahedra. On threshold formulas the residual rank is n, so the joint enumerator is exponential there, as stated. Nothing above changes.

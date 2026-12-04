@@ -39,3 +39,7 @@ We found no gap.
 ## Update (2026-12-04): the affine-chart replay
 
 The `3sat-affine-boundary` package has arrived, inside the Beal Stage 05 ZIP, and is now in the Office with its own [review](../3sat-affine-boundary/OFFICE_REVIEW.md). With it beside this folder, `run_affine_chart.py --verify` passes. Without `--verify` it regenerates `affine_chart_results.json` byte for byte. All four replays of this package now reproduce, and nothing above changes.
+
+## Update (2026-12-04): Black Swan Experiment 11
+
+This package is now also in Black Swan Jeweled Math, byte for byte, as part of [Experiment 11](https://github.com/ShadowAlzazel/black-swan-jeweled-math/blob/d93faa4fbc98be9984c242b252bfa31f29d3f995/experiments/11_3sat_boundaries/README.md). Black Swan's integration checked it with Black Swan's own tools and ran its P = NP tripwire. Experiment 10's boundary table, run on this package's grid formula, keeps exactly F(h + 2) entries at every straight column cut on all 8 grids tried, the least the full-rank theorem allows, and every grid count equals 2^E times OEIS A006506. On unplanted random 3-SAT at α = 4.26 the budgeted backdoor search needs τ = 0.49–0.50 n (integer programming, n up to 100), so it costs about 2^(n/2) there, as expected. Nothing above changes.

@@ -55,3 +55,7 @@ We found no gap.
   - The planar guarantee needs a planar active pair graph.
   - The reweighting needs a proposed support and can return UNKNOWN, and a single ordinary clause already blocks it.
   - The closure method is exponential in the parity rank, which can grow linearly for transported 3SAT.
+
+## Update (2026-12-04): Black Swan Experiment 11
+
+This package is now also in Black Swan Jeweled Math, byte for byte, as part of [Experiment 11](https://github.com/ShadowAlzazel/black-swan-jeweled-math/blob/d93faa4fbc98be9984c242b252bfa31f29d3f995/experiments/11_3sat_boundaries/README.md). Black Swan's integration checked it with Black Swan's own tools and ran its P = NP tripwire. Its lab renders all 29 control settings at 1200 and 390 px in Chromium with no console errors, overflow or NaN, and it is card 11 on Black Swan's lab index. On threshold formulas the selector encoding's parity rank is m, one row per clause, so the closure method returns UNKNOWN above its rank cap, as stated. Nothing above changes.

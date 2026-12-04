@@ -46,3 +46,7 @@ We found no gap.
 ## Update (2026-12-04): the jewel and petal replays
 
 The `3sat-affine-boundary` package has arrived, inside the Beal Stage 05 ZIP, and is now in the Office with its own [review](../3sat-affine-boundary/OFFICE_REVIEW.md). With it beside this folder, `run_jewel.py --verify` and `run_petal.py --verify` pass. Without `--verify` they regenerate `jewel_results.json` and `petal_results.json` byte for byte. All seven replays of this package now reproduce, and nothing above changes.
+
+## Update (2026-12-04): Black Swan Experiment 11
+
+This package is now also in Black Swan Jeweled Math, byte for byte, as part of [Experiment 11](https://github.com/ShadowAlzazel/black-swan-jeweled-math/blob/d93faa4fbc98be9984c242b252bfa31f29d3f995/experiments/11_3sat_boundaries/README.md). Black Swan's integration checked it with Black Swan's own tools and ran its P = NP tripwire. Experiment 05's exact contraction recounts the trees of flowers up to 1,292-bit counts and matches their recurrence (this check exposed and fixed a range limit in Black Swan's own counter). On UNSAT threshold formulas the combined jewel solver's branch nodes double about every 10.5 variables from n = 20 to 60, like DPLL's. Its UNSAT runs there are tree-like resolution, so exponential growth is expected. Nothing above changes.
