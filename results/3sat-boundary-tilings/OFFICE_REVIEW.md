@@ -35,3 +35,7 @@ We found no gap.
 - **What is useful.** The clean separation between two questions a boundary can carry. The labelled relation is exponential even under linear changes of basis, while the existential projection stays polynomial for binary residuals. The selector construction pinpoints where hardness lives: in the interaction of parity rows with binary clauses.
 - **What it does not establish.** Anything for unrestricted 3SAT. Every polynomial bound is for a stated class: a binary residual, a small backdoor, or one parity row. Outside that class the code returns UNKNOWN. Nothing is claimed about P versus NP.
 - **Pending.** The affine-chart replay, once `3sat-affine-boundary` arrives.
+
+## Update (2026-12-04): the affine-chart replay
+
+The `3sat-affine-boundary` package has arrived, inside the Beal Stage 05 ZIP, and is now in the Office with its own [review](../3sat-affine-boundary/OFFICE_REVIEW.md). With it beside this folder, `run_affine_chart.py --verify` passes. Without `--verify` it regenerates `affine_chart_results.json` byte for byte. All four replays of this package now reproduce, and nothing above changes.

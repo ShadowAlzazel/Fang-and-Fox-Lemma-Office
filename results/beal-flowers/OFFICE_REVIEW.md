@@ -94,3 +94,78 @@ We found no gap.
 2. **Normalize, then recognize.** Reduce to lowest terms and test exact power gates with integer roots, with no factoring. It is an exact, certificate-shaped test, like the Stage 03 interval certificate.
 3. **The valuation tripod.** When a + b = c with pairwise coprime terms, each prime sits on one of three rays, with spacings x, y and z. A leftover tile is a per-prime certificate that a gate fails.
 4. **Controls that state their limits.** The (M, M + 1, 2M + 1) family shows that no fixed finite list of congruences can empty a census, and the package says exactly what this does not rule out.
+
+## Stage 05: transport and rational descent (added 2026-12-04)
+
+Claude (Fleurdelys session), for Arbiter, on receiving Stage 05. It lives in [05_transport_pullback/](05_transport_pullback/) with its own `NEW_FILES.json`, and it adds files without changing any. With Stage 05 in place, `run_collection.py --verify-only` still passes on the collection's 42 payload files. As with Stage 04, the collection's landing page is left untouched, so it does not link Stage 05. The companion 3SAT package that came in the same ZIP has its own review, in [../3sat-affine-boundary/OFFICE_REVIEW.md](../3sat-affine-boundary/OFFICE_REVIEW.md).
+
+### What was done
+
+1. **Intake.** The combined ZIP `fang-and-fox-3sat-beal-stage05-new-only.zip` holds 43 files. The 32 under `results/beal-flowers/05_transport_pullback/` total 1.26 MB, with no absolute or `..` paths. All 31 files listed in `NEW_FILES.json` match their sizes and SHA-256 hashes (the manifest leaves itself out). The manifest names Office commit 18a61c2 as its base, its recorded tree matches that commit, and it adds new paths only. The three loose files sent earlier, `GENUS_TWO.md`, `CUBE_DESCENT.md` and the page `index.html`, are byte-identical to the ZIP copies. Copied byte for byte.
+2. **Code read before running.** Ten Python programs and one Node validator.
+   - Six programs use sympy, and one of them also mpmath.
+   - The other four use the standard library, plus numpy and matplotlib for the figures: `counterexample_probe.py`, `weighted_controls.py`, `cube_descent.py` (which imports the Stage 04 module) and `plot_transport.py`.
+   - Each program writes only into its own folder or to its `--output` path. None makes network calls or starts processes.
+   - `index.html` has one inline script, loads nothing external and makes no network requests. `validate_explorer.js` runs that script in a Node `vm` context.
+3. **The package's own checks, re-run in a separate copy** (Python 3.13 with `-I -B`, Node 22).
+   - `counterexample_probe.py`, `weighted_controls.py` and `cube_descent.py` regenerate their result files byte for byte.
+   - `validate_explorer.js` passes its 45 checks and writes an identical `explorer_checks.json`.
+   - `plot_transport.py` re-renders both figures with only text rendering changed.
+   - **The six sympy programs were not re-run here**, because sympy and mpmath are not available in this environment. Their claims are covered by the independent checks below, written with exact integer and rational arithmetic.
+4. **Privacy scan.** No e-mail addresses, tokens or personal paths. The external links are citations and links to this repository.
+
+### Independent check of the headline claims
+
+Written from scratch with the standard library and numpy, without the package's code:
+
+| Claim | Independent result |
+| --- | --- |
+| β₃,₃ = T³R₀ and 1 − β₃,₃ = (1 − T)³R₁, so w = TV/(T − 1) has w³ = t/(t − 1) | Polynomial identities, exact |
+| V³ = R₀/R₁ is a genus-two curve, and with β it gives a degree-15 cover with indices 3⁵ over 0, 3⁵ over 1 and 5³ over ∞ | Discriminants −15 and −15, resultant 3888 ≠ 0. Riemann–Hurwitz gives 2g − 2 = −30 + 32 = 2, so it is an orbifold cover of (3, 3, 5) with no extra ramification |
+| Hyperelliptic model Y² = −15V⁶ + 354V³ − 15, branch values η = (59 ± 24√6)/5 with η₊η₋ = 1, and the symmetry (V, Y) ↦ (1/V, Y/V³) | Exact, computing in ℚ(√6) |
+| Disc_T(β₃,₃ − t) = 5·(900t(1 − t))², so every rational fibre's splitting field contains √5 | Sylvester determinant at 14 rational values of t; by hand, Res(f, f′) = 30⁵t²(1 − t)² |
+| For odd x and y the discriminant is (−1)^((d−1)/2)·d times a square | Six signatures with three values of t each; at d = 9 it is a square |
+| Geometric monodromy A₅ | ⟨(1 2 3), (3 4 5)⟩ has 60 elements, all even. Numerical root tracking from one base point gives cycle types 3+1+1, 3+1+1 and 5 |
+| d·χ(T) − χ(S) = (d − gcd(z, d))/z, and χ(S) ≤ −2/3 whenever x, y ≥ 3 | Exact on 10,431 signatures |
+| The pole test fails at 796 of the 1,000 signatures 3 ≤ x, y, z ≤ 12 | 796 |
+| The (3, 2, 7) witness: N(5/4) = 4/3, N′(5/4) = −7/15, and 4/3 is a simple zero of β | Exact |
+| At (3, 3, 5) and t = 1/2 there are 20 finite violations | The four weight-3 points have 20 distinct, unmarked Newton preimages, found numerically and well separated |
+| Lattès control | Polynomial identities, and the doubling formula on Y² = X³ − X |
+| At (3, 3, 1/2) with root 1/2: companion eigenvalue 1/2, Newton multiplier 0, r′ = 8/15; the left-eigenvector formula; Möbius image (−3 − 4i)/5 | Exact companion-matrix computation |
+| Stage 03 four-cycle multiplier ≈ 0.0911998754932 | From the critical seed 1/3 in double precision: 0.0911998754932 |
+| Cube descent: among all 27,398 coprime pairs 1 ≤ A ≤ B ≤ 300 and n = 2..9 there are exactly four lifts, all at n = 2 | Direct powering finds the same list, (1, 2), (11, 37), (56, 65) and (57, 112). Each lands on the predicted curve, and the controls give (4, 19, 19/16, 13/8) and (11, 61, 61/121, 9/121) |
+| Shared odd prime ℓ = 3, 5, 7: gcd(S, Q) = gcd(S, ℓ), v_ℓ(Q) = 1 when ℓ divides S, the other primes of Q are 1 mod 2ℓ, and the homogeneous identity holds | 1,470 coprime pairs, 2,527 prime divisors |
+
+**The proofs, read line by line.**
+- *PROOF.md §1–3.* The minimal weight m/gcd(m, e) follows because m/g and e/g are coprime. The weighted Riemann–Hurwitz identity (4) follows from the ordinary one, and its defects are nonnegative under (C), so χ(X) ≤ D·χ(Y). For beta the only defect is at infinity, equal to (d − gcd(z, d))/z.
+- *§4.* A self-map of degree D > 1 would need χ ≤ Dχ, impossible when χ < 0. For x, y ≥ 3 the two fibre terms already sum to at least 8/3, and larger weights only make χ more negative. Correct.
+- *§5.* Newton's numerator is t at 0 and t − 1 at 1, so it sends 0 and 1 to ∞ with local degrees x − 1 and y − 1, and (9) is necessary. The multiplier at ∞ is d/(d − 1). Correct.
+- *§6.* Both controls check: T^D on a two-point marking, and the Lattès map on four points of order two.
+- *GENUS_TWO.md.* The function-field identity, the lift over a field of degree at most five, and the A₅ argument (two 3-cycles whose supports meet in exactly one sheet) are correct.
+- *CUBE_DESCENT.md.* gcd(S, Q) = gcd(S, 3), v₃(Q) = 1 when 3 divides S, and every prime dividing v is 1 mod 6. The factor forms and both curves follow, and the expansion in the ℓ version is right.
+- *EIGEN_HOLOMORPHIC_NOTES.md.* The companion-matrix, implicit-function and conjugacy statements are standard and correct as stated.
+
+We found no gap.
+
+### What this does and does not establish
+
+- **What is known.** The package claims no novelty for any of this.
+  - The orbifold Riemann–Hurwitz inequality and the no-self-map consequence are classical, and so is Darmon's marked-curve picture.
+  - Factoring A³ + B³ to reach fixed curves is the standard descent.
+  - For n = 5 the answer is Bruin's theorem (2000): x³ + y³ = z⁵ has no nontrivial primitive solutions.
+- **What is useful.**
+  - *It settles the transport question.* When x, y ≥ 3, a fixed Newton map cannot preserve the full beta pullback at any parameter, so a Beal argument cannot rest on Newton dynamics respecting the marking. Root continuation between fibres (dr/dt = 1/β′) is the transport that works, and it carries no arithmetic.
+  - *√5 is in every rational fibre,* at the controls as much as at Beal parameters. No field criterion built from this discriminant can separate them.
+  - *The cube descent has the right shape for a proof target.* It turns a hypothetical (3, 3, n) solution into a rational point on one of two fixed curves, with explicit gates, and Bruin's n = 5 result is a calibration.
+- **What it does not establish.**
+  - Nothing about Beal.
+  - The marked cover gives points over fields of degree at most five above every rational w, so on its own it filters nothing.
+  - The descent gives no classification uniform in n, and nothing for signatures without a shared odd prime.
+  - There is no Lean receipt and no Left to Solve claim. The Darmon page reference stays unchecked, as in Stage 04, because the McGill host is blocked here.
+
+### Techniques the Office takes from Stage 05
+
+1. **Weighted Riemann–Hurwitz as a gate.** Before proposing a dynamics that preserves a marking, compute the orbifold characteristic. If it is negative, no self-map of degree above one can preserve it, and one line ends the idea.
+2. **Keep the three spectra apart.** Companion eigenvalues are roots, Newton multipliers measure stability, and root velocities measure transport. Only multipliers are invariant under a change of coordinates.
+3. **Factor, then descend to fixed curves.** A powered sum that factors gives a rational point on a fixed curve, with denominator, prime-class and size gates. Test the gates on the known small solutions before trusting them.
+4. **Look for the constant field.** A field that appears in every fibre, here ℚ(√5), is a property of the family, not of the arithmetic parameter.

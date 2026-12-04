@@ -42,3 +42,7 @@ We found no gap.
   - The identity (−1)^x = e^{iπx} turns one parity condition into two exact sum-products. The golden ratio governs the count and cube roots of unity the parity correction.
 - **What it does not establish.** No polynomial bound for unrestricted 3SAT. The adaptive depths are measured on these controls, not proved logarithmic in general, and every capped procedure returns UNKNOWN outside its class. Nothing is claimed about P versus NP.
 - **Pending.** The `run_jewel.py` and `run_petal.py` replays, once `3sat-affine-boundary` arrives.
+
+## Update (2026-12-04): the jewel and petal replays
+
+The `3sat-affine-boundary` package has arrived, inside the Beal Stage 05 ZIP, and is now in the Office with its own [review](../3sat-affine-boundary/OFFICE_REVIEW.md). With it beside this folder, `run_jewel.py --verify` and `run_petal.py --verify` pass. Without `--verify` they regenerate `jewel_results.json` and `petal_results.json` byte for byte. All seven replays of this package now reproduce, and nothing above changes.

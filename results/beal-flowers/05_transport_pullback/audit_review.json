@@ -1,0 +1,11 @@
+{
+  "status": "all_independent_assertions_passed",
+  "producer_modules_imported": false,
+  "exported_gcd_checks": 40,
+  "exported_bezout_identities": 16,
+  "finite_unmarked_unramified_preimages_across_controls": 86,
+  "independent_characteristic_grid_cases": 1377,
+  "genus_two_identity_and_signed_lift": true,
+  "spectral_half_zero_eight_fifteenths_control": true,
+  "formal_proof_assistant_receipt": false
+}
