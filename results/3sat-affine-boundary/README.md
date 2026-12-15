@@ -1,3 +1,14 @@
+---
+title: Which part of a 3SAT boundary survives a spectral projection?
+subject: Satisfiability
+kind: partial
+rank: 5
+lean: none
+summary: Two tetrahedral parity formulas share the Gram matrix 8I₆ yet have 8 and 0 models; keeping the joint signs gives exact counting at small residual rank.
+review: OFFICE_REVIEW.md
+blackswan: https://github.com/ShadowAlzazel/black-swan-jeweled-math/blob/main/experiments/11_3sat_boundaries/README.md
+added: 2026-12-04
+---
 # Which part of a 3SAT boundary survives a spectral projection?
 
 Fang & Fox Lemma Office · Black Swan methods experiment

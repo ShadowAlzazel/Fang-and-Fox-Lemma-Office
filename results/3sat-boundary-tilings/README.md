@@ -1,3 +1,15 @@
+---
+title: How much must a 3SAT tile remember?
+subject: Satisfiability
+kind: partial
+rank: 3
+lean: none
+summary: A straight cut through the 40-row grid has exactly F_42 = 267,914,296 live continuation types, while the same input is decided with at most 3,120 binary clauses. Nothing claimed for unrestricted 3SAT.
+proof: PROOFS.md
+review: OFFICE_REVIEW.md
+blackswan: https://github.com/ShadowAlzazel/black-swan-jeweled-math/blob/main/experiments/11_3sat_boundaries/README.md
+added: 2026-12-03
+---
 # How much must a 3SAT tile remember?
 
 Black Swan Jeweled Math · Fang & Fox Lemma Office
