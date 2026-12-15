@@ -1,3 +1,16 @@
+---
+title: Planar tilings, signed costs and holomorphic dynamics
+subject: Satisfiability
+kind: partial
+rank: 6
+lean: none
+summary: Exact planar optimization for signed NAE pair costs by dual matching, and an n^O(r) bound for 2SAT with r fixed parity rows. Nothing claimed for unrestricted 3SAT.
+proof: CLOSURES.md
+story: planar_holomorphic_lab.html
+review: OFFICE_REVIEW.md
+blackswan: https://github.com/ShadowAlzazel/black-swan-jeweled-math/blob/main/experiments/11_3sat_boundaries/README.md
+added: 2026-12-04
+---
 # Planar tilings, signed costs and holomorphic dynamics
 
 Black Swan Jeweled Math · Fang & Fox Lemma Office

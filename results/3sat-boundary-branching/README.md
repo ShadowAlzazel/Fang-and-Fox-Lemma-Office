@@ -1,3 +1,15 @@
+---
+title: Refactor the jewel, then transport its loop constraints
+subject: Satisfiability
+kind: partial
+rank: 4
+lean: none
+summary: On the 120-bit NAE chain every affine basis needs a static cut of 40 coordinates (⌊n/3⌋ in general), and merging factors removes the obstruction. Nothing claimed for unrestricted 3SAT.
+proof: ALL_BASES.md
+review: OFFICE_REVIEW.md
+blackswan: https://github.com/ShadowAlzazel/black-swan-jeweled-math/blob/main/experiments/11_3sat_boundaries/README.md
+added: 2026-12-03
+---
 # Refactor the jewel, then transport its loop constraints
 
 Black Swan Jeweled Math · Fang & Fox Lemma Office

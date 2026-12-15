@@ -1,3 +1,14 @@
+---
+title: Beal flower journey
+subject: Arithmetic dynamics
+kind: research
+lean: none
+summary: Stages 00–05: Belyi–Newton dynamics, an exact period-four and seed-capture certificate, height controls and audited gaps. Not a Beal proof.
+proof: PROOF.md
+story: index.html
+review: OFFICE_REVIEW.md
+added: 2026-11-29
+---
 # Fang & Fox Lemma Office — Beal Flower Journey
 
 **Complete new Beal collection, Stages 00–03 · 2026-11-29**

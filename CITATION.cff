@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use these proofs or checks, please cite the Lemma Office and the individual result page."
+title: "Fang & Fox Lemma Office"
+type: software
+authors:
+  - name: "ShadowAlzazel"
+  - name: "Alo"
+  - name: "Kumi-San"
+repository-code: "https://github.com/ShadowAlzazel/Fang-and-Fox-Lemma-Office"
+url: "https://shadowalzazel.github.io/Fang-and-Fox-Lemma-Office/"
+keywords:
+  - mathematics
+  - Lean 4
+  - formal proof
+  - OEIS

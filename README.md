@@ -11,20 +11,47 @@ Like those two, this repository records failures and controls alongside wins, an
 
 ## Results
 
-| Problem | Lean | Left to Solve | Notes |
-| --- | --- | --- | --- |
-| [Shanks: infinitely many record prime gaps](results/shanks-record-gaps/) | ✅ fully verified | [MaximalPrimeGap.infinite_maximalPrimeGapIndex](https://lefttosolve.com/p/MaximalPrimeGap.infinite_maximalPrimeGapIndex) | Pipeline warmup. Already solved upstream; no credit. |
-| [Li's criterion](results/li-criterion/) | 🟡 partial / conditional | [RiemannHypothesis.li_criterion](https://lefttosolve.com/p/RiemannHypothesis.li_criterion) | Both directions in Lean, assuming only Hadamard summability \(\sum m(\rho)/\|\rho\|^2 < \infty\). No real zeros of \(\zeta\) in \((0,1)\) is a theorem. Not a Left to Solve credit. |
-| [OEIS A127752](results/a127752/) | ✅ fully verified | [oeis-a127752](https://lefttosolve.com/p/oeis-a127752) | Proven for all \(n\). Our statement and our shorter proof are merged; the first solve went to oh-meh. The same proof solved [oeis-a127751](https://lefttosolve.com/p/oeis-a127751) (credited). |
-| [OEIS A402341](results/a402341/) | ✅ fully verified | [oeis-a402341](https://lefttosolve.com/p/oeis-a402341) | Solved and credited: statement #14038, proof #28421. Kumi-San's paper proof for every length 2^K; Lean for length 16. |
-| [OEIS A127749](results/a127749/) | ✅ fully verified | [oeis-a127749](https://lefttosolve.com/p/oeis-a127749) | Solved and credited: statement #29450, proof #29456. Binary-prefix closed form for the inverse of A101688. |
-| [OEIS A400814](results/a400814/) | ✅ fully verified | [oeis-a400814](https://lefttosolve.com/p/oeis-a400814) | Solved and credited: statement #88888, proof #88917 (18 points). Minor Spectre star triples via the A400813 marked-hexagon model and a 105-cell certificate. |
-| [Beal flower journey](results/beal-flowers/) | Lean pending | Research, no upstream claim | Stages 00–05: Belyi–Newton dynamics, an exact period-four and seed-capture certificate, height controls and audited proof gaps. [Stage 04](results/beal-flowers/04_arithmetic_lift/) adds the exact primitive lift and a control showing the flower cannot see the exponent z. [Stage 05](results/beal-flowers/05_transport_pullback/) shows that no fixed Newton map can preserve the full marked pullback once x, y ≥ 3, and adds a rational descent for two cubes, calibrated on Bruin's n = 5 theorem. Not a Beal proof. Office check: [OFFICE_REVIEW.md](results/beal-flowers/OFFICE_REVIEW.md). |
-| 3SAT boundaries (Black Swan methods): [tilings](results/3sat-boundary-tilings/), [branching](results/3sat-boundary-branching/), [affine](results/3sat-affine-boundary/), [planar](results/3sat-planar-holomorphic/) | no Lean target | Research, no upstream claim | What a cut through a 3SAT formula must remember. The full labelled boundary is exponential (Fibonacci many live types on a straight grid seam), while "does a continuation exist" stays polynomial for binary residuals, one parity row, a small backdoor, small parity rank or a planar pair graph. Merging factors removes a cost that is linear in every affine basis, and a spectral statistic of the signed incidence matrix cannot see satisfiability. Classical tools, cited; nothing claimed for unrestricted 3SAT. Office checks: [tilings](results/3sat-boundary-tilings/OFFICE_REVIEW.md), [branching](results/3sat-boundary-branching/OFFICE_REVIEW.md), [affine](results/3sat-affine-boundary/OFFICE_REVIEW.md), [planar](results/3sat-planar-holomorphic/OFFICE_REVIEW.md). In Black Swan: [Experiment 11](https://github.com/ShadowAlzazel/black-swan-jeweled-math/blob/main/experiments/11_3sat_boundaries/README.md), with its tripwire checks. |
-| 3SAT topology and parity repair (Black Swan methods): [topological transfer](https://github.com/ShadowAlzazel/black-swan-jeweled-math/blob/7c7a8d8/experiments/12_topological_repair/3sat-topological-transfer/README.md), [tree discovery](https://github.com/ShadowAlzazel/black-swan-jeweled-math/blob/7c7a8d8/experiments/12_topological_repair/3sat-tree-discovery/README.md), [transformation audit](https://github.com/ShadowAlzazel/black-swan-jeweled-math/blob/7c7a8d8/experiments/12_topological_repair/3sat-transformation-audit/README.md) | no Lean target | Research, no upstream claim | Face checks on a torus can all pass while the winding fails (60 × 5 sectors cost 65, 5, 60, 0); Kac–Ward counts a flat torus exactly; parity repair costs 2^d for live dimension d along a tree of cuts, with Fano and exact cover as limits. Nothing claimed for unrestricted 3SAT. The audit stage arrived without its code and proofs, so it is incomplete and the tree replay waits on it. Kept in Black Swan as [Experiment 12](https://github.com/ShadowAlzazel/black-swan-jeweled-math/blob/7c7a8d8/experiments/12_topological_repair/README.md), with its tripwire checks (live dimension ≈ 1.1 n, genus ≈ n on threshold formulas). |
-| [Erdős Problem 50](results/erdos-50/JOURNEY.md) | not yet | [Erdos50.erdos_50](https://lefttosolve.com/p/Erdos50.erdos_50) | Paper first, in progress: exact model, the Huxley reduction to a finite core (step 1), and the heavy/light split (step 2). At a point with a derivative only light atoms may carry the mass, and they carry 9–28% of it globally. Both answers open. Nothing claimed. |
+<!-- catalogue:results:start -->
+✅ Lean: formalized stated result · 🟡 partial formalization · ⬜ not formalized. Credits are for Left to Solve. Full list with sources: [CONTENTS.md](CONTENTS.md).
 
-Each result folder holds a mathematician-readable [PROOF.md](results/shanks-record-gaps/PROOF.md) beside its Lean file. The public site is [shadowalzazel.github.io/Fang-and-Fox-Lemma-Office](https://shadowalzazel.github.io/Fang-and-Fox-Lemma-Office/). Older public page URLs still work: a tiny stub at the former path redirects to `results/<slug>/`.
+### Results
+
+| Problem | Lean | Left to Solve | Credit |
+| :--- | :---: | :--- | :--- |
+| **1.** [Minor Spectre star triples (OEIS A400814)](results/a400814/) | ✅ | [oeis-a400814](https://lefttosolve.com/p/oeis-a400814) | Credited: statement #88888, proof #88917 (18 points). |
+| **2.** [The folded circle (OEIS A402341)](results/a402341/) | ✅ | [oeis-a402341](https://lefttosolve.com/p/oeis-a402341) | Credited: statement #14038, proof #28421. |
+| **3.** [Binary prefixes invert the window (OEIS A127749)](results/a127749/) | ✅ | [oeis-a127749](https://lefttosolve.com/p/oeis-a127749) | Credited: statement #29450, proof #29456. |
+| **4.** [The triangle that doubles (OEIS A127752)](results/a127752/) | ✅ | [oeis-a127752](https://lefttosolve.com/p/oeis-a127752) | Statement credited; the first solve went to oh-meh. The same proof solved A127751 (credited). |
+| **5.** [Fredholm–Rueppel parity of A127750](results/a127750/) | ✅ | [oeis-a127750](https://lefttosolve.com/p/oeis-a127750) | Statement credited; the first solve went to oh-meh. |
+
+### Known results we formalized
+
+| Problem | Lean | Left to Solve | Credit |
+| :--- | :---: | :--- | :--- |
+| **1.** [Infinitely many record prime gaps (Shanks)](results/shanks-record-gaps/) | ✅ | [MaximalPrimeGap.infinite_maximalPrimeGapIndex](https://lefttosolve.com/p/MaximalPrimeGap.infinite_maximalPrimeGapIndex) | Already solved upstream; no credit. |
+| **2.** [Li’s criterion](results/li-criterion/) | 🟡 | [RiemannHypothesis.li_criterion](https://lefttosolve.com/p/RiemannHypothesis.li_criterion) | Solved upstream by marcusbuffett; no credit. |
+
+### Partial results on open problems
+
+| Problem | Lean | Left to Solve | Credit |
+| :--- | :---: | :--- | :--- |
+| **1.** [Fuglede’s conjecture in ℤ₁₈₀](results/fuglede-dim1/) | ⬜ | [Fuglede.FugledeConjecture.variants.dim_1](https://lefttosolve.com/p/Fuglede.FugledeConjecture.variants.dim_1) | — |
+| **2.** [How much must a 3SAT tile remember?](results/3sat-boundary-tilings/) | ⬜ | — | — |
+| **3.** [Refactor the jewel, then transport its loop constraints](results/3sat-boundary-branching/) | ⬜ | — | — |
+| **4.** [Which part of a 3SAT boundary survives a spectral projection?](results/3sat-affine-boundary/) | ⬜ | — | — |
+| **5.** [Planar tilings, signed costs and holomorphic dynamics](results/3sat-planar-holomorphic/) | ⬜ | — | — |
+
+### Research desk
+
+Campaigns in progress. Nothing here is claimed as a result.
+
+- [Beal flower journey](results/beal-flowers/): Stages 00–05: Belyi–Newton dynamics, an exact period-four and seed-capture certificate, height controls and audited gaps. Not a Beal proof.
+- [Erdős Problem 50](results/erdos-50/): Paper first: exact model, the Huxley reduction to a finite core and the heavy/light split. Both answers open; nothing claimed.
+- [Seams and shadows: our methods, drawn](results/methods/): What is new in our methods: Spectre star triples born on seams, and Fuglede in ℤ_N as a finite shadow census.
+- [Star triples in the Spectre tiling](results/spectre/): The journey behind A400813/A400814: an exact generator, the reduction to four seam formulas and the boundary substitution behind 2 ± √5.
+<!-- catalogue:results:end -->
+
+The tables above are generated from each result folder's front matter by `scripts/catalogue.py`, so edit the folder's README rather than the table. Each folder holds a mathematician-readable proof beside its Lean file. The public site, a searchable catalogue built from `main` by `scripts/build_site.py`, is [shadowalzazel.github.io/Fang-and-Fox-Lemma-Office](https://shadowalzazel.github.io/Fang-and-Fox-Lemma-Office/). Older public page URLs still work: a tiny stub at the former path redirects to `results/<slug>/`.
 
 ## How this repo works
 
@@ -45,6 +72,10 @@ A proof that checks but cannot be followed is only half done. A story that reads
 
 | File | What it holds |
 | --- | --- |
+| [CONTENTS.md](CONTENTS.md) | The full catalogue: every result with its scope, Lean status and evidence |
+| [AGENTS.md](AGENTS.md) | The rules for adding a result: the open-problem check, the package, publication |
+| [docs/](docs/) | [Verification](docs/verification.md) (how to re-check each result) and [Lean status](docs/lean-status.md) |
+| [HISTORY.md](HISTORY.md) | When each result joined |
 | [TARGETS.md](TARGETS.md) | The problems we picked, ranked, with difficulty, status and why each fits |
 | [ROADMAP.md](ROADMAP.md) | What we do next for points: OEIS problems that already have Lean statements (certificate method), then Erdős 50. Plan only, not started |
 | [STATUS.md](STATUS.md) | Who is working on what right now, the tracker against Left to Solve, and the push log |
@@ -52,7 +83,7 @@ A proof that checks but cannot be followed is only half done. A story that reads
 | [METHOD.md](METHOD.md) | Workflow, roles, the honesty checklist and how submission works |
 | [Seams and shadows](results/methods/) | What is new in our methods, drawn for working mathematicians: Spectre star triples born on seams (Lucas closed forms, boundary substitution) and Fuglede in ℤ_N as a finite shadow census |
 | [CLAIMING.md](CLAIMING.md) | How we prepare a Left to Solve claim. Arbiter opens every upstream pull request himself. |
-| `results/<id>/` | One folder per result: `PROOF.md`, Lean, `notes.md`, `figures/`, and the page |
+| `results/<id>/` | One folder per result: `README.md` (front matter and overview), the proof, Lean, checks, `figures/` and the story page |
 
 ## Who does what
 
