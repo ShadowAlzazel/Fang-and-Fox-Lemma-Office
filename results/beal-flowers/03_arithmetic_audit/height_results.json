@@ -1,0 +1,2208 @@
+{
+  "scope": "A finite exact-arithmetic experiment, not a Beal proof or a uniform exponent bound.",
+  "height_definition": "h(r:s)=log max(abs(r),abs(s)) for coprime integer coordinates; hat_h_N(P)=lim h(N^n(P))/d^n.",
+  "rounding": "All rational arithmetic and Bezout identities exact. Logarithms and interval endpoints are approximate floats; use the exact symbolic log(K) error bounds for rigorous statements.",
+  "theorem_on_real_interval": "For every rational 0<t<1 except t=beta(w), the critical orbit approaches its real root strictly monotonically and never reaches it. Thus the orbit is infinite and the canonical height is positive by Northcott and the canonical-height comparison. This holds for all such rational t, independently of whether t comes from a Beal equality.",
+  "iteration_budget": 5,
+  "bit_cap": 200000,
+  "controls": {
+    "primitive_exp2_actual": {
+      "x": 2,
+      "y": 3,
+      "degree": 4,
+      "t": "169/512",
+      "w": "1/3",
+      "F": [
+        169,
+        0,
+        3072,
+        -8192,
+        4608
+      ],
+      "G": [
+        0,
+        6144,
+        -12288,
+        6144,
+        0
+      ],
+      "height_certificate": {
+        "degree": 4,
+        "D": "1641135734784",
+        "A": [
+          9710862336,
+          -28991029248,
+          14495514624,
+          0
+        ],
+        "B": [
+          797442048,
+          -3659268096,
+          19327352832,
+          -10871635968
+        ],
+        "C": [
+          0,
+          24279410688,
+          -29420212224,
+          356149248
+        ],
+        "E": [
+          -667841863,
+          -526436352,
+          -12534532608,
+          22540024832
+        ],
+        "L": "90324607815",
+        "M": "24576",
+        "error_integer_K": "90324607815",
+        "error_constant_log_K": 25.226675772038778,
+        "exact_bezout_identities_verified": true,
+        "bound": "abs(hat_h(P)-h(N^n(P))/d^n) <= log(K)/((d-1)*d^n)"
+      },
+      "status": "COMPLETED",
+      "rows": [
+        {
+          "n": 0,
+          "h": 1.0986122886681098,
+          "h_over_d_to_n": 1.0986122886681098,
+          "symbolic_error_bound_numeric_approx": 8.408891924012925,
+          "canonical_height_interval_numeric_approx": [
+            0,
+            9.507504212681035
+          ],
+          "height_integer_bits": 2,
+          "numerator_bits": 1,
+          "denominator_bits": 2,
+          "projective_point_sha256": "06f80ef1b3964fa06d13e10cc2cf76631e88c95c7f36702d439bf4c571268d84",
+          "valuations": {
+            "2": 0,
+            "3": -1,
+            "5": 0,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 1,
+          "log_gcd_cancelled": 0.0,
+          "strictly_positive_canonical_height_certified": false,
+          "finite_local_Green_approximants": {},
+          "rational_point": "1/3"
+        },
+        {
+          "n": 1,
+          "h": 10.1095256359474,
+          "h_over_d_to_n": 2.52738140898685,
+          "symbolic_error_bound_numeric_approx": 2.1022229810032314,
+          "canonical_height_interval_numeric_approx": [
+            0.42515842798361847,
+            4.629604389990082
+          ],
+          "height_integer_bits": 15,
+          "numerator_bits": 13,
+          "denominator_bits": 15,
+          "projective_point_sha256": "3e5a11fae346213cb4951af6b63ba34d8e38273e5d9de8c35a9e6abd468236f2",
+          "valuations": {
+            "2": -13,
+            "3": -1,
+            "5": 0,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 2,
+          "log_gcd_cancelled": 1.0986122886681098,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {},
+          "rational_point": "7123/24576"
+        },
+        {
+          "n": 2,
+          "h": 39.901437926295316,
+          "h_over_d_to_n": 2.4938398703934572,
+          "symbolic_error_bound_numeric_approx": 0.5255557452508078,
+          "canonical_height_interval_numeric_approx": [
+            1.9682841251426493,
+            3.019395615644265
+          ],
+          "height_integer_bits": 58,
+          "numerator_bits": 56,
+          "denominator_bits": 58,
+          "projective_point_sha256": "fd87e082e66a9125e011f5bb386d6380baa693e380f0f6fb587672f0f409c61c",
+          "valuations": {
+            "2": -15,
+            "3": -1,
+            "5": 0,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 11,
+          "log_gcd_cancelled": 7.336936913707618,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {},
+          "rational_point": "61778245360821811/213291874684796928"
+        },
+        {
+          "n": 3,
+          "h": 159.06896392469832,
+          "h_over_d_to_n": 2.4854525613234113,
+          "symbolic_error_bound_numeric_approx": 0.13138893631270196,
+          "canonical_height_interval_numeric_approx": [
+            2.3540636250107094,
+            2.616841497636113
+          ],
+          "height_integer_bits": 230,
+          "numerator_bits": 228,
+          "denominator_bits": 230,
+          "projective_point_sha256": "6f42e545163990d69a739f02fc5dcb47109d198e84004d9655ae12914adbac93",
+          "valuations": {
+            "2": -17,
+            "3": -1,
+            "5": 0,
+            "7": 0,
+            "11": 1,
+            "13": 1
+          },
+          "gcd_cancelled_bits": 11,
+          "log_gcd_cancelled": 7.336936913707618,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {},
+          "rational_point": "350456818863869495980517634502468839641850701911553917841016673683379/1209966300154921780504190338528399329204831924819429780419469018267648"
+        },
+        {
+          "n": 4,
+          "h": 627.3363881060853,
+          "h_over_d_to_n": 2.450532766039396,
+          "symbolic_error_bound_numeric_approx": 0.03284723407817549,
+          "canonical_height_interval_numeric_approx": [
+            2.4176855319612205,
+            2.483380000117571
+          ],
+          "height_integer_bits": 906,
+          "numerator_bits": 904,
+          "denominator_bits": 906,
+          "projective_point_sha256": "e4abdd20a62fd352368ff1ec7f6ccdd2ffd928fdb82ff2aa7a3bf4f8c8b15d48",
+          "valuations": {
+            "2": -19,
+            "3": -1,
+            "5": 0,
+            "7": -1,
+            "11": -1,
+            "13": 1
+          },
+          "gcd_cancelled_bits": 23,
+          "log_gcd_cancelled": 15.739616718335094,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {}
+        },
+        {
+          "n": 5,
+          "h": 2506.2438152787995,
+          "h_over_d_to_n": 2.4475037258582026,
+          "symbolic_error_bound_numeric_approx": 0.008211808519543872,
+          "canonical_height_interval_numeric_approx": [
+            2.4392919173386587,
+            2.4557155343777466
+          ],
+          "height_integer_bits": 3616,
+          "numerator_bits": 3614,
+          "denominator_bits": 3616,
+          "projective_point_sha256": "861ffff9f3a6f5999ba896e3d40a161f52058bdd7fd09ded1c0a19a8c814ac22",
+          "valuations": {
+            "2": -21,
+            "3": -1,
+            "5": 0,
+            "7": -1,
+            "11": -1,
+            "13": 1
+          },
+          "gcd_cancelled_bits": 15,
+          "log_gcd_cancelled": 9.901886271169154,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {}
+        }
+      ],
+      "local_sphere_controls": [],
+      "seed_is_exact_fixed_root": false,
+      "interpretation": "Exact orbit and symbolic error bound; log values and interval endpoints are floating-point approximations."
+    },
+    "primitive_exp2_changed_parameter": {
+      "x": 2,
+      "y": 3,
+      "degree": 4,
+      "t": "-169/343",
+      "w": "1/3",
+      "F": [
+        -169,
+        0,
+        2058,
+        -5488,
+        3087
+      ],
+      "G": [
+        0,
+        4116,
+        -8232,
+        4116,
+        0
+      ],
+      "height_certificate": {
+        "degree": 4,
+        "D": "1099432728576",
+        "A": [
+          -6505519104,
+          8716379112,
+          -4358189556,
+          0
+        ],
+        "B": [
+          357888258,
+          3789591939,
+          -5810919408,
+          3268642167
+        ],
+        "C": [
+          0,
+          11092796988,
+          -13596275784,
+          356149248
+        ],
+        "E": [
+          455462267,
+          352671228,
+          -5281895073,
+          10672072502
+        ],
+        "L": "41807323090",
+        "M": "16464",
+        "error_integer_K": "41807323090",
+        "error_constant_log_K": 24.456337354673195,
+        "exact_bezout_identities_verified": true,
+        "bound": "abs(hat_h(P)-h(N^n(P))/d^n) <= log(K)/((d-1)*d^n)"
+      },
+      "status": "COMPLETED",
+      "rows": [
+        {
+          "n": 0,
+          "h": 1.0986122886681098,
+          "h_over_d_to_n": 1.0986122886681098,
+          "symbolic_error_bound_numeric_approx": 8.152112451557732,
+          "canonical_height_interval_numeric_approx": [
+            0,
+            9.250724740225841
+          ],
+          "height_integer_bits": 2,
+          "numerator_bits": 1,
+          "denominator_bits": 2,
+          "projective_point_sha256": "06f80ef1b3964fa06d13e10cc2cf76631e88c95c7f36702d439bf4c571268d84",
+          "valuations": {
+            "2": 0,
+            "3": -1,
+            "5": 0,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 1,
+          "log_gcd_cancelled": 0.0,
+          "strictly_positive_canonical_height_certified": false,
+          "finite_local_Green_approximants": {
+            "7": {
+              "primitive_integer_lift_log_norm_over_d_to_n_coefficient_of_log_p": "0",
+              "rational_lift_log_norm_over_d_to_n_coefficient_of_log_p": "0"
+            }
+          },
+          "rational_point": "1/3"
+        },
+        {
+          "n": 1,
+          "h": 6.9363427358340495,
+          "h_over_d_to_n": 1.7340856839585124,
+          "symbolic_error_bound_numeric_approx": 2.038028112889433,
+          "canonical_height_interval_numeric_approx": [
+            0,
+            3.7721137968479455
+          ],
+          "height_integer_bits": 11,
+          "numerator_bits": 8,
+          "denominator_bits": 11,
+          "projective_point_sha256": "630d2076909d7f33532c0ea9944aa62f14099d7e436fd8b8ae8209b61fdcb841",
+          "valuations": {
+            "2": 1,
+            "3": -1,
+            "5": 0,
+            "7": -3,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 6,
+          "log_gcd_cancelled": 3.871201010907891,
+          "strictly_positive_canonical_height_certified": false,
+          "finite_local_Green_approximants": {
+            "7": {
+              "primitive_integer_lift_log_norm_over_d_to_n_coefficient_of_log_p": "0",
+              "rational_lift_log_norm_over_d_to_n_coefficient_of_log_p": "3/4"
+            }
+          },
+          "rational_point": "-178/1029"
+        },
+        {
+          "n": 2,
+          "h": 27.69620708944109,
+          "h_over_d_to_n": 1.731012943090068,
+          "symbolic_error_bound_numeric_approx": 0.5095070282223583,
+          "canonical_height_interval_numeric_approx": [
+            1.2215059148677097,
+            2.2405199713124264
+          ],
+          "height_integer_bits": 40,
+          "numerator_bits": 37,
+          "denominator_bits": 40,
+          "projective_point_sha256": "3c1ea2f8b7ced74f371ddbcb4dacbbb48cac0d0c524b2dbd15835571a2f03b2a",
+          "valuations": {
+            "2": -3,
+            "3": -1,
+            "5": 0,
+            "7": -3,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 11,
+          "log_gcd_cancelled": 6.9363427358340495,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {
+            "7": {
+              "primitive_integer_lift_log_norm_over_d_to_n_coefficient_of_log_p": "-3/16",
+              "rational_lift_log_norm_over_d_to_n_coefficient_of_log_p": "3/4"
+            }
+          },
+          "rational_point": "83074285709/1067357506152"
+        },
+        {
+          "n": 3,
+          "h": 109.45586154004135,
+          "h_over_d_to_n": 1.7102478365631462,
+          "symbolic_error_bound_numeric_approx": 0.12737675705558957,
+          "canonical_height_interval_numeric_approx": [
+            1.5828710795075567,
+            1.8376245936187356
+          ],
+          "height_integer_bits": 158,
+          "numerator_bits": 158,
+          "denominator_bits": 158,
+          "projective_point_sha256": "758872f667f1f701c26a60ab1edc04dcc922086ad47e57e50169d04269385810",
+          "valuations": {
+            "2": -5,
+            "3": -1,
+            "5": 0,
+            "7": -3,
+            "11": 0,
+            "13": 1
+          },
+          "gcd_cancelled_bits": 11,
+          "log_gcd_cancelled": 6.9363427358340495,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {
+            "7": {
+              "primitive_integer_lift_log_norm_over_d_to_n_coefficient_of_log_p": "-15/64",
+              "rational_lift_log_norm_over_d_to_n_coefficient_of_log_p": "3/4"
+            }
+          },
+          "rational_point": "-200558655161820644847788239954819489830645663821/343618611666492963206601362671044739072605392928"
+        },
+        {
+          "n": 4,
+          "h": 437.02585095013967,
+          "h_over_d_to_n": 1.707132230273983,
+          "symbolic_error_bound_numeric_approx": 0.03184418926389739,
+          "canonical_height_interval_numeric_approx": [
+            1.6752880410100857,
+            1.7389764195378805
+          ],
+          "height_integer_bits": 631,
+          "numerator_bits": 629,
+          "denominator_bits": 631,
+          "projective_point_sha256": "98d66fa547568d99afffa8e69c24b93e6a0e50a1ea03fd8cfe6b044693b8763e",
+          "valuations": {
+            "2": -7,
+            "3": -1,
+            "5": 0,
+            "7": -3,
+            "11": -2,
+            "13": 1
+          },
+          "gcd_cancelled_bits": 14,
+          "log_gcd_cancelled": 9.501292093295586,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {
+            "7": {
+              "primitive_integer_lift_log_norm_over_d_to_n_coefficient_of_log_p": "-63/256",
+              "rational_lift_log_norm_over_d_to_n_coefficient_of_log_p": "3/4"
+            }
+          }
+        },
+        {
+          "n": 5,
+          "h": 1746.3813666031815,
+          "h_over_d_to_n": 1.7054505533234194,
+          "symbolic_error_bound_numeric_approx": 0.007961047315974348,
+          "canonical_height_interval_numeric_approx": [
+            1.697489506007445,
+            1.7134116006393938
+          ],
+          "height_integer_bits": 2520,
+          "numerator_bits": 2517,
+          "denominator_bits": 2520,
+          "projective_point_sha256": "b40ac5393069cebbd34f921705a9fff993b93e34af6366acedeb9753addae2e6",
+          "valuations": {
+            "2": -9,
+            "3": -1,
+            "5": 0,
+            "7": -3,
+            "11": -2,
+            "13": 1
+          },
+          "gcd_cancelled_bits": 14,
+          "log_gcd_cancelled": 9.501292093295586,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {
+            "7": {
+              "primitive_integer_lift_log_norm_over_d_to_n_coefficient_of_log_p": "-255/1024",
+              "rational_lift_log_norm_over_d_to_n_coefficient_of_log_p": "3/4"
+            }
+          }
+        }
+      ],
+      "local_sphere_controls": [
+        {
+          "p": 7,
+          "h": 3,
+          "degree": 4,
+          "affine_orbit_valuation_for_n_ge_1": -3,
+          "rational_lift_Green_coefficient_of_log_p": "3/4",
+          "primitive_integer_lift_Green_coefficient_of_log_p": "-1/4",
+          "interpretation": "Bounded affine norm does not imply zero homogeneous local Green function. Local Green functions depend on the lift."
+        }
+      ],
+      "seed_is_exact_fixed_root": false,
+      "interpretation": "Exact orbit and symbolic error bound; log values and interval endpoints are floating-point approximations."
+    },
+    "certified_four_cycle": {
+      "x": 2,
+      "y": 3,
+      "degree": 4,
+      "t": "-37/20",
+      "w": "1/3",
+      "F": [
+        -37,
+        0,
+        120,
+        -320,
+        180
+      ],
+      "G": [
+        0,
+        240,
+        -480,
+        240,
+        0
+      ],
+      "height_certificate": {
+        "degree": 4,
+        "D": "30369600",
+        "A": [
+          -820800,
+          576000,
+          -288000,
+          0
+        ],
+        "B": [
+          88800,
+          543600,
+          -384000,
+          216000
+        ],
+        "C": [
+          0,
+          2832720,
+          -3534240,
+          168720
+        ],
+        "E": [
+          436711,
+          328560,
+          -1169940,
+          2875640
+        ],
+        "L": "11346531",
+        "M": "960",
+        "error_integer_K": "11346531",
+        "error_constant_log_K": 16.24442261640812,
+        "exact_bezout_identities_verified": true,
+        "bound": "abs(hat_h(P)-h(N^n(P))/d^n) <= log(K)/((d-1)*d^n)"
+      },
+      "status": "COMPLETED",
+      "rows": [
+        {
+          "n": 0,
+          "h": 1.0986122886681098,
+          "h_over_d_to_n": 1.0986122886681098,
+          "symbolic_error_bound_numeric_approx": 5.414807538802706,
+          "canonical_height_interval_numeric_approx": [
+            0,
+            6.513419827470816
+          ],
+          "height_integer_bits": 2,
+          "numerator_bits": 1,
+          "denominator_bits": 2,
+          "projective_point_sha256": "06f80ef1b3964fa06d13e10cc2cf76631e88c95c7f36702d439bf4c571268d84",
+          "valuations": {
+            "2": 0,
+            "3": -1,
+            "5": 0,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 1,
+          "log_gcd_cancelled": 0.0,
+          "strictly_positive_canonical_height_certified": false,
+          "finite_local_Green_approximants": {
+            "5": {
+              "primitive_integer_lift_log_norm_over_d_to_n_coefficient_of_log_p": "0",
+              "rational_lift_log_norm_over_d_to_n_coefficient_of_log_p": "0"
+            }
+          },
+          "rational_point": "1/3"
+        },
+        {
+          "n": 1,
+          "h": 6.866933284461882,
+          "h_over_d_to_n": 1.7167333211154705,
+          "symbolic_error_bound_numeric_approx": 1.3537018847006765,
+          "canonical_height_interval_numeric_approx": [
+            0.36303143641479396,
+            3.070435205816147
+          ],
+          "height_integer_bits": 10,
+          "numerator_bits": 10,
+          "denominator_bits": 10,
+          "projective_point_sha256": "1b5cdf38e4daac7fcc1e05898ba90d2637185d636f11c7813417835486a7fd2e",
+          "valuations": {
+            "2": -6,
+            "3": -1,
+            "5": -1,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 2,
+          "log_gcd_cancelled": 1.0986122886681098,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {
+            "5": {
+              "primitive_integer_lift_log_norm_over_d_to_n_coefficient_of_log_p": "0",
+              "rational_lift_log_norm_over_d_to_n_coefficient_of_log_p": "1/4"
+            }
+          },
+          "rational_point": "-899/960"
+        },
+        {
+          "n": 2,
+          "h": 30.11009865549628,
+          "h_over_d_to_n": 1.8818811659685175,
+          "symbolic_error_bound_numeric_approx": 0.33842547117516913,
+          "canonical_height_interval_numeric_approx": [
+            1.5434556947933484,
+            2.2203066371436866
+          ],
+          "height_integer_bits": 44,
+          "numerator_bits": 43,
+          "denominator_bits": 44,
+          "projective_point_sha256": "9a5d67dbbe543d537378faef9f857d142c7773c906f9070fac3d4a593e78980e",
+          "valuations": {
+            "2": -8,
+            "3": -1,
+            "5": -1,
+            "7": 0,
+            "11": -2,
+            "13": -4
+          },
+          "gcd_cancelled_bits": 6,
+          "log_gcd_cancelled": 4.0943445622221,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {
+            "5": {
+              "primitive_integer_lift_log_norm_over_d_to_n_coefficient_of_log_p": "-1/16",
+              "rational_lift_log_norm_over_d_to_n_coefficient_of_log_p": "1/4"
+            }
+          },
+          "rational_point": "-6645531159283/11930254152960"
+        },
+        {
+          "n": 3,
+          "h": 122.12711872229664,
+          "h_over_d_to_n": 1.908236230035885,
+          "symbolic_error_bound_numeric_approx": 0.08460636779379228,
+          "canonical_height_interval_numeric_approx": [
+            1.8236298622420928,
+            1.9928425978296773
+          ],
+          "height_integer_bits": 177,
+          "numerator_bits": 175,
+          "denominator_bits": 177,
+          "projective_point_sha256": "55ffd760851bbcac32ccd2584f23ce3923666bfcedcc9e4daca89a65331c3a99",
+          "valuations": {
+            "2": -10,
+            "3": -1,
+            "5": -1,
+            "7": 0,
+            "11": -2,
+            "13": -4
+          },
+          "gcd_cancelled_bits": 6,
+          "log_gcd_cancelled": 4.0943445622221,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {
+            "5": {
+              "primitive_integer_lift_log_norm_over_d_to_n_coefficient_of_log_p": "-5/64",
+              "rational_lift_log_norm_over_d_to_n_coefficient_of_log_p": "1/4"
+            }
+          },
+          "rational_point": "-24604192857114774645589369403433629885060300522638003/109429332935352197115553888759723741593309042869345280"
+        },
+        {
+          "n": 4,
+          "h": 488.80802910354464,
+          "h_over_d_to_n": 1.9094063636857213,
+          "symbolic_error_bound_numeric_approx": 0.02115159194844807,
+          "canonical_height_interval_numeric_approx": [
+            1.888254771737273,
+            1.9305579556341694
+          ],
+          "height_integer_bits": 706,
+          "numerator_bits": 704,
+          "denominator_bits": 706,
+          "projective_point_sha256": "22ff9b4e7f95ad389dd7329bcdbec3da2f37576f3345b9530a5aaf3cf3e42d31",
+          "valuations": {
+            "2": -12,
+            "3": -1,
+            "5": -1,
+            "7": 0,
+            "11": -2,
+            "13": -4
+          },
+          "gcd_cancelled_bits": 6,
+          "log_gcd_cancelled": 4.0943445622221,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {
+            "5": {
+              "primitive_integer_lift_log_norm_over_d_to_n_coefficient_of_log_p": "-21/256",
+              "rational_lift_log_norm_over_d_to_n_coefficient_of_log_p": "1/4"
+            }
+          }
+        },
+        {
+          "n": 5,
+          "h": 1954.7088454088914,
+          "h_over_d_to_n": 1.9088953568446205,
+          "symbolic_error_bound_numeric_approx": 0.005287897987112018,
+          "canonical_height_interval_numeric_approx": [
+            1.9036074588575085,
+            1.9141832548317326
+          ],
+          "height_integer_bits": 2821,
+          "numerator_bits": 2820,
+          "denominator_bits": 2821,
+          "projective_point_sha256": "211bd6b80e63c00da43bd98006fea739d9a550ff333524ea2b22515afa0c262d",
+          "valuations": {
+            "2": -14,
+            "3": -1,
+            "5": -1,
+            "7": 0,
+            "11": -2,
+            "13": -4
+          },
+          "gcd_cancelled_bits": 6,
+          "log_gcd_cancelled": 4.0943445622221,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {
+            "5": {
+              "primitive_integer_lift_log_norm_over_d_to_n_coefficient_of_log_p": "-85/1024",
+              "rational_lift_log_norm_over_d_to_n_coefficient_of_log_p": "1/4"
+            }
+          }
+        }
+      ],
+      "local_sphere_controls": [
+        {
+          "p": 5,
+          "h": 1,
+          "degree": 4,
+          "affine_orbit_valuation_for_n_ge_1": -1,
+          "rational_lift_Green_coefficient_of_log_p": "1/4",
+          "primitive_integer_lift_Green_coefficient_of_log_p": "-1/12",
+          "interpretation": "Bounded affine norm does not imply zero homogeneous local Green function. Local Green functions depend on the lift."
+        }
+      ],
+      "seed_is_exact_fixed_root": false,
+      "interpretation": "Exact orbit and symbolic error bound; log values and interval endpoints are floating-point approximations."
+    },
+    "nonprimitive_3335_actual": {
+      "x": 3,
+      "y": 3,
+      "degree": 5,
+      "t": "1/9",
+      "w": "1/2",
+      "F": [
+        1,
+        0,
+        0,
+        180,
+        -405,
+        216
+      ],
+      "G": [
+        0,
+        0,
+        270,
+        -540,
+        270,
+        0
+      ],
+      "height_certificate": {
+        "degree": 5,
+        "D": "58320",
+        "A": [
+          58320,
+          0,
+          -196830,
+          131220,
+          0
+        ],
+        "B": [
+          729,
+          -37908,
+          10935,
+          144342,
+          -104976
+        ],
+        "C": [
+          0,
+          0,
+          44010,
+          -51570,
+          270
+        ],
+        "E": [
+          -163,
+          -135,
+          -108,
+          -29421,
+          41661
+        ],
+        "L": "685260",
+        "M": "1080",
+        "error_integer_K": "685260",
+        "error_constant_log_K": 13.437553607272708,
+        "exact_bezout_identities_verified": true,
+        "bound": "abs(hat_h(P)-h(N^n(P))/d^n) <= log(K)/((d-1)*d^n)"
+      },
+      "status": "COMPLETED",
+      "rows": [
+        {
+          "n": 0,
+          "h": 0.6931471805599453,
+          "h_over_d_to_n": 0.6931471805599453,
+          "symbolic_error_bound_numeric_approx": 3.359388401818177,
+          "canonical_height_interval_numeric_approx": [
+            0,
+            4.052535582378122
+          ],
+          "height_integer_bits": 2,
+          "numerator_bits": 1,
+          "denominator_bits": 2,
+          "projective_point_sha256": "04e06d7316af643c4544ecd99748d26462299ae9577a7cb6e53d28f4c1523bde",
+          "valuations": {
+            "2": -1,
+            "3": 0,
+            "5": 0,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 1,
+          "log_gcd_cancelled": 0.0,
+          "strictly_positive_canonical_height_certified": false,
+          "finite_local_Green_approximants": {},
+          "rational_point": "1/2"
+        },
+        {
+          "n": 1,
+          "h": 5.598421958998375,
+          "h_over_d_to_n": 1.119684391799675,
+          "symbolic_error_bound_numeric_approx": 0.6718776803636354,
+          "canonical_height_interval_numeric_approx": [
+            0.4478067114360397,
+            1.7915620721633103
+          ],
+          "height_integer_bits": 9,
+          "numerator_bits": 7,
+          "denominator_bits": 9,
+          "projective_point_sha256": "2385c019dfc479cba95a23862b3e083f7bacef20203ba7d80c8b4753e9d36530",
+          "valuations": {
+            "2": -1,
+            "3": -3,
+            "5": -1,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 2,
+          "log_gcd_cancelled": 0.6931471805599453,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {},
+          "rational_point": "79/270"
+        },
+        {
+          "n": 2,
+          "h": 26.451302432459777,
+          "h_over_d_to_n": 1.0580520972983911,
+          "symbolic_error_bound_numeric_approx": 0.1343755360727271,
+          "canonical_height_interval_numeric_approx": [
+            0.923676561225664,
+            1.1924276333711181
+          ],
+          "height_integer_bits": 39,
+          "numerator_bits": 37,
+          "denominator_bits": 39,
+          "projective_point_sha256": "58c80e967907b468e2f39070127a575b6ec5faf51e0ff92d028a772e4fa43561",
+          "valuations": {
+            "2": -1,
+            "3": -3,
+            "5": -2,
+            "7": 0,
+            "11": 0,
+            "13": 1
+          },
+          "gcd_cancelled_bits": 6,
+          "log_gcd_cancelled": 3.9889840465642745,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {},
+          "rational_point": "79814838571/307365193350"
+        },
+        {
+          "n": 3,
+          "h": 130.56796566820287,
+          "h_over_d_to_n": 1.044543725345623,
+          "symbolic_error_bound_numeric_approx": 0.026875107214545415,
+          "canonical_height_interval_numeric_approx": [
+            1.0176686181310775,
+            1.0714188325601683
+          ],
+          "height_integer_bits": 189,
+          "numerator_bits": 187,
+          "denominator_bits": 189,
+          "projective_point_sha256": "497da11c929504886b688797a2af4d456ed0266ead1f0d05a7d68f0340c843cc",
+          "valuations": {
+            "2": -1,
+            "3": -3,
+            "5": -3,
+            "7": 0,
+            "11": -2,
+            "13": -2
+          },
+          "gcd_cancelled_bits": 6,
+          "log_gcd_cancelled": 3.9889840465642745,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {},
+          "rational_point": "130324222600638822956889372540226510703864008405717702279/506928843960888783935369242468210468133038843586614506750"
+        },
+        {
+          "n": 4,
+          "h": 651.1382261732942,
+          "h_over_d_to_n": 1.0418211618772708,
+          "symbolic_error_bound_numeric_approx": 0.005375021442909083,
+          "canonical_height_interval_numeric_approx": [
+            1.0364461404343617,
+            1.04719618332018
+          ],
+          "height_integer_bits": 940,
+          "numerator_bits": 938,
+          "denominator_bits": 940,
+          "projective_point_sha256": "48b68d7160c34bf479de14c9531b5d7278ec58ec392fc5c4461147721764cf5a",
+          "valuations": {
+            "2": -1,
+            "3": -3,
+            "5": -4,
+            "7": 0,
+            "11": -2,
+            "13": -2
+          },
+          "gcd_cancelled_bits": 6,
+          "log_gcd_cancelled": 3.9889840465642745,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {}
+        },
+        {
+          "n": 5,
+          "h": 3253.9894422285324,
+          "h_over_d_to_n": 1.0412766215131304,
+          "symbolic_error_bound_numeric_approx": 0.0010750042885818167,
+          "canonical_height_interval_numeric_approx": [
+            1.0402016172245485,
+            1.0423516258017123
+          ],
+          "height_integer_bits": 4695,
+          "numerator_bits": 4693,
+          "denominator_bits": 4695,
+          "projective_point_sha256": "a2ff92ee551b85378dc99b054f139edee563853555dd363af535ab61cda546b7",
+          "valuations": {
+            "2": -1,
+            "3": -3,
+            "5": -5,
+            "7": 0,
+            "11": -2,
+            "13": -2
+          },
+          "gcd_cancelled_bits": 6,
+          "log_gcd_cancelled": 3.9889840465642745,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {}
+        }
+      ],
+      "local_sphere_controls": [],
+      "seed_is_exact_fixed_root": false,
+      "interpretation": "Exact orbit and symbolic error bound; log values and interval endpoints are floating-point approximations."
+    },
+    "root_seed_collision": {
+      "x": 3,
+      "y": 3,
+      "degree": 5,
+      "t": "1/2",
+      "w": "1/2",
+      "F": [
+        1,
+        0,
+        0,
+        40,
+        -90,
+        48
+      ],
+      "G": [
+        0,
+        0,
+        60,
+        -120,
+        60,
+        0
+      ],
+      "height_certificate": {
+        "degree": 5,
+        "D": "2880",
+        "A": [
+          2880,
+          0,
+          -17280,
+          11520,
+          0
+        ],
+        "B": [
+          288,
+          -1536,
+          960,
+          12672,
+          -9216
+        ],
+        "C": [
+          0,
+          0,
+          17340,
+          -20280,
+          60
+        ],
+        "E": [
+          -289,
+          -240,
+          -192,
+          -11704,
+          16314
+        ],
+        "L": "66419",
+        "M": "240",
+        "error_integer_K": "66419",
+        "error_constant_log_K": 11.103738439111286,
+        "exact_bezout_identities_verified": true,
+        "bound": "abs(hat_h(P)-h(N^n(P))/d^n) <= log(K)/((d-1)*d^n)"
+      },
+      "status": "COMPLETED",
+      "rows": [
+        {
+          "n": 0,
+          "h": 0.6931471805599453,
+          "h_over_d_to_n": 0.6931471805599453,
+          "symbolic_error_bound_numeric_approx": 2.7759346097778215,
+          "canonical_height_interval_numeric_approx": [
+            0,
+            3.469081790337767
+          ],
+          "height_integer_bits": 2,
+          "numerator_bits": 1,
+          "denominator_bits": 2,
+          "projective_point_sha256": "04e06d7316af643c4544ecd99748d26462299ae9577a7cb6e53d28f4c1523bde",
+          "valuations": {
+            "2": -1,
+            "3": 0,
+            "5": 0,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 1,
+          "log_gcd_cancelled": 0.0,
+          "strictly_positive_canonical_height_certified": false,
+          "finite_local_Green_approximants": {},
+          "rational_point": "1/2"
+        },
+        {
+          "n": 1,
+          "h": 0.6931471805599453,
+          "h_over_d_to_n": 0.13862943611198905,
+          "symbolic_error_bound_numeric_approx": 0.5551869219555643,
+          "canonical_height_interval_numeric_approx": [
+            0,
+            0.6938163580675534
+          ],
+          "height_integer_bits": 2,
+          "numerator_bits": 1,
+          "denominator_bits": 2,
+          "projective_point_sha256": "04e06d7316af643c4544ecd99748d26462299ae9577a7cb6e53d28f4c1523bde",
+          "valuations": {
+            "2": -1,
+            "3": 0,
+            "5": 0,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 6,
+          "log_gcd_cancelled": 4.0943445622221,
+          "strictly_positive_canonical_height_certified": false,
+          "finite_local_Green_approximants": {},
+          "rational_point": "1/2"
+        },
+        {
+          "n": 2,
+          "h": 0.6931471805599453,
+          "h_over_d_to_n": 0.027725887222397813,
+          "symbolic_error_bound_numeric_approx": 0.11103738439111285,
+          "canonical_height_interval_numeric_approx": [
+            0,
+            0.13876327161351065
+          ],
+          "height_integer_bits": 2,
+          "numerator_bits": 1,
+          "denominator_bits": 2,
+          "projective_point_sha256": "04e06d7316af643c4544ecd99748d26462299ae9577a7cb6e53d28f4c1523bde",
+          "valuations": {
+            "2": -1,
+            "3": 0,
+            "5": 0,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 6,
+          "log_gcd_cancelled": 4.0943445622221,
+          "strictly_positive_canonical_height_certified": false,
+          "finite_local_Green_approximants": {},
+          "rational_point": "1/2"
+        },
+        {
+          "n": 3,
+          "h": 0.6931471805599453,
+          "h_over_d_to_n": 0.005545177444479563,
+          "symbolic_error_bound_numeric_approx": 0.02220747687822257,
+          "canonical_height_interval_numeric_approx": [
+            0,
+            0.027752654322702134
+          ],
+          "height_integer_bits": 2,
+          "numerator_bits": 1,
+          "denominator_bits": 2,
+          "projective_point_sha256": "04e06d7316af643c4544ecd99748d26462299ae9577a7cb6e53d28f4c1523bde",
+          "valuations": {
+            "2": -1,
+            "3": 0,
+            "5": 0,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 6,
+          "log_gcd_cancelled": 4.0943445622221,
+          "strictly_positive_canonical_height_certified": false,
+          "finite_local_Green_approximants": {},
+          "rational_point": "1/2"
+        },
+        {
+          "n": 4,
+          "h": 0.6931471805599453,
+          "h_over_d_to_n": 0.0011090354888959124,
+          "symbolic_error_bound_numeric_approx": 0.004441495375644514,
+          "canonical_height_interval_numeric_approx": [
+            0,
+            0.005550530864540427
+          ],
+          "height_integer_bits": 2,
+          "numerator_bits": 1,
+          "denominator_bits": 2,
+          "projective_point_sha256": "04e06d7316af643c4544ecd99748d26462299ae9577a7cb6e53d28f4c1523bde",
+          "valuations": {
+            "2": -1,
+            "3": 0,
+            "5": 0,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 6,
+          "log_gcd_cancelled": 4.0943445622221,
+          "strictly_positive_canonical_height_certified": false,
+          "finite_local_Green_approximants": {},
+          "rational_point": "1/2"
+        },
+        {
+          "n": 5,
+          "h": 0.6931471805599453,
+          "h_over_d_to_n": 0.00022180709777918248,
+          "symbolic_error_bound_numeric_approx": 0.0008882990751289028,
+          "canonical_height_interval_numeric_approx": [
+            0,
+            0.0011101061729080852
+          ],
+          "height_integer_bits": 2,
+          "numerator_bits": 1,
+          "denominator_bits": 2,
+          "projective_point_sha256": "04e06d7316af643c4544ecd99748d26462299ae9577a7cb6e53d28f4c1523bde",
+          "valuations": {
+            "2": -1,
+            "3": 0,
+            "5": 0,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 6,
+          "log_gcd_cancelled": 4.0943445622221,
+          "strictly_positive_canonical_height_certified": false,
+          "finite_local_Green_approximants": {},
+          "rational_point": "1/2"
+        }
+      ],
+      "local_sphere_controls": [],
+      "seed_is_exact_fixed_root": true,
+      "interpretation": "Exact orbit and symbolic error bound; log values and interval endpoints are floating-point approximations."
+    },
+    "nonprimitive_343_actual": {
+      "x": 3,
+      "y": 4,
+      "degree": 6,
+      "t": "1/8",
+      "w": "2/5",
+      "F": [
+        1,
+        0,
+        0,
+        320,
+        -1080,
+        1152,
+        -400
+      ],
+      "G": [
+        0,
+        0,
+        480,
+        -1440,
+        1440,
+        -480,
+        0
+      ],
+      "height_certificate": {
+        "degree": 6,
+        "D": "1344000",
+        "A": [
+          1344000,
+          0,
+          -9216000,
+          12288000,
+          -4608000,
+          0
+        ],
+        "B": [
+          19200,
+          -864000,
+          384000,
+          6681600,
+          -9779200,
+          3840000
+        ],
+        "C": [
+          0,
+          0,
+          -5372640,
+          12085920,
+          -6901920,
+          -3360
+        ],
+        "E": [
+          11193,
+          8400,
+          6000,
+          3585760,
+          -9398040,
+          5743536
+        ],
+        "L": "49024000",
+        "M": "3840",
+        "error_integer_K": "49024000",
+        "error_constant_log_K": 17.7078205320824,
+        "exact_bezout_identities_verified": true,
+        "bound": "abs(hat_h(P)-h(N^n(P))/d^n) <= log(K)/((d-1)*d^n)"
+      },
+      "status": "COMPLETED",
+      "rows": [
+        {
+          "n": 0,
+          "h": 1.6094379124341003,
+          "h_over_d_to_n": 1.6094379124341003,
+          "symbolic_error_bound_numeric_approx": 3.5415641064164802,
+          "canonical_height_interval_numeric_approx": [
+            0,
+            5.151002018850581
+          ],
+          "height_integer_bits": 3,
+          "numerator_bits": 2,
+          "denominator_bits": 3,
+          "projective_point_sha256": "9f22ebe998fe0c4fadb9df913aab1aed309e1b2ce5963f0740a9866e0fd07b2c",
+          "valuations": {
+            "2": 1,
+            "3": 0,
+            "5": -1,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 1,
+          "log_gcd_cancelled": 0.0,
+          "strictly_positive_canonical_height_certified": false,
+          "finite_local_Green_approximants": {},
+          "rational_point": "2/5"
+        },
+        {
+          "n": 1,
+          "h": 10.855917331026156,
+          "h_over_d_to_n": 1.809319555171026,
+          "symbolic_error_bound_numeric_approx": 0.5902606844027467,
+          "canonical_height_interval_numeric_approx": [
+            1.2190588707682792,
+            2.3995802395737726
+          ],
+          "height_integer_bits": 16,
+          "numerator_bits": 14,
+          "denominator_bits": 16,
+          "projective_point_sha256": "3bf0a4a9d119875d0df947e0bbad4d490a18402671e2da54bc701f143ff88f8e",
+          "valuations": {
+            "2": -7,
+            "3": -4,
+            "5": -1,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 3,
+          "log_gcd_cancelled": 1.6094379124341003,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {},
+          "rational_point": "12469/51840"
+        },
+        {
+          "n": 2,
+          "h": 63.25203283724541,
+          "h_over_d_to_n": 1.7570009121457058,
+          "symbolic_error_bound_numeric_approx": 0.09837678073379112,
+          "canonical_height_interval_numeric_approx": [
+            1.6586241314119146,
+            1.855377692879497
+          ],
+          "height_integer_bits": 92,
+          "numerator_bits": 90,
+          "denominator_bits": 92,
+          "projective_point_sha256": "fcd73d3442deb3540775e39a15d90bd7d2fed0fbdd6c0d6cdff0cc070d2d3eaf",
+          "valuations": {
+            "2": -8,
+            "3": -5,
+            "5": -1,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 7,
+          "log_gcd_cancelled": 4.382026634673881,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {},
+          "rational_point": "652147762201180158789778099/2951269233325238947795395840"
+        },
+        {
+          "n": 3,
+          "h": 377.535392876161,
+          "h_over_d_to_n": 1.7478490410933378,
+          "symbolic_error_bound_numeric_approx": 0.01639613012229852,
+          "canonical_height_interval_numeric_approx": [
+            1.7314529109710393,
+            1.7642451712156364
+          ],
+          "height_integer_bits": 545,
+          "numerator_bits": 543,
+          "denominator_bits": 545,
+          "projective_point_sha256": "1ee8ae228fa934a591b3676f5a706e0231bcec52303304dd279381a1f1db575f",
+          "valuations": {
+            "2": -9,
+            "3": -6,
+            "5": -1,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 7,
+          "log_gcd_cancelled": 4.382026634673881,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {}
+        },
+        {
+          "n": 4,
+          "h": 2263.230626088282,
+          "h_over_d_to_n": 1.7463199275372545,
+          "symbolic_error_bound_numeric_approx": 0.00273268835371642,
+          "canonical_height_interval_numeric_approx": [
+            1.743587239183538,
+            1.749052615890971
+          ],
+          "height_integer_bits": 3266,
+          "numerator_bits": 3263,
+          "denominator_bits": 3266,
+          "projective_point_sha256": "fc22fb4e18c7d231148d9282b9afb1cc3bbbbcf94f9e17f12da3bc9361dde369",
+          "valuations": {
+            "2": -10,
+            "3": -7,
+            "5": -1,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 7,
+          "log_gcd_cancelled": 4.382026634673881,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {}
+        },
+        {
+          "n": 5,
+          "h": 13577.402013149369,
+          "h_over_d_to_n": 1.7460650737074805,
+          "symbolic_error_bound_numeric_approx": 0.00045544805895273663,
+          "canonical_height_interval_numeric_approx": [
+            1.7456096256485278,
+            1.7465205217664332
+          ],
+          "height_integer_bits": 19589,
+          "numerator_bits": 19586,
+          "denominator_bits": 19589,
+          "projective_point_sha256": "928173ebd9d17b36d2397900fd27cc7bdb4f3c075104defdcfa9be58b29e5c88",
+          "valuations": {
+            "2": -11,
+            "3": -8,
+            "5": -1,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 7,
+          "log_gcd_cancelled": 4.382026634673881,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {}
+        }
+      ],
+      "local_sphere_controls": [],
+      "seed_is_exact_fixed_root": false,
+      "interpretation": "Exact orbit and symbolic error bound; log values and interval endpoints are floating-point approximations."
+    },
+    "nonprimitive_343_changed_parameter": {
+      "x": 3,
+      "y": 4,
+      "degree": 6,
+      "t": "8",
+      "w": "2/5",
+      "F": [
+        8,
+        0,
+        0,
+        40,
+        -135,
+        144,
+        -50
+      ],
+      "G": [
+        0,
+        0,
+        60,
+        -180,
+        180,
+        -60,
+        0
+      ],
+      "height_certificate": {
+        "degree": 6,
+        "D": "84000",
+        "A": [
+          10500,
+          0,
+          9000,
+          -12000,
+          4500,
+          0
+        ],
+        "B": [
+          -1200,
+          -9000,
+          -375,
+          -6525,
+          9550,
+          -3750
+        ],
+        "C": [
+          0,
+          0,
+          337680,
+          -761040,
+          437040,
+          -1680
+        ],
+        "E": [
+          -45024,
+          -33600,
+          -24000,
+          -241120,
+          582180,
+          -368232
+        ],
+        "L": "2831596",
+        "M": "480",
+        "error_integer_K": "2831596",
+        "error_constant_log_K": 14.856351068252271,
+        "exact_bezout_identities_verified": true,
+        "bound": "abs(hat_h(P)-h(N^n(P))/d^n) <= log(K)/((d-1)*d^n)"
+      },
+      "status": "COMPLETED",
+      "rows": [
+        {
+          "n": 0,
+          "h": 1.6094379124341003,
+          "h_over_d_to_n": 1.6094379124341003,
+          "symbolic_error_bound_numeric_approx": 2.9712702136504543,
+          "canonical_height_interval_numeric_approx": [
+            0,
+            4.580708126084555
+          ],
+          "height_integer_bits": 3,
+          "numerator_bits": 2,
+          "denominator_bits": 3,
+          "projective_point_sha256": "9f22ebe998fe0c4fadb9df913aab1aed309e1b2ce5963f0740a9866e0fd07b2c",
+          "valuations": {
+            "2": 1,
+            "3": 0,
+            "5": -1,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 1,
+          "log_gcd_cancelled": 0.0,
+          "strictly_positive_canonical_height_certified": false,
+          "finite_local_Green_approximants": {},
+          "rational_point": "2/5"
+        },
+        {
+          "n": 1,
+          "h": 8.092851027538384,
+          "h_over_d_to_n": 1.3488085045897307,
+          "symbolic_error_bound_numeric_approx": 0.4952117022750757,
+          "canonical_height_interval_numeric_approx": [
+            0.853596802314655,
+            1.8440202068648064
+          ],
+          "height_integer_bits": 12,
+          "numerator_bits": 12,
+          "denominator_bits": 10,
+          "projective_point_sha256": "efe201179b571e41b0cfbcf21b8338d26e04508e127e92a33b3ad02c8d258ffc",
+          "valuations": {
+            "2": -1,
+            "3": -4,
+            "5": -1,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 6,
+          "log_gcd_cancelled": 3.6888794541139363,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {},
+          "rational_point": "3271/810"
+        },
+        {
+          "n": 2,
+          "h": 49.346030098774555,
+          "h_over_d_to_n": 1.3707230582992933,
+          "symbolic_error_bound_numeric_approx": 0.08253528371251262,
+          "canonical_height_interval_numeric_approx": [
+            1.2881877745867807,
+            1.453258342011806
+          ],
+          "height_integer_bits": 72,
+          "numerator_bits": 72,
+          "denominator_bits": 70,
+          "projective_point_sha256": "a85d515c92af1ce89ce831c52f08e9981bbceee84e5ce692b490a528ce00859a",
+          "valuations": {
+            "2": -2,
+            "3": -5,
+            "5": -1,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 4,
+          "log_gcd_cancelled": 2.302585092994046,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {},
+          "rational_point": "2695929777796900802891/775054422331929750060"
+        },
+        {
+          "n": 3,
+          "h": 296.7076783315925,
+          "h_over_d_to_n": 1.3736466589425578,
+          "symbolic_error_bound_numeric_approx": 0.013755880618752103,
+          "canonical_height_interval_numeric_approx": [
+            1.3598907783238057,
+            1.3874025395613099
+          ],
+          "height_integer_bits": 429,
+          "numerator_bits": 429,
+          "denominator_bits": 427,
+          "projective_point_sha256": "57fa542c9e8f0b994198bb819933fe3f29729298057dc77d7febca0495da25e2",
+          "valuations": {
+            "2": -3,
+            "3": -6,
+            "5": -1,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 4,
+          "log_gcd_cancelled": 2.302585092994046,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {},
+          "rational_point": "721950526969879685945781366130889255145452872562129117337540800359088813004285107969288296893735932126855325882648171603403235141/239551091705781012037028854491549455993121115077490400645450986905822589643799620481379306841898335708387026749240016758200917560"
+        },
+        {
+          "n": 4,
+          "h": 1780.691433094755,
+          "h_over_d_to_n": 1.373990303313854,
+          "symbolic_error_bound_numeric_approx": 0.002292646769792017,
+          "canonical_height_interval_numeric_approx": [
+            1.371697656544062,
+            1.3762829500836462
+          ],
+          "height_integer_bits": 2569,
+          "numerator_bits": 2569,
+          "denominator_bits": 2568,
+          "projective_point_sha256": "0dfc4738a2532d9e8e4264b93b714043432040c7560d07d67ef68143d0a4d5c6",
+          "valuations": {
+            "2": -4,
+            "3": -7,
+            "5": -1,
+            "7": 0,
+            "11": 0,
+            "13": 1
+          },
+          "gcd_cancelled_bits": 4,
+          "log_gcd_cancelled": 2.302585092994046,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {}
+        },
+        {
+          "n": 5,
+          "h": 10684.373917820998,
+          "h_over_d_to_n": 1.3740192795551696,
+          "symbolic_error_bound_numeric_approx": 0.0003821077949653362,
+          "canonical_height_interval_numeric_approx": [
+            1.3736371717602043,
+            1.3744013873501348
+          ],
+          "height_integer_bits": 15415,
+          "numerator_bits": 15415,
+          "denominator_bits": 15414,
+          "projective_point_sha256": "8ed86c2e39e2502f913b270365bf4036c7e7a7fc0872f3603a4310b90c3023d3",
+          "valuations": {
+            "2": -5,
+            "3": -8,
+            "5": -1,
+            "7": 0,
+            "11": -3,
+            "13": -2
+          },
+          "gcd_cancelled_bits": 4,
+          "log_gcd_cancelled": 2.302585092994046,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {}
+        }
+      ],
+      "local_sphere_controls": [],
+      "seed_is_exact_fixed_root": false,
+      "interpretation": "Exact orbit and symbolic error bound; log values and interval endpoints are floating-point approximations."
+    },
+    "synthetic_v11_minus3_a": {
+      "x": 3,
+      "y": 3,
+      "degree": 5,
+      "t": "5/1331",
+      "w": "1/2",
+      "F": [
+        5,
+        0,
+        0,
+        26620,
+        -59895,
+        31944
+      ],
+      "G": [
+        0,
+        0,
+        39930,
+        -79860,
+        39930,
+        0
+      ],
+      "height_certificate": {
+        "degree": 5,
+        "D": "1409453931600",
+        "A": [
+          281890786320,
+          0,
+          -848861168760,
+          565907445840,
+          0
+        ],
+        "B": [
+          106293660,
+          -187785466000,
+          47158953820,
+          622498190424,
+          -452725956672
+        ],
+        "C": [
+          0,
+          0,
+          6421742250,
+          -7528801500,
+          44122650
+        ],
+        "E": [
+          -804125,
+          -665500,
+          -532400,
+          -4281560800,
+          6089225175
+        ],
+        "L": "3006934261496",
+        "M": "159720",
+        "error_integer_K": "3006934261496",
+        "error_constant_log_K": 28.731942157872222,
+        "exact_bezout_identities_verified": true,
+        "bound": "abs(hat_h(P)-h(N^n(P))/d^n) <= log(K)/((d-1)*d^n)"
+      },
+      "status": "COMPLETED",
+      "rows": [
+        {
+          "n": 0,
+          "h": 0.6931471805599453,
+          "h_over_d_to_n": 0.6931471805599453,
+          "symbolic_error_bound_numeric_approx": 7.1829855394680555,
+          "canonical_height_interval_numeric_approx": [
+            0,
+            7.876132720028001
+          ],
+          "height_integer_bits": 2,
+          "numerator_bits": 1,
+          "denominator_bits": 2,
+          "projective_point_sha256": "04e06d7316af643c4544ecd99748d26462299ae9577a7cb6e53d28f4c1523bde",
+          "valuations": {
+            "2": -1,
+            "3": 0,
+            "5": 0,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 1,
+          "log_gcd_cancelled": 0.0,
+          "strictly_positive_canonical_height_certified": false,
+          "finite_local_Green_approximants": {
+            "11": {
+              "primitive_integer_lift_log_norm_over_d_to_n_coefficient_of_log_p": "0",
+              "rational_lift_log_norm_over_d_to_n_coefficient_of_log_p": "0"
+            }
+          },
+          "rational_point": "1/2"
+        },
+        {
+          "n": 1,
+          "h": 10.594883200057266,
+          "h_over_d_to_n": 2.118976640011453,
+          "symbolic_error_bound_numeric_approx": 1.436597107893611,
+          "canonical_height_interval_numeric_approx": [
+            0.6823795321178421,
+            3.555573747905064
+          ],
+          "height_integer_bits": 16,
+          "numerator_bits": 14,
+          "denominator_bits": 16,
+          "projective_point_sha256": "07bd2c140302d6dc4ca2642f0dd48bd3a7893fa94bc798bf2b3359b1efdce7c5",
+          "valuations": {
+            "2": -1,
+            "3": -1,
+            "5": -1,
+            "7": 0,
+            "11": -3,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 2,
+          "log_gcd_cancelled": 0.6931471805599453,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {
+            "11": {
+              "primitive_integer_lift_log_norm_over_d_to_n_coefficient_of_log_p": "0",
+              "rational_lift_log_norm_over_d_to_n_coefficient_of_log_p": "3/5"
+            }
+          },
+          "rational_point": "9397/39930"
+        },
+        {
+          "n": 2,
+          "h": 51.15373933906541,
+          "h_over_d_to_n": 2.0461495735626163,
+          "symbolic_error_bound_numeric_approx": 0.2873194215787222,
+          "canonical_height_interval_numeric_approx": [
+            1.758830151983894,
+            2.3334689951413385
+          ],
+          "height_integer_bits": 74,
+          "numerator_bits": 72,
+          "denominator_bits": 74,
+          "projective_point_sha256": "befb040bdb09dbcb698ed41972aac26679ec997adc4e4fb70478b07af26f7564",
+          "valuations": {
+            "2": -1,
+            "3": -1,
+            "5": -2,
+            "7": 0,
+            "11": -3,
+            "13": 1
+          },
+          "gcd_cancelled_bits": 13,
+          "log_gcd_cancelled": 8.985445287623167,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {
+            "11": {
+              "primitive_integer_lift_log_norm_over_d_to_n_coefficient_of_log_p": "-3/25",
+              "rational_lift_log_norm_over_d_to_n_coefficient_of_log_p": "3/5"
+            }
+          },
+          "rational_point": "2431547691351364398553/16435643920699511179650"
+        },
+        {
+          "n": 3,
+          "h": 253.23608074152506,
+          "h_over_d_to_n": 2.0258886459322003,
+          "symbolic_error_bound_numeric_approx": 0.057463884315744444,
+          "canonical_height_interval_numeric_approx": [
+            1.9684247616164559,
+            2.0833525302479448
+          ],
+          "height_integer_bits": 366,
+          "numerator_bits": 363,
+          "denominator_bits": 366,
+          "projective_point_sha256": "622230b582697ffc0eae0420550054722a8113bb7cfff82a531b2a4a7e0f6043",
+          "valuations": {
+            "2": -1,
+            "3": -1,
+            "5": -3,
+            "7": -2,
+            "11": -3,
+            "13": -2
+          },
+          "gcd_cancelled_bits": 13,
+          "log_gcd_cancelled": 8.985445287623167,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {
+            "11": {
+              "primitive_integer_lift_log_norm_over_d_to_n_coefficient_of_log_p": "-18/125",
+              "rational_lift_log_norm_over_d_to_n_coefficient_of_log_p": "3/5"
+            }
+          },
+          "rational_point": "9726811951760381989918601763028188012712085236558091390838018753400072262789096683722395642297863963050289597/95286743501603721839150226153371836955830373464192395717589291397950771817746308376553491541337674813216858250"
+        },
+        {
+          "n": 4,
+          "h": 1263.010485377957,
+          "h_over_d_to_n": 2.020816776604731,
+          "symbolic_error_bound_numeric_approx": 0.011492776863148889,
+          "canonical_height_interval_numeric_approx": [
+            2.009323999741582,
+            2.03230955346788
+          ],
+          "height_integer_bits": 1823,
+          "numerator_bits": 1819,
+          "denominator_bits": 1823,
+          "projective_point_sha256": "acab4294a0c9d120cf7da5c08df2a4ed5b4d30a5a0519627eda75a97c5a6cbd1",
+          "valuations": {
+            "2": -1,
+            "3": -1,
+            "5": -4,
+            "7": -2,
+            "11": -3,
+            "13": -2
+          },
+          "gcd_cancelled_bits": 13,
+          "log_gcd_cancelled": 8.985445287623167,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {
+            "11": {
+              "primitive_integer_lift_log_norm_over_d_to_n_coefficient_of_log_p": "-93/625",
+              "rational_lift_log_norm_over_d_to_n_coefficient_of_log_p": "3/5"
+            }
+          }
+        },
+        {
+          "n": 5,
+          "h": 6311.465849367578,
+          "h_over_d_to_n": 2.019669071797625,
+          "symbolic_error_bound_numeric_approx": 0.0022985553726297776,
+          "canonical_height_interval_numeric_approx": [
+            2.0173705164249953,
+            2.021967627170255
+          ],
+          "height_integer_bits": 9106,
+          "numerator_bits": 9102,
+          "denominator_bits": 9106,
+          "projective_point_sha256": "a13072d25ffdc2376e75f3e85c3f0299439e65df90b4b733287ba2772a779702",
+          "valuations": {
+            "2": -1,
+            "3": -1,
+            "5": -5,
+            "7": -2,
+            "11": -3,
+            "13": -2
+          },
+          "gcd_cancelled_bits": 13,
+          "log_gcd_cancelled": 8.985445287623167,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {
+            "11": {
+              "primitive_integer_lift_log_norm_over_d_to_n_coefficient_of_log_p": "-468/3125",
+              "rational_lift_log_norm_over_d_to_n_coefficient_of_log_p": "3/5"
+            }
+          }
+        }
+      ],
+      "local_sphere_controls": [
+        {
+          "p": 11,
+          "h": 3,
+          "degree": 5,
+          "affine_orbit_valuation_for_n_ge_1": -3,
+          "rational_lift_Green_coefficient_of_log_p": "3/5",
+          "primitive_integer_lift_Green_coefficient_of_log_p": "-3/20",
+          "interpretation": "Bounded affine norm does not imply zero homogeneous local Green function. Local Green functions depend on the lift."
+        }
+      ],
+      "seed_is_exact_fixed_root": false,
+      "interpretation": "Exact orbit and symbolic error bound; log values and interval endpoints are floating-point approximations."
+    },
+    "synthetic_v11_minus3_b": {
+      "x": 3,
+      "y": 3,
+      "degree": 5,
+      "t": "6/1331",
+      "w": "1/2",
+      "F": [
+        6,
+        0,
+        0,
+        26620,
+        -59895,
+        31944
+      ],
+      "G": [
+        0,
+        0,
+        39930,
+        -79860,
+        39930,
+        0
+      ],
+      "height_certificate": {
+        "degree": 5,
+        "D": "1690069194000",
+        "A": [
+          281678199000,
+          0,
+          -848861168760,
+          565907445840,
+          0
+        ],
+        "B": [
+          127552392,
+          -187615396144,
+          47158953820,
+          622498190424,
+          -452725956672
+        ],
+        "C": [
+          0,
+          0,
+          7706050770,
+          -9034481940,
+          52907250
+        ],
+        "E": [
+          -1157934,
+          -958320,
+          -766656,
+          -5137942172,
+          7306946427
+        ],
+        "L": "3006572863052",
+        "M": "159720",
+        "error_integer_K": "3006572863052",
+        "error_constant_log_K": 28.731821962306825,
+        "exact_bezout_identities_verified": true,
+        "bound": "abs(hat_h(P)-h(N^n(P))/d^n) <= log(K)/((d-1)*d^n)"
+      },
+      "status": "COMPLETED",
+      "rows": [
+        {
+          "n": 0,
+          "h": 0.6931471805599453,
+          "h_over_d_to_n": 0.6931471805599453,
+          "symbolic_error_bound_numeric_approx": 7.182955490576706,
+          "canonical_height_interval_numeric_approx": [
+            0,
+            7.8761026711366515
+          ],
+          "height_integer_bits": 2,
+          "numerator_bits": 1,
+          "denominator_bits": 2,
+          "projective_point_sha256": "04e06d7316af643c4544ecd99748d26462299ae9577a7cb6e53d28f4c1523bde",
+          "valuations": {
+            "2": -1,
+            "3": 0,
+            "5": 0,
+            "7": 0,
+            "11": 0,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 1,
+          "log_gcd_cancelled": 0.0,
+          "strictly_positive_canonical_height_certified": false,
+          "finite_local_Green_approximants": {
+            "11": {
+              "primitive_integer_lift_log_norm_over_d_to_n_coefficient_of_log_p": "0",
+              "rational_lift_log_norm_over_d_to_n_coefficient_of_log_p": "0"
+            }
+          },
+          "rational_point": "1/2"
+        },
+        {
+          "n": 1,
+          "h": 10.594883200057266,
+          "h_over_d_to_n": 2.118976640011453,
+          "symbolic_error_bound_numeric_approx": 1.4365910981153411,
+          "canonical_height_interval_numeric_approx": [
+            0.682385541896112,
+            3.5555677381267943
+          ],
+          "height_integer_bits": 16,
+          "numerator_bits": 14,
+          "denominator_bits": 16,
+          "projective_point_sha256": "831d96ca950e7d30fd4b1bcd5ae7c10a2268dbc4bbfb558b011cd84cb3860559",
+          "valuations": {
+            "2": -1,
+            "3": -1,
+            "5": -1,
+            "7": 0,
+            "11": -3,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 2,
+          "log_gcd_cancelled": 0.6931471805599453,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {
+            "11": {
+              "primitive_integer_lift_log_norm_over_d_to_n_coefficient_of_log_p": "0",
+              "rational_lift_log_norm_over_d_to_n_coefficient_of_log_p": "3/5"
+            }
+          },
+          "rational_point": "9413/39930"
+        },
+        {
+          "n": 2,
+          "h": 51.15609346432139,
+          "h_over_d_to_n": 2.0462437385728554,
+          "symbolic_error_bound_numeric_approx": 0.28731821962306825,
+          "canonical_height_interval_numeric_approx": [
+            1.7589255189497872,
+            2.3335619581959235
+          ],
+          "height_integer_bits": 74,
+          "numerator_bits": 72,
+          "denominator_bits": 74,
+          "projective_point_sha256": "7fe0e7137ac59918649b7d252acb871f4276847daf7820db13b70c53e4ec5f02",
+          "valuations": {
+            "2": -1,
+            "3": -1,
+            "5": -2,
+            "7": 0,
+            "11": -3,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 13,
+          "log_gcd_cancelled": 8.985445287623167,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {
+            "11": {
+              "primitive_integer_lift_log_norm_over_d_to_n_coefficient_of_log_p": "-3/25",
+              "rational_lift_log_norm_over_d_to_n_coefficient_of_log_p": "3/5"
+            }
+          },
+          "rational_point": "2453382363560829478697/16474381063304729995650"
+        },
+        {
+          "n": 3,
+          "h": 253.25872667230072,
+          "h_over_d_to_n": 2.0260698133784056,
+          "symbolic_error_bound_numeric_approx": 0.05746364392461365,
+          "canonical_height_interval_numeric_approx": [
+            1.968606169453792,
+            2.083533457303019
+          ],
+          "height_integer_bits": 366,
+          "numerator_bits": 363,
+          "denominator_bits": 366,
+          "projective_point_sha256": "8be3ed96bac41be9e422c239a885db4d71e6849959e571c490295b4938ff57fa",
+          "valuations": {
+            "2": -1,
+            "3": -1,
+            "5": -3,
+            "7": -4,
+            "11": -3,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 13,
+          "log_gcd_cancelled": 8.985445287623167,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {
+            "11": {
+              "primitive_integer_lift_log_norm_over_d_to_n_coefficient_of_log_p": "-18/125",
+              "rational_lift_log_norm_over_d_to_n_coefficient_of_log_p": "3/5"
+            }
+          },
+          "rational_point": "10150421637775586857043369631211784701472758782738531337218533250698968918124010202870296864093695010087960653/97469219326391645396855751149424279404146370398398119834959290496179880742904449830889884290593258528411738250"
+        },
+        {
+          "n": 4,
+          "h": 1263.159086773869,
+          "h_over_d_to_n": 2.0210545388381904,
+          "symbolic_error_bound_numeric_approx": 0.01149272878492273,
+          "canonical_height_interval_numeric_approx": [
+            2.0095618100532677,
+            2.032547267623113
+          ],
+          "height_integer_bits": 1823,
+          "numerator_bits": 1819,
+          "denominator_bits": 1823,
+          "projective_point_sha256": "3e46365cd37dfab64c68a4026b461a67be3cfb313edf97b76e84c9e0aaf53e3c",
+          "valuations": {
+            "2": -1,
+            "3": -1,
+            "5": -4,
+            "7": -4,
+            "11": -3,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 13,
+          "log_gcd_cancelled": 8.985445287623167,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {
+            "11": {
+              "primitive_integer_lift_log_norm_over_d_to_n_coefficient_of_log_p": "-93/625",
+              "rational_lift_log_norm_over_d_to_n_coefficient_of_log_p": "3/5"
+            }
+          }
+        },
+        {
+          "n": 5,
+          "h": 6312.288995874127,
+          "h_over_d_to_n": 2.0199324786797206,
+          "symbolic_error_bound_numeric_approx": 0.002298545756984546,
+          "canonical_height_interval_numeric_approx": [
+            2.017633932922736,
+            2.022231024436705
+          ],
+          "height_integer_bits": 9107,
+          "numerator_bits": 9104,
+          "denominator_bits": 9107,
+          "projective_point_sha256": "bf069eefa48096e71891c26ac386cc125df1cbe6f793ae3232c48c3c29c3c87d",
+          "valuations": {
+            "2": -1,
+            "3": -1,
+            "5": -5,
+            "7": -4,
+            "11": -3,
+            "13": 0
+          },
+          "gcd_cancelled_bits": 13,
+          "log_gcd_cancelled": 8.985445287623167,
+          "strictly_positive_canonical_height_certified": true,
+          "finite_local_Green_approximants": {
+            "11": {
+              "primitive_integer_lift_log_norm_over_d_to_n_coefficient_of_log_p": "-468/3125",
+              "rational_lift_log_norm_over_d_to_n_coefficient_of_log_p": "3/5"
+            }
+          }
+        }
+      ],
+      "local_sphere_controls": [
+        {
+          "p": 11,
+          "h": 3,
+          "degree": 5,
+          "affine_orbit_valuation_for_n_ge_1": -3,
+          "rational_lift_Green_coefficient_of_log_p": "3/5",
+          "primitive_integer_lift_Green_coefficient_of_log_p": "-3/20",
+          "interpretation": "Bounded affine norm does not imply zero homogeneous local Green function. Local Green functions depend on the lift."
+        }
+      ],
+      "seed_is_exact_fixed_root": false,
+      "interpretation": "Exact orbit and symbolic error bound; log values and interval endpoints are floating-point approximations."
+    }
+  }
+}

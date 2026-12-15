@@ -1,0 +1,76 @@
+/* Clique number of the shadow graph G_S = Cay(Z_N, {t : ord(t) in S}) for every shadow S.
+ * S runs over all subsets of the nontrivial divisors of N (bit i = i-th divisor > 1, increasing).
+ * Output: one byte per shadow mask (omega <= N <= 255), written to stdout.
+ * Max clique: bitset branch and bound with greedy colouring (Tomita-style MCQ), seeded with the
+ * largest clique number among the one-smaller shadows (G_S grows with S).
+ */
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
+#include <omp.h>
+#define MAXN 256
+#define W 4
+typedef struct { uint64_t w[W]; } bs;
+static int N, nd, divs[64], ordidx[MAXN];
+static unsigned char dd[MAXN][MAXN];
+
+static int gcd(int a, int b) { while (b) { int t = a % b; a = b; b = t; } return a; }
+static inline int empty(const bs *a) { for (int i = 0; i < W; i++) if (a->w[i]) return 0; return 1; }
+static inline int first(const bs *a) { for (int i = 0; i < W; i++) if (a->w[i]) return i * 64 + __builtin_ctzll(a->w[i]); return -1; }
+static inline void clr(bs *a, int v) { a->w[v >> 6] &= ~(1ULL << (v & 63)); }
+static inline void set(bs *a, int v) { a->w[v >> 6] |= 1ULL << (v & 63); }
+static void expand(bs P, int size, const bs *adj, int *best) {
+    int order[MAXN], color[MAXN], cnt = 0, k = 0;
+    bs U = P;
+    while (!empty(&U)) {
+        k++;
+        bs Q = U;
+        while (!empty(&Q)) {
+            int v = first(&Q);
+            clr(&U, v); clr(&Q, v);
+            for (int i = 0; i < W; i++) Q.w[i] &= ~adj[v].w[i];
+            order[cnt] = v; color[cnt] = k; cnt++;
+        }
+    }
+    for (int i = cnt - 1; i >= 0; i--) {
+        if (size + color[i] <= *best) return;
+        int v = order[i];
+        bs NP; for (int j = 0; j < W; j++) NP.w[j] = P.w[j] & adj[v].w[j];
+        if (empty(&NP)) { if (size + 1 > *best) *best = size + 1; }
+        else expand(NP, size + 1, adj, best);
+        clr(&P, v);
+    }
+}
+int main(int argc, char **argv) {
+    N = atoi(argv[1]);
+    nd = 0;
+    for (int d = 2; d <= N; d++) if (N % d == 0) divs[nd++] = d;
+    for (int t = 1; t < N; t++) { int o = N / gcd(t, N); for (int i = 0; i < nd; i++) if (divs[i] == o) ordidx[t] = i; }
+    for (int a = 0; a < N; a++) for (int b = 0; b < N; b++) dd[a][b] = a == b ? 255 : ordidx[((a - b) % N + N) % N];
+    long M = 1L << nd;
+    unsigned char *om = malloc(M);
+    for (int pc = 0; pc <= nd; pc++) {
+        #pragma omp parallel for schedule(dynamic, 16)
+        for (long m = 0; m < M; m++) {
+            if (__builtin_popcountl(m) != pc) continue;
+            int lb = 1, nv = 0, vert[MAXN], best;
+            bs adj[MAXN];
+            for (int b = 0; b < nd; b++) if (m >> b & 1) { int v = om[m ^ (1L << b)]; if (v > lb) lb = v; }
+            for (int t = 1; t < N; t++) if (m >> ordidx[t] & 1) vert[nv++] = t;
+            if (!nv) { om[m] = 1; continue; }
+            for (int i = 0; i < nv; i++) {
+                memset(&adj[i], 0, sizeof(bs));
+                for (int j = 0; j < nv; j++) if (i != j && (m >> dd[vert[i]][vert[j]] & 1)) set(&adj[i], j);
+            }
+            bs P; memset(&P, 0, sizeof P);
+            for (int i = 0; i < nv; i++) set(&P, i);
+            best = lb - 1;
+            expand(P, 0, adj, &best);
+            om[m] = (unsigned char)(best + 1);
+        }
+        fprintf(stderr, "popcount %d done\n", pc);
+    }
+    fwrite(om, 1, M, stdout);
+    return 0;
+}

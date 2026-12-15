@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beal Flower Journey · Fang &amp; Fox Lemma Office</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1220;--panel:#142033;--line:#34475e;--text:#edf2fa;--muted:#afbed1;--mint:#8de4ce;--gold:#f0cc83}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1120px;margin:auto;padding:44px 24px 64px}.eyebrow{color:var(--mint);font-size:.82rem;letter-spacing:.13em;text-transform:uppercase}h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.12;margin:14px 0 20px}h2{font-size:1.45rem;margin-top:36px}h3{font-size:1.05rem;margin:0 0 8px}p{max-width:86ch}a{color:var(--mint);text-underline-offset:3px}a:hover{color:white}.intro{font-size:1.12rem;color:var(--muted)}.status{border-left:4px solid var(--gold);background:var(--panel);padding:16px 20px;margin:26px 0}.status p{margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px}.card p{margin:0;color:var(--muted)}.card a{display:inline-block;margin-top:12px}.small{font-size:.9rem;color:var(--muted)}code{font: .9em/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;background:#090f1b;padding:3px 6px;border-radius:4px}.command{display:block;overflow:auto;padding:15px 18px;border:1px solid var(--line);margin:18px 0;white-space:pre}figure{margin:24px 0 38px}img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}figcaption{color:var(--muted);font-size:.9rem;margin-top:10px}nav{display:flex;flex-wrap:wrap;gap:12px 22px;margin:20px 0}footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;color:var(--muted);font-size:.9rem}ul{padding-left:22px}@media(max-width:700px){.grid{grid-template-columns:1fr}main{padding:28px 18px 44px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">Fang &amp; Fox Lemma Office · Research collection</div>
+<h1>The Beal Flower Journey</h1>
+<p class="intro">Complex flowers, arithmetic data, and one certified cycle. Stages 00–03 collected in one place, with every original source, the later audits, and the formulas that connect them.</p>
+<div class="status"><p><strong>Written lemmas and exact Python certificates; Lean receipt pending.</strong> This collection does not prove Beal. Its original explorers preserve historical labels that were subsequently corrected; the Stage 03 audits explain which conclusions survive.</p></div>
+<nav aria-label="Collection documents">
+<a href="README.md">Start here</a><a href="PROOF.md">Proof story</a><a href="docs/IDEA_ATLAS.md">Idea atlas</a><a href="docs/FORMULA_CATALOG.md">Formula catalog</a><a href="docs/FUNCTION_INDEX.md">Function index</a><a href="notes.md">Journey notes</a><a href="docs/INTEGRATION.md">Office integration</a>
+</nav>
+<h2>The concrete cycle and its complex lift</h2>
+<p>For the beta model <code>β(T) = 6T² − 8T³ + 3T⁴</code> at <code>t = −37/20</code>, exact rational intervals certify a non-root attracting cycle of least period four. The distinguished seed enters its basin after 28 steps. The return multiplier satisfies <code>|λ| &lt; 0.091199880374</code>.</p>
+<figure><img src="03_arithmetic_audit/stage03_cycle.png" alt="Four Newton steps in a real cobweb plot and the same four-cycle mapped onto the complex unit circle"><figcaption>A genuine state conjugacy preserves the cycle multiplier. The picture uses approximate coordinates; the included interval certificate uses exact fractions.</figcaption></figure>
+<div class="grid">
+<section class="card"><h3>Exact certificate</h3><p>Image inclusions, a contraction bound, disjoint cycle intervals, nonzero root residuals, and the full 28-step capture enclosure.</p><a href="03_arithmetic_audit/cycle_certificate.py">Certificate program</a> · <a href="03_arithmetic_audit/cycle_certificate.json">Exact certificate data</a></section>
+<section class="card"><h3>The same orbit at a finite prime</h3><p>The rational critical orbit also has 5-adic valuation −1 after every positive iterate. Complex attraction and sphere trapping coexist. This is a control for a proposed arithmetic contradiction.</p><a href="PROOF.md">Read the written argument</a></section>
+</div>
+<h2>Heights behind the picture</h2>
+<p>Nine exact rational-height controls include eight positive-height certificates and one fixed-seed zero-height control. Bézout identities give explicit error bounds. Local homogeneous Green values depend on the chosen lift; a global scalar change cancels by the product formula.</p>
+<figure><img src="03_arithmetic_audit/stage03_heights.png" alt="Global rational orbit height approximants and exact local growth coefficients for two homogeneous lifts"><figcaption>The plotted logarithms are approximate. Rational orbit arithmetic, certificate identities, and positivity comparisons are exact.</figcaption></figure>
+<div class="grid">
+<section class="card"><h3>Stage 03 report and audits</h3><p>The latest account of the seed collision, number-field factorization, parameter transformations, classifier failures, p-adic interpretation, and the remaining proof gap.</p><a href="03_arithmetic_audit/README.md">Full report</a> · <a href="03_arithmetic_audit/STAGE01_AUDIT.md">Stage 01 audit</a> · <a href="03_arithmetic_audit/STAGE02_AUDIT.md">Stage 02 audit</a></section>
+<section class="card"><h3>All formulas and functions</h3><p>The idea atlas records developed and proposed routes. The formula catalog gives assumptions and status. The code index locates the included named Python and JavaScript functions.</p><a href="docs/FORMULA_CATALOG.md">Formula catalog</a> · <a href="docs/FUNCTION_INDEX.md">Code function index</a></section>
+</div>
+<h2>The original explorers</h2>
+<p class="small">These files are included unchanged. Their labels for Mandelbrot copies, chaotic orbits, attraction, and p-adic fractals can overstate what their calculations establish. Read the audits above alongside them.</p>
+<div class="grid">
+<section class="card"><h3>Stages 00–01 · historical visual lab</h3><p>Exponential flowers, beta-polynomial staircases, complex Newton-basin images, and a schematic orbifold picture.</p><a href="00_02_originals/stage_01_beal_precursor_berkovich_explorer.html">Open original explorer</a></section>
+<section class="card"><h3>Stage 02 · historical parameter-plane lab</h3><p>Parameter and state planes, real-ray sweeps, proposed lifts, approximate cycle multipliers, and the original control suite.</p><a href="00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html">Open original explorer</a></section>
+</div>
+<figure><img src="03_arithmetic_audit/stage03_flowers.png" alt="Complex Newton basins for quadratic and cubic pure-power models, with exponential flowers from two arithmetic controls"><figcaption>These are complex-plane images. They do not render a p-adic Berkovich Julia set. Flower nonclosure alone does not distinguish all common-divisor solutions.</figcaption></figure>
+<h2>Reproduce from the Office root</h2>
+<code class="command">python3 results/beal-flowers/run_collection.py</code>
+<p>Python 3.11+ runs the exact certificates. The runner verifies hashes, then uses a temporary copy so archived source and results remain unchanged. Optional numerical and plotting dependencies are recorded in the Stage 03 requirements file.</p>
+<footer>Complete Beal collection · 2026-11-29. Original intuition and source journey preserved; later corrections retained. Black Swan and Fleurdelys provide the lineage. Fang &amp; Fox Lemma Office is the destination.</footer>
+</main>
+</body>
+</html>

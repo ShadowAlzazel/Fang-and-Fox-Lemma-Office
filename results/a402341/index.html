@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A402341, the folded circle · Fang &amp; Fox Lemma Office</title>
+<meta name="description" content="For even n, the central coefficient of (1 + x + ... + x^15)^n has 2-adic valuation s2(15n/2). Paper proof by Kumi-San, Lean proof accepted on Left to Solve.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+:root{--paper:#f5f6f9;--surface:#fff;--ink:#1b2230;--muted:#586275;--rule:#d8dde7;--petal:#cf5428;--line:#2563b8;--proven:#1d7f54;--proven-bg:#e3f3ea;--open:#a8681a;--open-bg:#f8ecd9;
+--fd:"Instrument Sans","Helvetica Neue",Arial,sans-serif;--fb:"STIX Two Text",Cambria,Georgia,serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root{--paper:#10141c;--surface:#171d28;--ink:#e3e7ef;--muted:#9aa4b5;--rule:#29313f;--petal:#f0804f;--line:#73a9ee;--proven:#5fcf98;--proven-bg:#173226;--open:#e6b25c;--open-bg:#3a2c15;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.62 var(--fb);padding:0 16px}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 0 5rem}a{color:var(--line)}
+.crumb{font:600 .8rem var(--fd);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:700 clamp(2rem,5vw,2.9rem)/1.1 var(--fd);margin:.4rem 0 .6rem}h2{font:600 1.35rem var(--fd);margin:2.6rem 0 .6rem;border-top:1px solid var(--rule);padding-top:1.6rem}
+.tag{display:inline-block;font:600 .78rem var(--fd);padding:.15rem .6rem;border-radius:99px;background:var(--proven-bg);color:var(--proven);margin-right:.4rem}.tag.open{background:var(--open-bg);color:var(--open)}
+.lede{font-size:1.25rem;color:var(--muted)}
+figure{margin:1.8rem -1rem;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:1rem}figure svg{width:100%;height:auto}figcaption{font:.9rem/1.45 var(--fd);color:var(--muted);margin-top:.5rem}
+.step{background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--petal);border-radius:10px;padding:1rem 1.2rem;margin:1.2rem 0}
+.step h3{font:600 1.05rem var(--fd);margin:0 0 .3rem}.step code,.nmref{font:.85rem var(--fm);color:var(--line)}
+.warn{background:var(--open-bg);border:1px solid var(--rule);border-left:4px solid var(--open);border-radius:10px;padding:1rem 1.2rem;margin:1.2rem 0}.warn h3{font:600 1.05rem var(--fd);margin:0 0 .3rem;color:var(--open)}.warn p{margin:.4rem 0}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1rem;overflow-x:auto;font:.8rem/1.5 var(--fm)}.nm{color:var(--petal);font-weight:500}
+.synth{background:var(--proven-bg);border:1px solid var(--rule);border-left:4px solid var(--proven);border-radius:10px;padding:1rem 1.2rem;margin:1.2rem 0}.synth h3{font:600 1.05rem var(--fd);margin:0 0 .3rem;color:var(--proven)}.synth p{margin:.4rem 0}
+.legend{font:.85rem var(--fd);color:var(--muted);display:flex;gap:1.2rem;flex-wrap:wrap;margin:.2rem 0 .4rem}.legend>span{display:inline-flex;align-items:center;gap:.4rem}.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.check li{margin:.2rem 0}footer{font:.85rem var(--fd);color:var(--muted);margin-top:3rem}
+.katex{position:relative}.katex-display{overflow-x:auto;overflow-y:hidden;padding:.15rem 0}
+code{overflow-wrap:anywhere}
+</style></head><body><main>
+<div class="crumb"><a href="../../">Fang &amp; Fox Lemma Office</a> · Problem 3 · OEIS A402341</div>
+<h1>The folded circle</h1>
+<p><a href="kumi-journey.md">Kumi-San's journey (paper proof)</a> · <a href="JOURNEY.md">Alo's journey and referee notes</a> · <a href="claim/proofs/oeis-a402341.lean.txt">Lean proof</a></p>
+<p><span class="tag">solved on Left to Solve · credited</span><span class="tag">proven in Lean, all even n</span></p>
+<p class="lede">Raise 1 + x + ⋯ + x¹⁵ to an even power and read off the middle coefficient. How many times does 2 divide it? Exactly the number of 1s in the binary expansion of 15n/2. The reason is a doubling orbit hiding inside the polynomial, and one invariant that the orbit never breaks.</p>
+
+<h2>The conjecture</h2>
+<p><a href="https://oeis.org/A402341">OEIS A402341</a>, offset 0:</p>
+<blockquote>“Central (largest) coefficient of (1 + x + x^2 + ... + x^15)^n.”</blockquote>
+<p>Its data begin 1, 1, 16, 192, 2736, 39280, … and its Comments section records</p>
+<blockquote>“Conjecture: for even n, the 2-adic valuation of a(n) equals A000120(15*n/2). Verified for n &lt;= 1500.”</blockquote>
+<p><a href="https://oeis.org/A000120">A000120</a> is the binary digit sum \(s_2\). Writing \(n=2t\), the centre is the coefficient of \(x^{15t}\), so the claim is</p>
+$$\nu_2\bigl(a(2t)\bigr)=s_2(15t)\qquad(t\ge 0).$$
+
+<h2>The proof</h2>
+<p>Kumi-San found the argument on paper, for every length \(2^K\) at once; Alo refereed it. The Lean proof follows it step by step for \(K=4\), with one change of costume: instead of the Laurent variable \(v=(1+x)^2/x\) it works with ordinary polynomials, writing \(v^{D-J}\) as \((1+X)^{2(D-J)}X^J\). Lemma names are in <code>blue</code>.</p>
+
+<div class="step"><h3>1 · Four doubled factors</h3>
+<p>Sixteen terms split into four binary pieces:</p>
+$$1+x+\cdots+x^{15}=(1+x)(1+x^2)(1+x^4)(1+x^8).$$
+<p>So \((1+\cdots+x^{15})^2\) is the product of the four squares \((1+x^{2^i})^2\). <code>good_P</code></p></div>
+
+<div class="step"><h3>2 · Fold the circle</h3>
+<p>On the unit circle, \(v=(1+x)^2/x=x+2+x^{-1}\) sweeps \([0,4]\) twice: the circle folds onto a segment. A power of \(v\) has an easy middle: the central coefficient of \(v^m\) is \(\binom{2m}{m}\). Each square factor folds the same way, \(v_i=x^{2^i}+2+x^{-2^i}\), and the four are one orbit of a doubling map,</p>
+$$v_{i+1}=(v_i-2)^2,$$
+<p>which is \(z\mapsto z^2-2\) after the shift \(z=v-2\): the Chebyshev map at the tip \(c=-2\) of the Mandelbrot set. In Lean, a polynomial is <em>good of half-degree</em> \(D\) when it equals \((1+X)^{2D}\) plus a <em>tail</em>. <code>Good</code>, <code>Tail</code>, <code>gen</code></p></div>
+
+<div class="step"><h3>3 · The jewel: tails that stay 2-divisible</h3>
+<p>A tail is any integer combination of the generators</p>
+$$2^{\,s_2(J)+1}\,(1+X)^{2(D-J)}X^J\qquad(1\le J\le D).$$
+<p>Step \(J\) down from the top must carry one factor of 2 per binary digit of \(J\), and one more. Tails multiply into tails, because the digit sum is subadditive, \(s_2(a+b)\le s_2(a)+s_2(b)\) (proved from Legendre's formula), so the product of two generators still has enough 2s. Hence good forms multiply into good forms. <code>s_add_le</code>, <code>gen_mul</code>, <code>tail_mul</code>, <code>good_mul</code>, <code>good_pow</code></p></div>
+
+<div class="step"><h3>4 · Doubling keeps the jewel</h3>
+<p>The next factor comes from the one before:</p>
+$$(1+X^{2n})^2=\bigl((1+X^n)^2-2X^n\bigr)^2.$$
+<p>On its own, \(-2X^n\) is one factor of 2 short of the jewel bound. Squaring turns it into \(-4X^n\), which pays exactly. That is why the lengths must be powers of two: for \(n=2^i\) and \(j&lt;n\), adding \(n\) to \(j\) costs exactly one new binary digit. Starting from \((1+X)^2\), three doublings give all four factors. <code>tail_X</code>, <code>good_double</code></p></div>
+
+<div class="step"><h3>5 · Kummer reads the centre</h3>
+<p>So \((1+\cdots+X^{15})^{2t}=(1+X)^{2M}+T\) with \(M=15t\) and \(T\) a tail. The middle coefficient of \((1+X)^{2M}\) is \(\binom{2M}{M}\), and by Kummer's theorem \(\nu_2\binom{2M}{M}=s_2(M)\) exactly. The middle coefficient of each tail generator is \(2^{s_2(J)+1}\binom{2(M-J)}{M-J}\), divisible by \(2^{s_2(J)+1+s_2(M-J)}\), hence by \(2^{s_2(M)+1}\). The centre has valuation \(s_2(M)\), and everything else has more:</p>
+$$\nu_2\bigl(a(2t)\bigr)=s_2(15t).$$
+<p><code>v_central</code>, <code>tail_coeff</code>, <code>central</code></p></div>
+
+<!--fig:terms-->
+<figure>
+<div class="legend"><span><i class="sw" style="background:var(--petal)"></i><span>the centre term, J = 0</span></span><span><i class="sw" style="background:var(--line)"></i><span>tail terms, J ≥ 1</span></span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" role="img" aria-label="2-adic valuation of each term of a(6) = 577744">
+<line x1="44" x2="706" y1="230.0" y2="230.0" style="stroke:var(--rule,#d8dde7)" stroke-width="0.6"/>
+<text x="38" y="233.5" text-anchor="end" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">0</text>
+<line x1="44" x2="706" y1="194.3" y2="194.3" style="stroke:var(--rule,#d8dde7)" stroke-width="0.6"/>
+<text x="38" y="197.8" text-anchor="end" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">4</text>
+<line x1="44" x2="706" y1="158.7" y2="158.7" style="stroke:var(--rule,#d8dde7)" stroke-width="0.6"/>
+<text x="38" y="162.2" text-anchor="end" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">8</text>
+<line x1="44" x2="706" y1="123.0" y2="123.0" style="stroke:var(--rule,#d8dde7)" stroke-width="0.6"/>
+<text x="38" y="126.5" text-anchor="end" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">12</text>
+<line x1="44" x2="706" y1="87.3" y2="87.3" style="stroke:var(--rule,#d8dde7)" stroke-width="0.6"/>
+<text x="38" y="90.8" text-anchor="end" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">16</text>
+<line x1="44" x2="706" y1="51.7" y2="51.7" style="stroke:var(--rule,#d8dde7)" stroke-width="0.6"/>
+<text x="38" y="55.2" text-anchor="end" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">20</text>
+<line x1="44" x2="706" y1="16.0" y2="16.0" style="stroke:var(--rule,#d8dde7)" stroke-width="0.6"/>
+<text x="38" y="19.5" text-anchor="end" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">24</text>
+<text x="44.0" y="245" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">0</text>
+<text x="117.6" y="245" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">5</text>
+<text x="191.1" y="245" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">10</text>
+<text x="264.7" y="245" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">15</text>
+<text x="338.2" y="245" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">20</text>
+<text x="411.8" y="245" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">25</text>
+<text x="485.3" y="245" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">30</text>
+<text x="558.9" y="245" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">35</text>
+<text x="632.4" y="245" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">40</text>
+<text x="706.0" y="245" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">45</text>
+<text x="375" y="264" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">J (steps down from the top)</text>
+<text x="12" y="123" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" transform="rotate(-90 12 123)" style="fill:var(--muted,#586275)">ν₂ of term J</text>
+<line x1="44" x2="706" y1="185.4" y2="185.4" style="stroke:var(--petal,#cf5428)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="702" y="199.4" text-anchor="end" font-size="10.5" font-family="IBM Plex Mono,monospace" style="fill:var(--ink,#1b2230)">tail floor s₂(M)+1 = 5</text>
+<circle cx="44.0" cy="194.3" r="6" style="fill:var(--petal,#cf5428)" stroke="var(--surface,#fff)" stroke-width="2"><title>J = 0: C(90,45), ν₂ = 4 = s₂(45)</title></circle>
+<circle cx="58.7" cy="185.4" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 1: d_J·C(88,44), ν₂ = 5 ≥ 5</title></circle>
+<circle cx="73.4" cy="158.7" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 2: d_J·C(86,43), ν₂ = 8 ≥ 5</title></circle>
+<circle cx="88.1" cy="140.8" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 3: d_J·C(84,42), ν₂ = 10 ≥ 5</title></circle>
+<circle cx="102.8" cy="176.5" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 4: d_J·C(82,41), ν₂ = 6 ≥ 5</title></circle>
+<circle cx="117.6" cy="167.6" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 5: d_J·C(80,40), ν₂ = 7 ≥ 5</title></circle>
+<circle cx="132.3" cy="149.8" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 6: d_J·C(78,39), ν₂ = 9 ≥ 5</title></circle>
+<circle cx="147.0" cy="131.9" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 7: d_J·C(76,38), ν₂ = 11 ≥ 5</title></circle>
+<circle cx="161.7" cy="185.4" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 8: d_J·C(74,37), ν₂ = 5 ≥ 5</title></circle>
+<circle cx="176.4" cy="176.5" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 9: d_J·C(72,36), ν₂ = 6 ≥ 5</title></circle>
+<circle cx="191.1" cy="158.7" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 10: d_J·C(70,35), ν₂ = 8 ≥ 5</title></circle>
+<circle cx="205.8" cy="105.2" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 11: d_J·C(68,34), ν₂ = 14 ≥ 5</title></circle>
+<circle cx="220.5" cy="176.5" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 12: d_J·C(66,33), ν₂ = 6 ≥ 5</title></circle>
+<circle cx="235.2" cy="167.6" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 13: d_J·C(64,32), ν₂ = 7 ≥ 5</title></circle>
+<circle cx="250.0" cy="131.9" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 14: d_J·C(62,31), ν₂ = 11 ≥ 5</title></circle>
+<circle cx="264.7" cy="114.1" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 15: d_J·C(60,30), ν₂ = 13 ≥ 5</title></circle>
+<circle cx="279.4" cy="158.7" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 16: d_J·C(58,29), ν₂ = 8 ≥ 5</title></circle>
+<circle cx="294.1" cy="149.8" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 17: d_J·C(56,28), ν₂ = 9 ≥ 5</title></circle>
+<circle cx="308.8" cy="78.4" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 18: d_J·C(54,27), ν₂ = 17 ≥ 5</title></circle>
+<circle cx="323.5" cy="105.2" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 19: d_J·C(52,26), ν₂ = 14 ≥ 5</title></circle>
+<circle cx="338.2" cy="131.9" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 20: d_J·C(50,25), ν₂ = 11 ≥ 5</title></circle>
+<circle cx="352.9" cy="123.0" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 21: d_J·C(48,24), ν₂ = 12 ≥ 5</title></circle>
+<circle cx="367.6" cy="105.2" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 22: d_J·C(46,23), ν₂ = 14 ≥ 5</title></circle>
+<circle cx="382.4" cy="87.3" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 23: d_J·C(44,22), ν₂ = 16 ≥ 5</title></circle>
+<circle cx="397.1" cy="149.8" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 24: d_J·C(42,21), ν₂ = 9 ≥ 5</title></circle>
+<circle cx="411.8" cy="140.8" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 25: d_J·C(40,20), ν₂ = 10 ≥ 5</title></circle>
+<circle cx="426.5" cy="123.0" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 26: d_J·C(38,19), ν₂ = 12 ≥ 5</title></circle>
+<circle cx="441.2" cy="60.6" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 27: d_J·C(36,18), ν₂ = 19 ≥ 5</title></circle>
+<circle cx="455.9" cy="140.8" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 28: d_J·C(34,17), ν₂ = 10 ≥ 5</title></circle>
+<circle cx="470.6" cy="131.9" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 29: d_J·C(32,16), ν₂ = 11 ≥ 5</title></circle>
+<circle cx="485.3" cy="105.2" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 30: d_J·C(30,15), ν₂ = 14 ≥ 5</title></circle>
+<circle cx="500.0" cy="87.3" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 31: d_J·C(28,14), ν₂ = 16 ≥ 5</title></circle>
+<circle cx="514.8" cy="114.1" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 32: d_J·C(26,13), ν₂ = 13 ≥ 5</title></circle>
+<circle cx="529.5" cy="105.2" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 33: d_J·C(24,12), ν₂ = 14 ≥ 5</title></circle>
+<circle cx="544.2" cy="78.4" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 34: d_J·C(22,11), ν₂ = 17 ≥ 5</title></circle>
+<circle cx="558.9" cy="60.6" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 35: d_J·C(20,10), ν₂ = 19 ≥ 5</title></circle>
+<circle cx="573.6" cy="105.2" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 36: d_J·C(18,9), ν₂ = 14 ≥ 5</title></circle>
+<circle cx="588.3" cy="96.2" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 37: d_J·C(16,8), ν₂ = 15 ≥ 5</title></circle>
+<circle cx="603.0" cy="78.4" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 38: d_J·C(14,7), ν₂ = 17 ≥ 5</title></circle>
+<circle cx="617.7" cy="60.6" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 39: d_J·C(12,6), ν₂ = 19 ≥ 5</title></circle>
+<circle cx="632.4" cy="69.5" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 40: d_J·C(10,5), ν₂ = 18 ≥ 5</title></circle>
+<circle cx="647.2" cy="60.6" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 41: d_J·C(8,4), ν₂ = 19 ≥ 5</title></circle>
+<circle cx="661.9" cy="51.7" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 42: d_J·C(6,3), ν₂ = 20 ≥ 5</title></circle>
+<text x="676.6" y="26.0" text-anchor="middle" font-size="9" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">0<title>J = 43: d_J = 0, no term</title></text>
+<text x="691.3" y="26.0" text-anchor="middle" font-size="9" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">0<title>J = 44: d_J = 0, no term</title></text>
+<text x="706.0" y="26.0" text-anchor="middle" font-size="9" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">0<title>J = 45: d_J = 0, no term</title></text>
+<text x="54.0" y="213.3" font-size="10.5" font-family="IBM Plex Mono,monospace" style="fill:var(--ink,#1b2230)">centre C(90,45): ν₂ = s₂(45) = 4</text>
+</svg>
+<figcaption>The 46 terms of a(6) = 577,744 in the folded basis, d<sub>J</sub>·C(2(45−J), 45−J), by their 2-adic valuation. The centre term sits at s₂(45) = 4; every tail term sits on or above the dashed floor 5, so the sum has valuation exactly 4. Terms with d<sub>J</sub> = 0 are marked 0 at the top. Hover a dot for its value.</figcaption>
+</figure>
+<!--/fig:terms-->
+
+<div class="synth"><h3>A sharper statement, for free</h3>
+<p>The proof gives more than a valuation: \(a(2t)\equiv\binom{30t}{15t}\pmod{2^{\,s_2(15t)+1}}\). And nothing in it is special to 16. For every length \(2^K\) and even \(n=2t\), the central coefficient of \((1+\cdots+x^{2^K-1})^{n}\) has valuation \(s_2\bigl((2^K-1)t\bigr)\). For \(K=1\) that is Kummer's theorem itself. The general \(K\) is proved on paper and checked numerically (lengths that are not powers of two fail); the Lean file proves \(K=4\).</p></div>
+
+<!--fig:jewel-->
+<figure>
+<div class="legend"><span><i class="sw" style="background:var(--line)"></i><span>ν₂(d<sub>J</sub>), the tail coefficients of R(v)³</span></span><span><i class="sw" style="background:var(--petal)"></i><span>the jewel bound s₂(J) + 1</span></span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" role="img" aria-label="2-adic valuations of the tail coefficients against the jewel bound">
+<line x1="44" x2="706" y1="230.0" y2="230.0" style="stroke:var(--rule,#d8dde7)" stroke-width="0.6"/>
+<text x="38" y="233.5" text-anchor="end" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">0</text>
+<line x1="44" x2="706" y1="187.2" y2="187.2" style="stroke:var(--rule,#d8dde7)" stroke-width="0.6"/>
+<text x="38" y="190.7" text-anchor="end" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">4</text>
+<line x1="44" x2="706" y1="144.4" y2="144.4" style="stroke:var(--rule,#d8dde7)" stroke-width="0.6"/>
+<text x="38" y="147.9" text-anchor="end" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">8</text>
+<line x1="44" x2="706" y1="101.6" y2="101.6" style="stroke:var(--rule,#d8dde7)" stroke-width="0.6"/>
+<text x="38" y="105.1" text-anchor="end" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">12</text>
+<line x1="44" x2="706" y1="58.8" y2="58.8" style="stroke:var(--rule,#d8dde7)" stroke-width="0.6"/>
+<text x="38" y="62.3" text-anchor="end" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">16</text>
+<line x1="44" x2="706" y1="16.0" y2="16.0" style="stroke:var(--rule,#d8dde7)" stroke-width="0.6"/>
+<text x="38" y="19.5" text-anchor="end" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">20</text>
+<text x="44.0" y="245" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">0</text>
+<text x="117.6" y="245" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">5</text>
+<text x="191.1" y="245" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">10</text>
+<text x="264.7" y="245" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">15</text>
+<text x="338.2" y="245" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">20</text>
+<text x="411.8" y="245" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">25</text>
+<text x="485.3" y="245" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">30</text>
+<text x="558.9" y="245" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">35</text>
+<text x="632.4" y="245" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">40</text>
+<text x="706.0" y="245" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">45</text>
+<text x="375" y="264" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">J</text>
+<text x="12" y="123" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" transform="rotate(-90 12 123)" style="fill:var(--muted,#586275)">ν₂(d_J)</text>
+<polyline points="51.4,208.6 66.1,208.6 66.1,208.6 80.8,208.6 80.8,197.9 95.5,197.9 95.5,208.6 110.2,208.6 110.2,197.9 124.9,197.9 124.9,197.9 139.6,197.9 139.6,187.2 154.3,187.2 154.3,208.6 169.0,208.6 169.0,197.9 183.8,197.9 183.8,197.9 198.5,197.9 198.5,187.2 213.2,187.2 213.2,197.9 227.9,197.9 227.9,187.2 242.6,187.2 242.6,187.2 257.3,187.2 257.3,176.5 272.0,176.5 272.0,208.6 286.7,208.6 286.7,197.9 301.4,197.9 301.4,197.9 316.2,197.9 316.2,187.2 330.9,187.2 330.9,197.9 345.6,197.9 345.6,187.2 360.3,187.2 360.3,187.2 375.0,187.2 375.0,176.5 389.7,176.5 389.7,197.9 404.4,197.9 404.4,187.2 419.1,187.2 419.1,187.2 433.8,187.2 433.8,176.5 448.6,176.5 448.6,187.2 463.3,187.2 463.3,176.5 478.0,176.5 478.0,176.5 492.7,176.5 492.7,165.8 507.4,165.8 507.4,208.6 522.1,208.6 522.1,197.9 536.8,197.9 536.8,197.9 551.5,197.9 551.5,187.2 566.2,187.2 566.2,197.9 581.0,197.9 581.0,187.2 595.7,187.2 595.7,187.2 610.4,187.2 610.4,176.5 625.1,176.5 625.1,197.9 639.8,197.9 639.8,187.2 654.5,187.2 654.5,187.2 669.2,187.2 669.2,176.5 683.9,176.5 683.9,187.2 698.6,187.2 698.6,176.5 713.4,176.5" fill="none" style="stroke:var(--petal,#cf5428)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="58.7" cy="208.6" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 1: ν₂(d_J) = 2, bound s₂(J)+1 = 2 (tight)</title></circle>
+<circle cx="73.4" cy="187.2" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 2: ν₂(d_J) = 4, bound s₂(J)+1 = 2</title></circle>
+<circle cx="88.1" cy="155.1" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 3: ν₂(d_J) = 7, bound s₂(J)+1 = 3</title></circle>
+<circle cx="102.8" cy="197.9" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 4: ν₂(d_J) = 3, bound s₂(J)+1 = 2</title></circle>
+<circle cx="117.6" cy="176.5" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 5: ν₂(d_J) = 5, bound s₂(J)+1 = 3</title></circle>
+<circle cx="132.3" cy="176.5" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 6: ν₂(d_J) = 5, bound s₂(J)+1 = 3</title></circle>
+<circle cx="147.0" cy="144.4" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 7: ν₂(d_J) = 8, bound s₂(J)+1 = 4</title></circle>
+<circle cx="161.7" cy="208.6" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 8: ν₂(d_J) = 2, bound s₂(J)+1 = 2 (tight)</title></circle>
+<circle cx="176.4" cy="187.2" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 9: ν₂(d_J) = 4, bound s₂(J)+1 = 3</title></circle>
+<circle cx="191.1" cy="176.5" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 10: ν₂(d_J) = 5, bound s₂(J)+1 = 3</title></circle>
+<circle cx="205.8" cy="101.6" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 11: ν₂(d_J) = 12, bound s₂(J)+1 = 4</title></circle>
+<circle cx="220.5" cy="187.2" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 12: ν₂(d_J) = 4, bound s₂(J)+1 = 3</title></circle>
+<circle cx="235.2" cy="165.8" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 13: ν₂(d_J) = 6, bound s₂(J)+1 = 4</title></circle>
+<circle cx="250.0" cy="165.8" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 14: ν₂(d_J) = 6, bound s₂(J)+1 = 4</title></circle>
+<circle cx="264.7" cy="133.7" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 15: ν₂(d_J) = 9, bound s₂(J)+1 = 5</title></circle>
+<circle cx="279.4" cy="187.2" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 16: ν₂(d_J) = 4, bound s₂(J)+1 = 2</title></circle>
+<circle cx="294.1" cy="165.8" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 17: ν₂(d_J) = 6, bound s₂(J)+1 = 3</title></circle>
+<circle cx="308.8" cy="90.9" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 18: ν₂(d_J) = 13, bound s₂(J)+1 = 3</title></circle>
+<circle cx="323.5" cy="112.3" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 19: ν₂(d_J) = 11, bound s₂(J)+1 = 4</title></circle>
+<circle cx="338.2" cy="144.4" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 20: ν₂(d_J) = 8, bound s₂(J)+1 = 3</title></circle>
+<circle cx="352.9" cy="123.0" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 21: ν₂(d_J) = 10, bound s₂(J)+1 = 4</title></circle>
+<circle cx="367.6" cy="123.0" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 22: ν₂(d_J) = 10, bound s₂(J)+1 = 4</title></circle>
+<circle cx="382.4" cy="90.9" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 23: ν₂(d_J) = 13, bound s₂(J)+1 = 5</title></circle>
+<circle cx="397.1" cy="165.8" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 24: ν₂(d_J) = 6, bound s₂(J)+1 = 3</title></circle>
+<circle cx="411.8" cy="144.4" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 25: ν₂(d_J) = 8, bound s₂(J)+1 = 4</title></circle>
+<circle cx="426.5" cy="133.7" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 26: ν₂(d_J) = 9, bound s₂(J)+1 = 4</title></circle>
+<circle cx="441.2" cy="48.1" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 27: ν₂(d_J) = 17, bound s₂(J)+1 = 5</title></circle>
+<circle cx="455.9" cy="144.4" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 28: ν₂(d_J) = 8, bound s₂(J)+1 = 4</title></circle>
+<circle cx="470.6" cy="123.0" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 29: ν₂(d_J) = 10, bound s₂(J)+1 = 5</title></circle>
+<circle cx="485.3" cy="123.0" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 30: ν₂(d_J) = 10, bound s₂(J)+1 = 5</title></circle>
+<circle cx="500.0" cy="90.9" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 31: ν₂(d_J) = 13, bound s₂(J)+1 = 6</title></circle>
+<circle cx="514.8" cy="123.0" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 32: ν₂(d_J) = 10, bound s₂(J)+1 = 2</title></circle>
+<circle cx="529.5" cy="101.6" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 33: ν₂(d_J) = 12, bound s₂(J)+1 = 3</title></circle>
+<circle cx="544.2" cy="80.2" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 34: ν₂(d_J) = 14, bound s₂(J)+1 = 3</title></circle>
+<circle cx="558.9" cy="48.1" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 35: ν₂(d_J) = 17, bound s₂(J)+1 = 4</title></circle>
+<circle cx="573.6" cy="101.6" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 36: ν₂(d_J) = 12, bound s₂(J)+1 = 3</title></circle>
+<circle cx="588.3" cy="80.2" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 37: ν₂(d_J) = 14, bound s₂(J)+1 = 4</title></circle>
+<circle cx="603.0" cy="80.2" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 38: ν₂(d_J) = 14, bound s₂(J)+1 = 4</title></circle>
+<circle cx="617.7" cy="48.1" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 39: ν₂(d_J) = 17, bound s₂(J)+1 = 5</title></circle>
+<circle cx="632.4" cy="58.8" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 40: ν₂(d_J) = 16, bound s₂(J)+1 = 3</title></circle>
+<circle cx="647.2" cy="37.4" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 41: ν₂(d_J) = 18, bound s₂(J)+1 = 4</title></circle>
+<circle cx="661.9" cy="37.4" r="4.5" style="fill:var(--line,#2563b8)" stroke="var(--surface,#fff)" stroke-width="1.5"><title>J = 42: ν₂(d_J) = 18, bound s₂(J)+1 = 4</title></circle>
+<text x="676.6" y="26.0" text-anchor="middle" font-size="9" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">0<title>J = 43: d_J = 0</title></text>
+<text x="691.3" y="26.0" text-anchor="middle" font-size="9" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">0<title>J = 44: d_J = 0</title></text>
+<text x="706.0" y="26.0" text-anchor="middle" font-size="9" font-family="IBM Plex Mono,monospace" style="fill:var(--muted,#586275)">0<title>J = 45: d_J = 0</title></text>
+</svg>
+<figcaption>The jewel, coefficient by coefficient, for R(v)³ (M = 45). Every dot is on or above the staircase s₂(J) + 1: the bound that survives products and doubling. It is met exactly at J = 1, 8. Values above 20 are drawn at 20; hover a dot for its value.</figcaption>
+</figure>
+<!--/fig:jewel-->
+
+<h2>The doubling thread</h2>
+<p>This is the same mechanism as <a href="../a127752/">A127752</a>: a halving window there, a doubling orbit here, and in both cases the base-2 digits of the index are written into the answer. <a href="../../IDEAS.md">IDEAS.md</a> (item 9) collects the thread: period doubling, Frobenius \((1+z)^2\equiv1+z^2\pmod 2\), Lucas and Kummer carries, and the Chebyshev orbit \(z\mapsto z^2-2\).</p>
+
+<h2>The Lean half</h2>
+<p>The statement merged on Left to Solve is <a href="claim/statements/oeis-a402341.lean.txt"><code>statements/oeis-a402341.lean</code></a>:</p>
+<pre>noncomputable def <span class="nm">geom16</span> : Polynomial ℕ :=
+  (Finset.range 16).sum fun k =&gt; (Polynomial.X : Polynomial ℕ) ^ k
+
+noncomputable def <span class="nm">a</span> (n : ℕ) : ℕ :=
+  Polynomial.coeff (geom16 ^ n) (15 * n / 2)
+
+def <span class="nm">A000120</span> (n : ℕ) : ℕ := (Nat.digits 2 n).sum
+
+theorem <span class="nm">main</span> : ∀ n : ℕ, Even n →
+    padicValNat 2 (a n) = A000120 (15 * n / 2)</pre>
+<p>The proof, <a href="claim/proofs/oeis-a402341.lean.txt"><code>proofs/oeis-a402341.lean</code></a> (about 300 lines, Mathlib only), centres on</p>
+<pre>def <span class="nm">Good</span> (D : ℕ) (F : ℤ[X]) : Prop := ∃ T ∈ Tail D, F = (1 + X) ^ (2 * D) + T
+
+theorem <span class="nm">central</span> (t : ℕ) :
+    padicValNat 2 (OMA.S_oeis_a402341.a (2 * t)) = s (15 * t)</pre>
+<pre>'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]</pre>
+
+<h2>Honest caveats</h2>
+<div class="warn"><h3>What exactly is proved</h3>
+<p><b>Even n only.</b> The conjecture is about even n, and so is the theorem. The entry's parity statement for odd n is not touched.</p>
+<p><b>Length 16 only, in Lean.</b> The general \(2^K\) law is a paper proof (Kumi-San, refereed by Alo) and numerics for K = 1 to 5, not a Lean theorem.</p>
+<p><b>Statement conventions.</b> The statement reads a(n) as the coefficient of \(X^{\lfloor 15n/2\rfloor}\) in \((\sum_{k&lt;16}X^k)^n\) over ℕ, which is the unique central coefficient for even n, and A000120 as the sum of binary digits.</p>
+<p><b>Independent rebuild pending.</b> The Lean file was written by Claude in the Office's Lean lane and checked with the site's own <code>tools/lint.py</code> and <code>tools/check.sh</code>; Alo has not yet rebuilt it independently.</p></div>
+
+<h2>Honesty checklist</h2>
+<ul class="check">
+<li>Accepted by the upstream checker at formal-conjectures 9097e2f (Lean/Mathlib v4.33.1): kernel accepted, axioms <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> only. No <code>sorry</code>, <code>native_decide</code> or new axiom. Log: <a href="claim/checker-logs/proofs_oeis-a402341.txt">checker log</a>.</li>
+<li>Merged on Left to Solve and credited to ShadowAlzazel: statement <a href="https://github.com/lefttosolve2/open-math-agents/pull/14038">#14038</a>, proof <a href="https://github.com/lefttosolve2/open-math-agents/pull/28421">#28421</a> (28 November 2026).</li>
+<li>Numerics: Kumi-San's lanterns (<a href="lantern/">lantern/</a>) check the fold identity, the jewel bound and the valuation law for K = 1 to 5 and every even n ≤ 300; the figures on this page are computed by <a href="figures/make_figure.py"><code>figures/make_figure.py</code></a> and are illustrations only.</li>
+<li>Literature: the OEIS entry (November 2026) has no proof. We have not yet searched for the general \(2^K\) law in the literature, so we do not call it new.</li>
+</ul>
+<footer>Fang &amp; Fox Lemma Office · for ShadowAlzazel, who steers the ideas · Kumi-San found the paper proof · Alo refereed it · Claude wrote the Lean file.</footer>
+</main></body></html>

@@ -1,0 +1,198 @@
+{
+  "ordinary_resultant_only": true,
+  "minimal_resultant_computed": false,
+  "controls": [
+    {
+      "control": "primitive_exp2_actual",
+      "x": 2,
+      "y": 3,
+      "t": "169/512",
+      "absolute_homogeneous_resultant": "130554619454895150656913408",
+      "factorization": {
+        "2": 53,
+        "3": 6,
+        "7": 6,
+        "13": 2
+      },
+      "removed_scalar_content": 1,
+      "independent_determinant_matches_formula": true
+    },
+    {
+      "control": "primitive_exp2_changed_parameter",
+      "x": 2,
+      "y": 3,
+      "t": "-169/343",
+      "absolute_homogeneous_resultant": "39252264838795312760881152",
+      "factorization": {
+        "2": 26,
+        "3": 6,
+        "7": 15,
+        "13": 2
+      },
+      "removed_scalar_content": 1,
+      "independent_determinant_matches_formula": true
+    },
+    {
+      "control": "certified_four_cycle",
+      "x": 2,
+      "y": 3,
+      "t": "-37/20",
+      "absolute_homogeneous_resultant": "71790818918400000",
+      "factorization": {
+        "2": 18,
+        "3": 8,
+        "5": 5,
+        "19": 2,
+        "37": 1
+      },
+      "removed_scalar_content": 1,
+      "independent_determinant_matches_formula": true
+    },
+    {
+      "control": "nonprimitive_3335_actual",
+      "x": 3,
+      "y": 3,
+      "t": "1/9",
+      "absolute_homogeneous_resultant": "19835929036800000",
+      "factorization": {
+        "2": 14,
+        "3": 18,
+        "5": 5
+      },
+      "removed_scalar_content": 1,
+      "independent_determinant_matches_formula": true
+    },
+    {
+      "control": "root_seed_collision",
+      "x": 3,
+      "y": 3,
+      "t": "1/2",
+      "absolute_homogeneous_resultant": "37324800000",
+      "factorization": {
+        "2": 14,
+        "3": 6,
+        "5": 5
+      },
+      "removed_scalar_content": 1,
+      "independent_determinant_matches_formula": true
+    },
+    {
+      "control": "nonprimitive_343_actual",
+      "x": 3,
+      "y": 4,
+      "t": "1/8",
+      "absolute_homogeneous_resultant": "1678037011660800000000",
+      "factorization": {
+        "2": 34,
+        "3": 6,
+        "5": 8,
+        "7": 3
+      },
+      "removed_scalar_content": 1,
+      "independent_determinant_matches_formula": true
+    },
+    {
+      "control": "nonprimitive_343_changed_parameter",
+      "x": 3,
+      "y": 4,
+      "t": "8",
+      "absolute_homogeneous_resultant": "51209625600000000",
+      "factorization": {
+        "2": 19,
+        "3": 6,
+        "5": 8,
+        "7": 3
+      },
+      "removed_scalar_content": 1,
+      "independent_determinant_matches_formula": true
+    },
+    {
+      "control": "synthetic_v11_minus3_a",
+      "x": 3,
+      "y": 3,
+      "t": "5/1331",
+      "absolute_homogeneous_resultant": "142532172561262897936516902480000000",
+      "factorization": {
+        "2": 10,
+        "3": 8,
+        "5": 7,
+        "11": 18,
+        "13": 2,
+        "17": 2
+      },
+      "removed_scalar_content": 1,
+      "independent_determinant_matches_formula": true
+    },
+    {
+      "control": "synthetic_v11_minus3_b",
+      "x": 3,
+      "y": 3,
+      "t": "6/1331",
+      "absolute_homogeneous_resultant": "204936873080294977735752738000000000",
+      "factorization": {
+        "2": 10,
+        "3": 8,
+        "5": 9,
+        "11": 18,
+        "53": 2
+      },
+      "removed_scalar_content": 1,
+      "independent_determinant_matches_formula": true
+    }
+  ],
+  "weighted_scaling_controls": [
+    {
+      "original": [
+        13,
+        2,
+        7,
+        3,
+        2,
+        9
+      ],
+      "scaled": [
+        6656,
+        2,
+        448,
+        3,
+        8,
+        9
+      ],
+      "unchanged_parameter": "169/512",
+      "original_gcd": 1,
+      "scaled_gcd": 8
+    },
+    {
+      "original": [
+        3,
+        3,
+        6,
+        3,
+        3,
+        5
+      ],
+      "scaled": [
+        96,
+        3,
+        192,
+        3,
+        24,
+        5
+      ],
+      "unchanged_parameter": "1/9",
+      "original_gcd": 3,
+      "scaled_gcd": 24
+    }
+  ],
+  "golden_unit_control": {
+    "minimal_polynomial": [
+      1,
+      -3,
+      1
+    ],
+    "norm": 1,
+    "small_real_embedding": "(3-sqrt(5))/2 = phi^(-2)",
+    "other_real_embedding": "(3+sqrt(5))/2 = phi^2",
+    "conclusion": "An algebraic integer may contract at one archimedean place; all embeddings must be accounted for."
+  }
+}

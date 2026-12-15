@@ -1,0 +1,406 @@
+{
+  "controls": [
+    {
+      "t": "1331/51984",
+      "reduced_powered_terms": [
+        1331,
+        50653,
+        51984
+      ],
+      "status": "EXACT_DIVISOR_FIBER",
+      "terms": {
+        "a": {
+          "maximal_exponent": 3,
+          "unit_all_exponents_at_least_two": false,
+          "finite_allowed_exponents": [
+            3
+          ],
+          "unit_preview_2_through_12": null,
+          "has_an_exponent_greater_than_two": true
+        },
+        "b": {
+          "maximal_exponent": 3,
+          "unit_all_exponents_at_least_two": false,
+          "finite_allowed_exponents": [
+            3
+          ],
+          "unit_preview_2_through_12": null,
+          "has_an_exponent_greater_than_two": true
+        },
+        "c": {
+          "maximal_exponent": 2,
+          "unit_all_exponents_at_least_two": false,
+          "finite_allowed_exponents": [
+            2
+          ],
+          "unit_preview_2_through_12": null,
+          "has_an_exponent_greater_than_two": false
+        }
+      },
+      "finite_signature_list_if_no_units": [
+        [
+          3,
+          3,
+          2
+        ]
+      ],
+      "admits_any_all_exponents_greater_than_two_signature": false,
+      "all_large_exponent_lift_if_any": null,
+      "scope": "All signatures at this supplied bounded rational point; not all rational points."
+    },
+    {
+      "t": "169/512",
+      "reduced_powered_terms": [
+        169,
+        343,
+        512
+      ],
+      "status": "EXACT_DIVISOR_FIBER",
+      "terms": {
+        "a": {
+          "maximal_exponent": 2,
+          "unit_all_exponents_at_least_two": false,
+          "finite_allowed_exponents": [
+            2
+          ],
+          "unit_preview_2_through_12": null,
+          "has_an_exponent_greater_than_two": false
+        },
+        "b": {
+          "maximal_exponent": 3,
+          "unit_all_exponents_at_least_two": false,
+          "finite_allowed_exponents": [
+            3
+          ],
+          "unit_preview_2_through_12": null,
+          "has_an_exponent_greater_than_two": true
+        },
+        "c": {
+          "maximal_exponent": 9,
+          "unit_all_exponents_at_least_two": false,
+          "finite_allowed_exponents": [
+            3,
+            9
+          ],
+          "unit_preview_2_through_12": null,
+          "has_an_exponent_greater_than_two": true
+        }
+      },
+      "finite_signature_list_if_no_units": [
+        [
+          2,
+          3,
+          3
+        ],
+        [
+          2,
+          3,
+          9
+        ]
+      ],
+      "admits_any_all_exponents_greater_than_two_signature": false,
+      "all_large_exponent_lift_if_any": null,
+      "scope": "All signatures at this supplied bounded rational point; not all rational points."
+    },
+    {
+      "t": "4913/5041",
+      "reduced_powered_terms": [
+        4913,
+        128,
+        5041
+      ],
+      "status": "EXACT_DIVISOR_FIBER",
+      "terms": {
+        "a": {
+          "maximal_exponent": 3,
+          "unit_all_exponents_at_least_two": false,
+          "finite_allowed_exponents": [
+            3
+          ],
+          "unit_preview_2_through_12": null,
+          "has_an_exponent_greater_than_two": true
+        },
+        "b": {
+          "maximal_exponent": 7,
+          "unit_all_exponents_at_least_two": false,
+          "finite_allowed_exponents": [
+            7
+          ],
+          "unit_preview_2_through_12": null,
+          "has_an_exponent_greater_than_two": true
+        },
+        "c": {
+          "maximal_exponent": 2,
+          "unit_all_exponents_at_least_two": false,
+          "finite_allowed_exponents": [
+            2
+          ],
+          "unit_preview_2_through_12": null,
+          "has_an_exponent_greater_than_two": false
+        }
+      },
+      "finite_signature_list_if_no_units": [
+        [
+          3,
+          7,
+          2
+        ]
+      ],
+      "admits_any_all_exponents_greater_than_two_signature": false,
+      "all_large_exponent_lift_if_any": null,
+      "scope": "All signatures at this supplied bounded rational point; not all rational points."
+    },
+    {
+      "t": "1/9",
+      "reduced_powered_terms": [
+        1,
+        8,
+        9
+      ],
+      "status": "EXACT_DIVISOR_FIBER",
+      "terms": {
+        "a": {
+          "maximal_exponent": 0,
+          "unit_all_exponents_at_least_two": true,
+          "finite_allowed_exponents": null,
+          "unit_preview_2_through_12": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "has_an_exponent_greater_than_two": true
+        },
+        "b": {
+          "maximal_exponent": 3,
+          "unit_all_exponents_at_least_two": false,
+          "finite_allowed_exponents": [
+            3
+          ],
+          "unit_preview_2_through_12": null,
+          "has_an_exponent_greater_than_two": true
+        },
+        "c": {
+          "maximal_exponent": 2,
+          "unit_all_exponents_at_least_two": false,
+          "finite_allowed_exponents": [
+            2
+          ],
+          "unit_preview_2_through_12": null,
+          "has_an_exponent_greater_than_two": false
+        }
+      },
+      "finite_signature_list_if_no_units": null,
+      "admits_any_all_exponents_greater_than_two_signature": false,
+      "all_large_exponent_lift_if_any": null,
+      "scope": "All signatures at this supplied bounded rational point; not all rational points."
+    },
+    {
+      "t": "1/8",
+      "reduced_powered_terms": [
+        1,
+        7,
+        8
+      ],
+      "status": "EXACT_DIVISOR_FIBER",
+      "terms": {
+        "a": {
+          "maximal_exponent": 0,
+          "unit_all_exponents_at_least_two": true,
+          "finite_allowed_exponents": null,
+          "unit_preview_2_through_12": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "has_an_exponent_greater_than_two": true
+        },
+        "b": {
+          "maximal_exponent": 1,
+          "unit_all_exponents_at_least_two": false,
+          "finite_allowed_exponents": [],
+          "unit_preview_2_through_12": null,
+          "has_an_exponent_greater_than_two": false
+        },
+        "c": {
+          "maximal_exponent": 3,
+          "unit_all_exponents_at_least_two": false,
+          "finite_allowed_exponents": [
+            3
+          ],
+          "unit_preview_2_through_12": null,
+          "has_an_exponent_greater_than_two": true
+        }
+      },
+      "finite_signature_list_if_no_units": null,
+      "admits_any_all_exponents_greater_than_two_signature": false,
+      "all_large_exponent_lift_if_any": null,
+      "scope": "All signatures at this supplied bounded rational point; not all rational points."
+    },
+    {
+      "t": "1/2",
+      "reduced_powered_terms": [
+        1,
+        1,
+        2
+      ],
+      "status": "EXACT_DIVISOR_FIBER",
+      "terms": {
+        "a": {
+          "maximal_exponent": 0,
+          "unit_all_exponents_at_least_two": true,
+          "finite_allowed_exponents": null,
+          "unit_preview_2_through_12": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "has_an_exponent_greater_than_two": true
+        },
+        "b": {
+          "maximal_exponent": 0,
+          "unit_all_exponents_at_least_two": true,
+          "finite_allowed_exponents": null,
+          "unit_preview_2_through_12": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "has_an_exponent_greater_than_two": true
+        },
+        "c": {
+          "maximal_exponent": 1,
+          "unit_all_exponents_at_least_two": false,
+          "finite_allowed_exponents": [],
+          "unit_preview_2_through_12": null,
+          "has_an_exponent_greater_than_two": false
+        }
+      },
+      "finite_signature_list_if_no_units": null,
+      "admits_any_all_exponents_greater_than_two_signature": false,
+      "all_large_exponent_lift_if_any": null,
+      "scope": "All signatures at this supplied bounded rational point; not all rational points."
+    },
+    {
+      "t": "125/343",
+      "reduced_powered_terms": [
+        125,
+        218,
+        343
+      ],
+      "status": "EXACT_DIVISOR_FIBER",
+      "terms": {
+        "a": {
+          "maximal_exponent": 3,
+          "unit_all_exponents_at_least_two": false,
+          "finite_allowed_exponents": [
+            3
+          ],
+          "unit_preview_2_through_12": null,
+          "has_an_exponent_greater_than_two": true
+        },
+        "b": {
+          "maximal_exponent": 1,
+          "unit_all_exponents_at_least_two": false,
+          "finite_allowed_exponents": [],
+          "unit_preview_2_through_12": null,
+          "has_an_exponent_greater_than_two": false
+        },
+        "c": {
+          "maximal_exponent": 3,
+          "unit_all_exponents_at_least_two": false,
+          "finite_allowed_exponents": [
+            3
+          ],
+          "unit_preview_2_through_12": null,
+          "has_an_exponent_greater_than_two": true
+        }
+      },
+      "finite_signature_list_if_no_units": [],
+      "admits_any_all_exponents_greater_than_two_signature": false,
+      "all_large_exponent_lift_if_any": null,
+      "scope": "All signatures at this supplied bounded rational point; not all rational points."
+    },
+    {
+      "t": "125/341",
+      "reduced_powered_terms": [
+        125,
+        216,
+        341
+      ],
+      "status": "EXACT_DIVISOR_FIBER",
+      "terms": {
+        "a": {
+          "maximal_exponent": 3,
+          "unit_all_exponents_at_least_two": false,
+          "finite_allowed_exponents": [
+            3
+          ],
+          "unit_preview_2_through_12": null,
+          "has_an_exponent_greater_than_two": true
+        },
+        "b": {
+          "maximal_exponent": 3,
+          "unit_all_exponents_at_least_two": false,
+          "finite_allowed_exponents": [
+            3
+          ],
+          "unit_preview_2_through_12": null,
+          "has_an_exponent_greater_than_two": true
+        },
+        "c": {
+          "maximal_exponent": 1,
+          "unit_all_exponents_at_least_two": false,
+          "finite_allowed_exponents": [],
+          "unit_preview_2_through_12": null,
+          "has_an_exponent_greater_than_two": false
+        }
+      },
+      "finite_signature_list_if_no_units": [],
+      "admits_any_all_exponents_greater_than_two_signature": false,
+      "all_large_exponent_lift_if_any": null,
+      "scope": "All signatures at this supplied bounded rational point; not all rational points."
+    }
+  ],
+  "valuation_size_negative_control": {
+    "n": 648,
+    "factorization": {
+      "2": 3,
+      "3": 4
+    },
+    "maximal_power_exponent": 1,
+    "conclusion": "All prime exponents being at least three does not make an integer a perfect power."
+  },
+  "no_global_beal_exclusion_claimed": true
+}

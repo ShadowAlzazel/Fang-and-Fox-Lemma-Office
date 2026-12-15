@@ -1,0 +1,99 @@
+{
+  "stage": "04_arithmetic_lift",
+  "archive_prefix": "results/beal-flowers/04_arithmetic_lift/",
+  "baseline_commit": "5ea5e70fd35633d9f7c6fccba8c136f1d98ab838",
+  "new_files_only": true,
+  "self_excluded_from_hashes": true,
+  "files": [
+    {
+      "path": "results/beal-flowers/04_arithmetic_lift/BASELINE.json",
+      "bytes": 7916,
+      "sha256": "9e1216528bc0669f7b11696ff938222619cd0e114cf0f9ed843034618db39adb"
+    },
+    {
+      "path": "results/beal-flowers/04_arithmetic_lift/CHECKS.json",
+      "bytes": 1570,
+      "sha256": "3803a1c73b22d184d062385171ba948b5a5777d5297c32b36aa87d4428e57c2d"
+    },
+    {
+      "path": "results/beal-flowers/04_arithmetic_lift/INDEPENDENT_REVIEW.md",
+      "bytes": 12513,
+      "sha256": "919a7c40854ae216205b7460915115260f34f9f6449265ed7ac8bb53797bfc8e"
+    },
+    {
+      "path": "results/beal-flowers/04_arithmetic_lift/PROOF.md",
+      "bytes": 7783,
+      "sha256": "a72f9d60f4c1e8cfe478403ec17ca250a41184788089c0df39767cbd8fcce49a"
+    },
+    {
+      "path": "results/beal-flowers/04_arithmetic_lift/README.md",
+      "bytes": 11033,
+      "sha256": "3684c954635528463357a67a1a8ded3184c97347d5fda0e2f08888eb481aa646"
+    },
+    {
+      "path": "results/beal-flowers/04_arithmetic_lift/arithmetic_lift.py",
+      "bytes": 20005,
+      "sha256": "c370c8d5e93bb54fb52acfd6aa5771281663ab4f8c3b862b98c8db0fd08795de"
+    },
+    {
+      "path": "results/beal-flowers/04_arithmetic_lift/arithmetic_results.json",
+      "bytes": 107899,
+      "sha256": "531fab101ed3f8b1439d19977edeebc5655cebdb08a8bd7f479508fb5969dda3"
+    },
+    {
+      "path": "results/beal-flowers/04_arithmetic_lift/audit_lift.py",
+      "bytes": 2521,
+      "sha256": "43c5509e1501377f1555084af894de87b62e40d50fa8c7b5dbe5e39dcb3b4166"
+    },
+    {
+      "path": "results/beal-flowers/04_arithmetic_lift/audit_results.json",
+      "bytes": 366,
+      "sha256": "41eeef14f5bd1edaf26ff683165e09b172f2a641187dea75c099b90ac6e8d81a"
+    },
+    {
+      "path": "results/beal-flowers/04_arithmetic_lift/explorer_checks.json",
+      "bytes": 1499,
+      "sha256": "f010ccb32350f01611fc7cdfbc6d0507e8ad7739592657aac01381975c66bd43"
+    },
+    {
+      "path": "results/beal-flowers/04_arithmetic_lift/exponent_fiber_results.json",
+      "bytes": 11171,
+      "sha256": "b41a4ef81a0b871e5abbd81e308935b38cbd5498ae83d9aadb71a9c7e32e4153"
+    },
+    {
+      "path": "results/beal-flowers/04_arithmetic_lift/exponent_fibers.py",
+      "bytes": 3973,
+      "sha256": "efa1bd2f9deec5b63caf9d004126b8fd550e0f4a21286d4c07ff7b9af3699dc9"
+    },
+    {
+      "path": "results/beal-flowers/04_arithmetic_lift/index.html",
+      "bytes": 19210,
+      "sha256": "f71f5edfa6dd10c4cdaea7301e5f9ebaa152481f5f3bb416990175dc2868d5d7"
+    },
+    {
+      "path": "results/beal-flowers/04_arithmetic_lift/plot_arithmetic_lift.py",
+      "bytes": 7749,
+      "sha256": "332dd47de07c95434f8fc49c2914a1b4d86fca3e48d651ff2d055e206c30265f"
+    },
+    {
+      "path": "results/beal-flowers/04_arithmetic_lift/requirements-visuals.txt",
+      "bytes": 32,
+      "sha256": "4c40934e438ae009a1eb0b5a9322cce029fba6ca1af6e314c088c1957cee0c04"
+    },
+    {
+      "path": "results/beal-flowers/04_arithmetic_lift/same_flower_arithmetic.png",
+      "bytes": 282073,
+      "sha256": "6edb49c4a1f745db04cf096c2a737ad07b3396fdd4c81dd0b6239bd4a13b4930"
+    },
+    {
+      "path": "results/beal-flowers/04_arithmetic_lift/validate_explorer.js",
+      "bytes": 6780,
+      "sha256": "41917dc992824b60fe263fc562295a9361bdbcbb41a1c404d889220619950a30"
+    },
+    {
+      "path": "results/beal-flowers/04_arithmetic_lift/valuation_tripod.png",
+      "bytes": 126202,
+      "sha256": "93494f2e356b2d6d7b58a677b1a9abc38b49a2b53eb8caaaa85841d39a2ac486"
+    }
+  ]
+}

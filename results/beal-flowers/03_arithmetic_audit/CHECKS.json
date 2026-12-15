@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-29",
+  "python": "3.12.14",
+  "supplied_python_programs_run_unchanged": [
+    {
+      "file": "stage_01_beal_exact_verification_script.py",
+      "exit_code": 0
+    },
+    {
+      "file": "stage_02_beal_belyi_newton_lab_script.py",
+      "exit_code": 0
+    }
+  ],
+  "source_program_caveat": "A successful finite test suite does not verify every theorem in the supplied documents; see the audits.",
+  "supplied_html": [
+    {
+      "source": "stage_01_beal_precursor_berkovich_explorer.html",
+      "inline_javascript_syntax": "PASS",
+      "browser_rendered": false
+    },
+    {
+      "source": "stage_02_interactive_beal_belyi_newton_explorer.html",
+      "inline_javascript_syntax": "PASS",
+      "browser_rendered": false
+    }
+  ],
+  "input_hashes_preserved": true,
+  "all_six_new_python_modules_compile": true,
+  "exact_cycle_certificate": "PASS",
+  "certified_least_period": 4,
+  "critical_capture_step": 28,
+  "exact_symbolic_height_certificates": 9,
+  "exact_positive_height_integer_checks": [
+    "primitive_exp2_actual",
+    "primitive_exp2_changed_parameter",
+    "certified_four_cycle",
+    "nonprimitive_3335_actual",
+    "nonprimitive_343_actual",
+    "nonprimitive_343_changed_parameter",
+    "synthetic_v11_minus3_a",
+    "synthetic_v11_minus3_b"
+  ],
+  "exact_fixed_root_control": true,
+  "same_orbit_p5_sphere_and_complex_cycle": "PASS",
+  "ordinary_resultant_determinant_comparisons": 9,
+  "minimal_resultant_computed": false,
+  "mathematical_figures_rendered_and_visually_inspected": 3,
+  "beal_proof_claimed": false
+}

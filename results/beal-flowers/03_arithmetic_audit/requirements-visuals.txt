@@ -1,0 +1,5 @@
+# Only for the three static mathematical figures; exact checks use the standard library.
+numpy==2.3.5
+matplotlib==3.10.8
+# Optional 100-digit period-four control in audit_dynamics.py:
+mpmath==1.3.0

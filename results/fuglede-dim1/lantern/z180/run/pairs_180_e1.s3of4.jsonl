@@ -1,0 +1,5 @@
+{"k": 20, "m": 24284, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 900.0}
+{"k": 30, "m": 87374, "masks": [87374], "result": "forced_divisor", "d": 12}
+{"k": 60, "m": 106443, "masks": [106443], "result": "forced_divisor", "d": 4}
+{"k": 60, "m": 90075, "masks": [90075], "result": "forced_divisor", "d": 4}
+{"k": 60, "m": 122846, "result": "unknown", "relaxed": "OPTIMAL", "exact": "UNKNOWN", "limit": 900.0}

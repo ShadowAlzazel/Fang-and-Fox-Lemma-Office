@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-30",
+  "status": "PASS",
+  "office_baseline_commit": "5ea5e70fd35633d9f7c6fccba8c136f1d98ab838",
+  "previous_collection_files_verified_unchanged_against_remote_blobs": 43,
+  "new_remote_office_review_read": true,
+  "python_modules_compiled": 4,
+  "local_links_checked": 13,
+  "exact_arithmetic_engine_checks": {
+    "small_and_large_root_cases": 2867,
+    "float_and_bool_rejection_cases": 6,
+    "reflection_checks": 4,
+    "independent_small_census_signatures": 3,
+    "inclusive_denominator_endpoint_checks": 2,
+    "status": "PASS"
+  },
+  "independent_bounded_audit": {
+    "status": "PASS",
+    "independent_base_bound_inclusive": 12,
+    "independent_exponents_inclusive": [
+      2,
+      5
+    ],
+    "ordered_equalities": 43,
+    "primitive_equalities": 20,
+    "universal_cubic_modulus_controls_checked": 99,
+    "shared_flower_two_signatures": "PASS",
+    "scope": "Finite checks supporting the written elementary proofs; no unbounded exclusion."
+  },
+  "javascript_checks": 23,
+  "actual_inline_javascript_executed": true,
+  "browser_rendered": false,
+  "static_figures_rendered_and_visually_inspected": 2,
+  "census_signatures": 9,
+  "reduced_denominator_bound_inclusive": 1048576,
+  "pair_signature_checks_not_distinct_parameters": 82197,
+  "exact_exponent_fiber_controls": 8,
+  "primitive_all_large_exponent_hits_in_stated_censuses": 0,
+  "no_unbounded_conclusion_from_finite_absence": true,
+  "lean_receipt_included": false,
+  "new_content_only": true,
+  "existing_office_files_modified": false,
+  "remote_writes_performed": false
+}

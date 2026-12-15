@@ -1,0 +1,165 @@
+{
+  "base_commit": "18a61c285bfc5edb6f37dcff91663062e5708bd4",
+  "base_tree": "02db53ba8dcac8f0582d5affe1066526dcd33cf8",
+  "package_directory": "results/beal-flowers/05_transport_pullback",
+  "only_new_paths": true,
+  "hash": "SHA-256",
+  "manifest_excludes_itself": true,
+  "files": [
+    {
+      "path": "results/beal-flowers/05_transport_pullback/CUBE_DESCENT.md",
+      "bytes": 5021,
+      "sha256": "d0dd3b75dd237bc3357172e5854768e9f2c51b4354851954b132e2104fff1a99"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/EIGEN_HOLOMORPHIC_NOTES.md",
+      "bytes": 5874,
+      "sha256": "69e84bbd9455821d7e8091124eb281dacb82894c99868321e91b1fef367d53b7"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/GENUS_TWO.md",
+      "bytes": 4634,
+      "sha256": "d990c03fd7b57b09fd9eee6156daf5d8158a440baaae8ffd0d92b763bddd3d87"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/PROOF.md",
+      "bytes": 10589,
+      "sha256": "5383933d7de39ce5a85060b65aed396fdea377993bcf3aa033d1097cfefb1d8b"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/PULLBACK_REVIEW.md",
+      "bytes": 4411,
+      "sha256": "da1ff20f97e16f0bc206c9134799538b5ff9a65900261d89f1d548e6a64737bc"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/README.md",
+      "bytes": 6049,
+      "sha256": "48e5b14ac4472027df0c873e850a27b0519c8bcc00a7ff17850450f1680665d4"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/audit_review.json",
+      "bytes": 410,
+      "sha256": "5bca5ff34608158662fefc4cf24dbf680225121abe7704552866f8c5f9623f1e"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/audit_review.py",
+      "bytes": 6042,
+      "sha256": "abbda44545d983af3128369765e9c26d1b13a94215e103e328acb0b0201c4566"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/counterexample_probe.json",
+      "bytes": 174279,
+      "sha256": "9fb78e787100d94d3fedfd93821c90e5012abaefb689dec06446cdb7affbf7f3"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/counterexample_probe.py",
+      "bytes": 8421,
+      "sha256": "a99277668fac41a218a8c3b78ecaccb47ae27cddc0f9d7f1f78a4efde69cc9a8"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/cube_descent.py",
+      "bytes": 5160,
+      "sha256": "11f7efefe597ab2c28eec98bb3077f46af620e6c19a2f17042f5b4b056b76302"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/cube_descent_results.json",
+      "bytes": 2264,
+      "sha256": "9d2682e80ecd275735de3ad05802455b9f1addfe91ca12b5fdc0692553e11831"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/eigen_dynamics_lab.py",
+      "bytes": 14149,
+      "sha256": "9f08d66f467881bd801d5c7342d1f8b4a29fe9dd03712ded8f87eb3ccad2bec8"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/eigen_dynamics_results.json",
+      "bytes": 227477,
+      "sha256": "021501a1f0fbbd03e2e9899ca3a144fa4ebed4a52d9e3c31e26f4b198bced416"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/explorer_checks.json",
+      "bytes": 2178,
+      "sha256": "e8869cc90872c9b53225f64183edf137a04e42112f72843453ab27b70718141c"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/genus_two_cover.py",
+      "bytes": 11930,
+      "sha256": "10287ccb023fd6573d3ac08d879960fcb073f8e67a2b5b5e4281b1a6b269da6a"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/genus_two_results.json",
+      "bytes": 6430,
+      "sha256": "8164115857f5f91a0a5119ea39c6e63b8ea27e60e5cef0bc1ef70b5a01aa350a"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/hyperelliptic_flower.py",
+      "bytes": 2819,
+      "sha256": "b336e961b420694d3eb46c3260a6e2837518f2ffdcb7b443d2199ba0dfb59812"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/hyperelliptic_flower_results.json",
+      "bytes": 2147,
+      "sha256": "41f3f8853cc53aeb549c40d517b9a881c4a91844a012d60da43ac47ba4a9e7c9"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/index.html",
+      "bytes": 110959,
+      "sha256": "d88aee9b1805b7b54d3417fde67b2faec2fd4eb00d5890f27ef960166da9b8dc"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/plot_transport.py",
+      "bytes": 5298,
+      "sha256": "97055d1ca63cf03e3624ccea9eb02f52f02edf1113d7dc446a8fd11ce9f17269"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/requirements.txt",
+      "bytes": 60,
+      "sha256": "5acc956b07523b06c44fcb1bc01d373a7541ee1caafb6e3ffcaeb7d19735a136"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/root_transport.png",
+      "bytes": 170614,
+      "sha256": "4ca428aca1a219325f00d45ce8687109ba11ec2322706428a558d6844d01382c"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/spectral_field.py",
+      "bytes": 2615,
+      "sha256": "00d516dd6d335bb4690cd47ae7fb5cd2e7a1d6d62a7cf248aef483f7507261ed"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/spectral_field_results.json",
+      "bytes": 1837,
+      "sha256": "a4d4bb6d9347fda6fc788d1158e4c96bbc255d5d097937b01aa53a6e09843c87"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/transport_lab.py",
+      "bytes": 16083,
+      "sha256": "27d3733393d80ea97ac1729a5498fad4b698df99fb0a35026bd9ea6a726f175d"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/transport_obstruction.png",
+      "bytes": 140975,
+      "sha256": "e902da08842df0354b8ebbf08a41b8d406c10e97c82db89f641b3bfbb32d6310"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/transport_results.json",
+      "bytes": 288463,
+      "sha256": "70bff3512d936a844c96605d877f5275d095d90fc6cfc6cad3f58fa1e265cc99"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/validate_explorer.js",
+      "bytes": 4381,
+      "sha256": "34724f2e0ca8cecad12f3a19fe78ff162edc22dca09abea36a7901824252b69e"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/weighted_controls.json",
+      "bytes": 2955,
+      "sha256": "c594311a7f599ae866fab78d824dfe8c4983aa9ef197c8d7909efe6537e16974"
+    },
+    {
+      "path": "results/beal-flowers/05_transport_pullback/weighted_controls.py",
+      "bytes": 6956,
+      "sha256": "2642508324401c1409ba505a4d3b56141738b880a44d32c3db2fdb5aab096eae"
+    }
+  ]
+}

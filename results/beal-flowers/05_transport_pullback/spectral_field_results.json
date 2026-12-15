@@ -1,0 +1,94 @@
+{
+  "discriminant": "4050000*t**2*(t - 1)**2",
+  "quadratic_subfield": "Q(sqrt(5)) for each rational t except 0,1",
+  "geometric_group": "A5",
+  "generators": [
+    [
+      1,
+      2,
+      0,
+      3,
+      4
+    ],
+    [
+      0,
+      1,
+      3,
+      4,
+      2
+    ]
+  ],
+  "exact_permutation_group_size": 60,
+  "scalar_controls": [
+    {
+      "t": "1/2",
+      "discriminant": "253125",
+      "quadratic_subfield": "Q(sqrt(5))",
+      "irreducible_factor_degrees": [
+        1,
+        4
+      ]
+    },
+    {
+      "t": "1/9",
+      "discriminant": "3200000/81",
+      "quadratic_subfield": "Q(sqrt(5))",
+      "irreducible_factor_degrees": [
+        5
+      ]
+    },
+    {
+      "t": "1331/51984",
+      "discriminant": "14204190133920153125/5634738611490816",
+      "quadratic_subfield": "Q(sqrt(5))",
+      "irreducible_factor_degrees": [
+        5
+      ]
+    },
+    {
+      "t": "-37/20",
+      "discriminant": "1801391805/16",
+      "quadratic_subfield": "Q(sqrt(5))",
+      "irreducible_factor_degrees": [
+        5
+      ]
+    }
+  ],
+  "odd_signature_checks": [
+    {
+      "x": 3,
+      "y": 3,
+      "degree": 5,
+      "square_class_representative": 5,
+      "square_factor_constant_root": "900"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "degree": 7,
+      "square_class_representative": -7,
+      "square_factor_constant_root": "1157625"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "degree": 9,
+      "square_class_representative": 9,
+      "square_factor_constant_root": "4032758016"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "degree": 9,
+      "square_class_representative": 9,
+      "square_factor_constant_root": "157529610000"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "degree": 11,
+      "square_class_representative": -11,
+      "square_factor_constant_root": "65774855015100000"
+    }
+  ]
+}

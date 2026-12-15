@@ -1,0 +1,209 @@
+{
+  "schema": "fang-and-fox-beal-stage05-genus-two-v1",
+  "sympy_version": "1.14.0",
+  "exact_arithmetic_only": true,
+  "model": {
+    "description": "Smooth projective normalization of R1(T)*V^3 - R0(T) = 0.",
+    "affine_equation": "-6*T**2 + 15*T + V**3*(6*T**2 + 3*T + 1) - 10",
+    "beta": {
+      "variable": "T",
+      "degree": 5,
+      "coefficients_descending": [
+        "6",
+        "-15",
+        "10",
+        "0",
+        "0",
+        "0"
+      ],
+      "expression": "6*T**5 - 15*T**4 + 10*T**3"
+    },
+    "R0": {
+      "variable": "T",
+      "degree": 2,
+      "coefficients_descending": [
+        "6",
+        "-15",
+        "10"
+      ],
+      "expression": "6*T**2 - 15*T + 10"
+    },
+    "R1": {
+      "variable": "T",
+      "degree": 2,
+      "coefficients_descending": [
+        "6",
+        "3",
+        "1"
+      ],
+      "expression": "6*T**2 + 3*T + 1"
+    },
+    "beta_derivative": "30*T**2*(T - 1)**2",
+    "base_signature": [
+      3,
+      3,
+      5
+    ],
+    "minimal_source_marks": {
+      "four_residual_roots": 3,
+      "0": 1,
+      "1": 1,
+      "infinity": 1
+    },
+    "gcd_checks": {
+      "gcd_R0_R1": "1",
+      "gcd_R0_R0prime": "1",
+      "gcd_R1_R1prime": "1",
+      "gcd_R0_T_times_Tminus1": "1",
+      "gcd_R1_T_times_Tminus1": "1"
+    },
+    "R0_discriminant": "-15",
+    "R1_discriminant": "-15",
+    "affine_smoothness_argument": [
+      "F_V=3*R1*V^2. At R1=0, F=-R0 is nonzero by gcd(R0,R1)=1.",
+      "At V=0, F=0 requires R0=0, where F_T=-R0prime is nonzero.",
+      "Thus the affine model is smooth; missing pole/infinity points are supplied by normalization."
+    ]
+  },
+  "projection_to_T_line": {
+    "degree": 3,
+    "geometrically_irreducible": true,
+    "irreducibility_argument": "R0/R1 has valuations +1 and -1 at simple disjoint roots; it is not a cube even in Qbar(T). A reducible cubic in V would have a root.",
+    "branch_point_count": 4,
+    "branch_valuations": [
+      1,
+      1,
+      -1,
+      -1
+    ],
+    "ramification_index_at_each_branch_point": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "ramification_sum": 8,
+    "infinity_fiber_geometric_point_count": 3,
+    "infinity_local_degrees": [
+      1,
+      1,
+      1
+    ],
+    "infinity_unit_numerator": {
+      "variable": "u",
+      "degree": 2,
+      "coefficients_descending": [
+        "10",
+        "-15",
+        "6"
+      ],
+      "expression": "10*u**2 - 15*u + 6"
+    },
+    "infinity_unit_denominator": {
+      "variable": "u",
+      "degree": 2,
+      "coefficients_descending": [
+        "1",
+        "3",
+        "6"
+      ],
+      "expression": "u**2 + 3*u + 6"
+    },
+    "infinity_residue_equation": "V^3=1",
+    "infinity_residue_roots_simple": true,
+    "RH_equation": "2g-2 = 3*(-2) + 4*(3-1) = 2",
+    "genus": 2
+  },
+  "composite_to_target": {
+    "map": "t=beta(T)",
+    "degree": 15,
+    "fibers": [
+      {
+        "target": "0",
+        "points_over_anchor": 3,
+        "points_over_residual_roots": 2,
+        "point_count": 5,
+        "local_degree_each": 3,
+        "target_mark": 3
+      },
+      {
+        "target": "1",
+        "points_over_anchor": 3,
+        "points_over_residual_roots": 2,
+        "point_count": 5,
+        "local_degree_each": 3,
+        "target_mark": 3
+      },
+      {
+        "target": "infinity",
+        "point_count": 3,
+        "local_degree_each": 5,
+        "target_mark": 5
+      }
+    ],
+    "other_branch_points": 0,
+    "ramification_sum": 32,
+    "RH_equation": "2g-2 = 15*(-2) + 32 = 2",
+    "target_orbifold_chi": "-2/15",
+    "source_curve_chi": -2,
+    "orbifold_cover_identity": "chi(C)=15*chi(3,3,5)=-2",
+    "unramified_as_orbifold_cover": true,
+    "interpretation": "An ordinary branched map of compact curves; exact covering after the target marks are included."
+  },
+  "transport_identities": {
+    "ratio": "beta/(beta-1) = (T/(T-1))^3 * R0/R1",
+    "ratio_verified": true,
+    "w_coordinate": "w=T*V/(T-1)",
+    "w_relation": "w^3=t/(t-1)",
+    "target_parameter_from_w": "t=w^3/(w^3-1)",
+    "fiber_product_identity": "(beta-1)*w^3-beta = T^3*(R1*V^3-R0), after w=T*V/(T-1)",
+    "fiber_product_identity_verified": true,
+    "coordinate_domain_note": "These rational coordinate formulas apply away from their displayed poles; the covering uses smooth projective models."
+  },
+  "arithmetic_lift": {
+    "hypothesis": "Positive A,B,C with A^3+B^3=C^5; primitivity is a separate arithmetic condition.",
+    "t": "A^3/C^5=A^3/(A^3+B^3)",
+    "signed_cubic_ratio": "t/(t-1)=-(A/B)^3",
+    "w": "-A/B",
+    "V": "-(A/B)*(T-1)/T",
+    "exact_substitution_identity": "F(T,-A*(T-1)/(B*T)) = -(A^3+B^3)/(B^3*T^3)*(beta(T)-A^3/(A^3+B^3))",
+    "exact_substitution_identity_verified": true,
+    "choose_T": "A root of beta(T)-t; t in (0,1) ensures T is neither 0 nor 1.",
+    "field": "K=Q(T); V lies in K without a further cubic extension.",
+    "maximum_field_degree_over_Q": 5,
+    "rational_T_guaranteed": false,
+    "rational_lift_over_given_t_guaranteed": false,
+    "degree_tower": "[Q(C):Q(t)]=3*5=15; [Q(w):Q(t)]=3; hence [Q(C):Q(w)]=5.",
+    "degree_of_w_map": 5,
+    "bounded_degree_caveat": "Every rational w has a nonempty fiber containing a point of degree at most 5. Such points alone cannot impose the missing fifth-power denominator or primitivity conditions."
+  },
+  "rational_control": {
+    "t": "1/2",
+    "T": "1/2",
+    "V": "1",
+    "w": "-1",
+    "point_on_C_verified": true,
+    "beta_parameter_verified": true,
+    "reduced_parameter_numerators_denominator": [
+      1,
+      1,
+      2
+    ],
+    "primitive_335_parameter_gate": false,
+    "gate_failure": "Reduced denominator 2 is not a fifth power.",
+    "fifth_root_floor_of_denominator": 1,
+    "factor_2beta_minus_1": "(2*T - 1)*(6*T**4 - 12*T**3 + 4*T**2 + 2*T + 1)"
+  },
+  "symmetry": {
+    "curve_involution": "(T,V) -> (1-T,1/V)",
+    "target_action": "t -> 1-t",
+    "w_action": "w -> 1/w",
+    "all_rational_identities_verified": true
+  },
+  "limits_and_next_steps": [
+    "This is a constructive geometric cover, not an arithmetic obstruction or a Beal proof.",
+    "Genus two constrains rational points; a lift over a degree-at-most-five extension is a different problem.",
+    "Track the field K, its ramification, integrality, fifth-power denominator, and primitive valuations.",
+    "Newton does not automatically lift to a self-map of this curve; any proposed lift or correspondence needs its own compatibility proof."
+  ]
+}

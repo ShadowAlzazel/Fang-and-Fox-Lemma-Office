@@ -1,0 +1,1316 @@
+{
+  "scope": "Python functions/methods/lambdas via AST; JavaScript named function declarations and named arrow bindings via static source scan. Anonymous JavaScript callbacks remain included in the complete HTML source bodies.",
+  "counts": {
+    "Python": 102,
+    "JavaScript": 43
+  },
+  "total_entries": 145,
+  "files_indexed": 11,
+  "functions": [
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_01_beal_exact_verification_script.py",
+      "line": 41,
+      "name": "beta_coeffs",
+      "signature": "x: int, y: int",
+      "docstring_first_line": "Ascending coefficients [c_0, c_1, ..., c_d] of beta_{x,y}(T) in Z[T]."
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_01_beal_exact_verification_script.py",
+      "line": 51,
+      "name": "K_const",
+      "signature": "x: int, y: int",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_01_beal_exact_verification_script.py",
+      "line": 56,
+      "name": "poly_eval",
+      "signature": "coeffs: List[Fraction] | List[int], T: Fraction",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_01_beal_exact_verification_script.py",
+      "line": 63,
+      "name": "poly_deriv",
+      "signature": "coeffs: List[Fraction] | List[int]",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_01_beal_exact_verification_script.py",
+      "line": 67,
+      "name": "newton_step",
+      "signature": "x: int, y: int, coeffs: List[int], t: Fraction, T: Fraction",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_01_beal_exact_verification_script.py",
+      "line": 72,
+      "name": "v_p",
+      "signature": "q: Fraction, p: int",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_01_beal_exact_verification_script.py",
+      "line": 86,
+      "name": "det_exact",
+      "signature": "matrix: List[List[Fraction]]",
+      "docstring_first_line": "Exact Gaussian-elimination determinant over Q (no floating point)."
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_01_beal_exact_verification_script.py",
+      "line": 112,
+      "name": "discriminant_via_sylvester",
+      "signature": "coeffs_asc: List[Fraction]",
+      "docstring_first_line": "Exact discriminant Disc(P) = (-1)^(d(d-1)/2) / a_d * Res(P, P')"
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_01_beal_exact_verification_script.py",
+      "line": 134,
+      "name": "formula_discriminant",
+      "signature": "x: int, y: int, t: Fraction",
+      "docstring_first_line": "Theorem 4.1 closed-form discriminant formula."
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_01_beal_exact_verification_script.py",
+      "line": 147,
+      "name": "verify_stage00_controls",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_01_beal_exact_verification_script.py",
+      "line": 175,
+      "name": "verify_prop11_and_gift",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_01_beal_exact_verification_script.py",
+      "line": 212,
+      "name": "verify_lemma31_monotonicity",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_01_beal_exact_verification_script.py",
+      "line": 244,
+      "name": "verify_theorem41_discriminants",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_01_beal_exact_verification_script.py",
+      "line": 258,
+      "name": "verify_theorem42_and_51_padic",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_01_beal_precursor_berkovich_explorer.html",
+      "line": 305,
+      "name": "fact",
+      "signature": "n",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_01_beal_precursor_berkovich_explorer.html",
+      "line": 306,
+      "name": "comb",
+      "signature": "n, k",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_01_beal_precursor_berkovich_explorer.html",
+      "line": 313,
+      "name": "gcd",
+      "signature": "a, b",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_01_beal_precursor_berkovich_explorer.html",
+      "line": 331,
+      "name": "buildBeta",
+      "signature": "x, y",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_01_beal_precursor_berkovich_explorer.html",
+      "line": 342,
+      "name": "evalBeta",
+      "signature": "m, T",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_01_beal_precursor_berkovich_explorer.html",
+      "line": 347,
+      "name": "evalBetaP",
+      "signature": "m, T",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_01_beal_precursor_berkovich_explorer.html",
+      "line": 354,
+      "name": "renderFlower",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_01_beal_precursor_berkovich_explorer.html",
+      "line": 423,
+      "name": "renderBetaMonotone",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named arrow-function binding",
+      "file": "00_02_originals/stage_01_beal_precursor_berkovich_explorer.html",
+      "line": 435,
+      "name": "toX",
+      "signature": "u",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named arrow-function binding",
+      "file": "00_02_originals/stage_01_beal_precursor_berkovich_explorer.html",
+      "line": 436,
+      "name": "toY",
+      "signature": "v",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_01_beal_precursor_berkovich_explorer.html",
+      "line": 516,
+      "name": "cPow",
+      "signature": "zr, zi, n",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_01_beal_precursor_berkovich_explorer.html",
+      "line": 526,
+      "name": "renderInnerVertex",
+      "signature": "canvasId, mExp",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_01_beal_precursor_berkovich_explorer.html",
+      "line": 593,
+      "name": "renderOrbifold",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_01_beal_precursor_berkovich_explorer.html",
+      "line": 661,
+      "name": "refreshAll",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_01_beal_precursor_berkovich_explorer.html",
+      "line": 678,
+      "name": "loadControl",
+      "signature": "key",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_02_beal_belyi_newton_lab_script.py",
+      "line": 30,
+      "name": "beta_coeffs",
+      "signature": "x: int, y: int",
+      "docstring_first_line": "Exact integer coefficients [c_0, c_1, ..., c_d] of beta_{x,y}(T),"
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_02_beal_belyi_newton_lab_script.py",
+      "line": 43,
+      "name": "K_const",
+      "signature": "x: int, y: int",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_02_beal_belyi_newton_lab_script.py",
+      "line": 48,
+      "name": "eval_poly_exact",
+      "signature": "coeffs: List[int], T: Fraction",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_02_beal_belyi_newton_lab_script.py",
+      "line": 55,
+      "name": "eval_beta_prime_exact",
+      "signature": "x: int, y: int, T: Fraction",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_02_beal_belyi_newton_lab_script.py",
+      "line": 59,
+      "name": "newton_step_exact",
+      "signature": "x: int, y: int, coeffs: List[int], t: Fraction, T: Fraction",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_02_beal_belyi_newton_lab_script.py",
+      "line": 66,
+      "name": "v_p",
+      "signature": "q: Fraction, p: int",
+      "docstring_first_line": "Exact p-adic valuation of a nonzero rational Fraction."
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_02_beal_belyi_newton_lab_script.py",
+      "line": 82,
+      "name": "prime_factors",
+      "signature": "n: int",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_02_beal_belyi_newton_lab_script.py",
+      "line": 101,
+      "name": "eval_poly_complex",
+      "signature": "coeffs: List[int], z: complex",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_02_beal_belyi_newton_lab_script.py",
+      "line": 108,
+      "name": "eval_beta_prime_complex",
+      "signature": "x: int, y: int, K: float, z: complex",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_02_beal_belyi_newton_lab_script.py",
+      "line": 112,
+      "name": "newton_step_complex",
+      "signature": "x: int, y: int, coeffs: List[int], K: float, t: complex, z: complex",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_02_beal_belyi_newton_lab_script.py",
+      "line": 119,
+      "name": "newton_deriv_complex",
+      "signature": "x: int, y: int, z: complex, z_next: complex",
+      "docstring_first_line": "Proposition 2.3 (Exact Anchor-Form Derivative):"
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_02_beal_belyi_newton_lab_script.py",
+      "line": 141,
+      "name": "classify_critical_orbit",
+      "signature": "x: int, y: int, t: complex, max_iter: int=300, tol_root: float=1e-09, tol_cycle: float=1e-05",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_02_beal_belyi_newton_lab_script.py",
+      "line": 218,
+      "name": "complex_c3_lift",
+      "signature": "t: float",
+      "docstring_first_line": "Complex Mobius lift M_omega(t) = (t + omega) / (omega * t + 1), omega = e^(2*pi*i/3)."
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_02_beal_belyi_newton_lab_script.py",
+      "line": 224,
+      "name": "run_exact_stage01_and_02_checks",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_02_beal_belyi_newton_lab_script.py",
+      "line": 275,
+      "name": "run_control_suite_audit",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_02_beal_belyi_newton_lab_script.py",
+      "line": 302,
+      "name": "scan_real_mandelbrot_windows",
+      "signature": "x: int, y: int, t_min: float, t_max: float, samples: int=800",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_02_beal_belyi_newton_lab_script.py",
+      "line": 323,
+      "name": "render_plots",
+      "signature": "x: int, y: int, out_dir: str='output/stage02', size: int=420",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "00_02_originals/stage_02_beal_belyi_newton_lab_script.py",
+      "line": 397,
+      "name": "main",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 364,
+      "name": "factorial",
+      "signature": "n",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 370,
+      "name": "comb",
+      "signature": "n, k",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 381,
+      "name": "buildBetaModel",
+      "signature": "x, y",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 397,
+      "name": "evalPolyReal",
+      "signature": "coeffs, T",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 404,
+      "name": "cMul",
+      "signature": "ar, ai, br, bi",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 406,
+      "name": "evalBetaComplex",
+      "signature": "coeffs, zr, zi",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 416,
+      "name": "evalBetaPrimeComplex",
+      "signature": "model, zr, zi",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 433,
+      "name": "newtonStep",
+      "signature": "model, tr, ti, zr, zi",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 444,
+      "name": "newtonDeriv",
+      "signature": "model, zr, zi, znr, zni",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 459,
+      "name": "findRoots",
+      "signature": "model, tr, ti",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 509,
+      "name": "c3Mobius",
+      "signature": "tReal",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 518,
+      "name": "getPresetLifts",
+      "signature": "p",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 562,
+      "name": "analyzeOrbit",
+      "signature": "model, tr, ti, maxIter = 260",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 610,
+      "name": "renderTPlane",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named arrow-function binding",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 680,
+      "name": "toX",
+      "signature": "r",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named arrow-function binding",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 681,
+      "name": "toY",
+      "signature": "im",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 742,
+      "name": "renderZPlane",
+      "signature": "orbitInfo",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named arrow-function binding",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 796,
+      "name": "toX",
+      "signature": "r",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named arrow-function binding",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 797,
+      "name": "toY",
+      "signature": "im",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 861,
+      "name": "renderBifurcation",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named arrow-function binding",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 885,
+      "name": "toY",
+      "signature": "v",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 937,
+      "name": "renderFlower",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named arrow-function binding",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 997,
+      "name": "gcd3",
+      "signature": "a, b, c",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named arrow-function binding",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 998,
+      "name": "g2",
+      "signature": "u, v",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 1012,
+      "name": "rebuildLiftButtons",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 1035,
+      "name": "updateMetrics",
+      "signature": "orbitInfo",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 1097,
+      "name": "refreshAll",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "JavaScript",
+      "kind": "named function declaration",
+      "file": "00_02_originals/stage_02_interactive_beal_belyi_newton_explorer.html",
+      "line": 1106,
+      "name": "loadPreset",
+      "signature": "key",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/audit_dynamics.py",
+      "line": 17,
+      "name": "coefficients",
+      "signature": "x, y",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/audit_dynamics.py",
+      "line": 24,
+      "name": "beta",
+      "signature": "x, y, z",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/audit_dynamics.py",
+      "line": 31,
+      "name": "beta_prime",
+      "signature": "x, y, z",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/audit_dynamics.py",
+      "line": 36,
+      "name": "newton",
+      "signature": "x, y, t, z",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/audit_dynamics.py",
+      "line": 40,
+      "name": "derivative",
+      "signature": "x, y, z, next_z",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/audit_dynamics.py",
+      "line": 44,
+      "name": "original_classifier_recurrence",
+      "signature": "x, y, t, iterations=300",
+      "docstring_first_line": "Reproduce the uploaded Python's fixed-tolerance recurrence rule."
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/audit_dynamics.py",
+      "line": 72,
+      "name": "run",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "lambda",
+      "file": "03_arithmetic_audit/audit_dynamics.py",
+      "line": 93,
+      "name": "run.lambda@L93",
+      "signature": "z",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/audit_exact_checks.py",
+      "line": 14,
+      "name": "beta_coeffs",
+      "signature": "x, y",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/audit_exact_checks.py",
+      "line": 25,
+      "name": "evaluate",
+      "signature": "c, t",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/audit_exact_checks.py",
+      "line": 32,
+      "name": "derivative",
+      "signature": "c",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/audit_exact_checks.py",
+      "line": 36,
+      "name": "vp",
+      "signature": "q, p",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/audit_exact_checks.py",
+      "line": 50,
+      "name": "homogeneous",
+      "signature": "c, degree, u, v",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/audit_exact_checks.py",
+      "line": 54,
+      "name": "multiply",
+      "signature": "a, b",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/audit_exact_checks.py",
+      "line": 62,
+      "name": "check_collision",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/audit_exact_checks.py",
+      "line": 81,
+      "name": "check_green",
+      "signature": "x, y, p, t, steps=4",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/audit_exact_checks.py",
+      "line": 119,
+      "name": "main",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/cycle_certificate.py",
+      "line": 25,
+      "name": "Interval.__post_init__",
+      "signature": "self",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/cycle_certificate.py",
+      "line": 30,
+      "name": "Interval.point",
+      "signature": "cls, q",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/cycle_certificate.py",
+      "line": 34,
+      "name": "Interval.__add__",
+      "signature": "self, other",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/cycle_certificate.py",
+      "line": 40,
+      "name": "Interval.__neg__",
+      "signature": "self",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/cycle_certificate.py",
+      "line": 43,
+      "name": "Interval.__sub__",
+      "signature": "self, other",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/cycle_certificate.py",
+      "line": 46,
+      "name": "Interval.__rsub__",
+      "signature": "self, other",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/cycle_certificate.py",
+      "line": 49,
+      "name": "Interval.__mul__",
+      "signature": "self, other",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/cycle_certificate.py",
+      "line": 57,
+      "name": "Interval.__truediv__",
+      "signature": "self, other",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/cycle_certificate.py",
+      "line": 63,
+      "name": "Interval.__pow__",
+      "signature": "self, exponent",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/cycle_certificate.py",
+      "line": 73,
+      "name": "Interval.round_outward",
+      "signature": "self, denominator",
+      "docstring_first_line": "Exact outward rounding to multiples of 1/denominator."
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/cycle_certificate.py",
+      "line": 82,
+      "name": "Interval.contains",
+      "signature": "self, value",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/cycle_certificate.py",
+      "line": 85,
+      "name": "Interval.max_abs",
+      "signature": "self",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/cycle_certificate.py",
+      "line": 89,
+      "name": "as_interval",
+      "signature": "value",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/cycle_certificate.py",
+      "line": 93,
+      "name": "beta",
+      "signature": "t",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/cycle_certificate.py",
+      "line": 97,
+      "name": "beta_prime",
+      "signature": "t",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/cycle_certificate.py",
+      "line": 101,
+      "name": "beta_second",
+      "signature": "t",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/cycle_certificate.py",
+      "line": 109,
+      "name": "newton",
+      "signature": "q",
+      "docstring_first_line": "Exact map evaluation at a rational point."
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/cycle_certificate.py",
+      "line": 114,
+      "name": "derivative_enclosure",
+      "signature": "domain",
+      "docstring_first_line": "N'(I) subset (beta(I)-t)*beta''(I)/beta'(I)^2."
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/cycle_certificate.py",
+      "line": 122,
+      "name": "centered_image",
+      "signature": "domain, derivative",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/cycle_certificate.py",
+      "line": 128,
+      "name": "decimal_string",
+      "signature": "value",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/cycle_certificate.py",
+      "line": 134,
+      "name": "interval_record",
+      "signature": "interval",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/cycle_certificate.py",
+      "line": 140,
+      "name": "build_certificate",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/cycle_certificate.py",
+      "line": 226,
+      "name": "main",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/height_lab.py",
+      "line": 21,
+      "name": "beta_coeffs",
+      "signature": "x: int, y: int",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/height_lab.py",
+      "line": 31,
+      "name": "log_integer",
+      "signature": "n: int",
+      "docstring_first_line": "Log of a positive integer without converting the full integer to float."
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/height_lab.py",
+      "line": 39,
+      "name": "homogeneous_eval",
+      "signature": "coeffs: list[int], r: int, s: int",
+      "docstring_first_line": "Evaluate sum c[i]*r**i*s**(d-i); coefficients are ascending."
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/height_lab.py",
+      "line": 45,
+      "name": "primitive_lift",
+      "signature": "x: int, y: int, t: Fraction",
+      "docstring_first_line": "Homogeneous lift [F:G] of N_t, both represented in degree d."
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/height_lab.py",
+      "line": 65,
+      "name": "solve_exact_many",
+      "signature": "matrix: list[list[int]], rhs: list[list[int]]",
+      "docstring_first_line": "Gaussian elimination with multiple RHS columns over the rationals."
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/height_lab.py",
+      "line": 84,
+      "name": "convolution",
+      "signature": "a: list[int], b: list[int]",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/height_lab.py",
+      "line": 92,
+      "name": "height_certificate",
+      "signature": "f: list[int], g: list[int]",
+      "docstring_first_line": "Exact Bezout certificate for a uniform one-step height error bound."
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/height_lab.py",
+      "line": 129,
+      "name": "normalize",
+      "signature": "r: int, s: int",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/height_lab.py",
+      "line": 139,
+      "name": "exact_step_fraction",
+      "signature": "x: int, y: int, t: Fraction, q: Fraction",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/height_lab.py",
+      "line": 146,
+      "name": "valuation",
+      "signature": "n: int, p: int",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/height_lab.py",
+      "line": 156,
+      "name": "local_sphere_audit",
+      "signature": "x: int, y: int, t: Fraction, p: int",
+      "docstring_first_line": "Symbolic local Green values when p>d and v_p(t)=-h<0."
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/height_lab.py",
+      "line": 190,
+      "name": "orbit_height",
+      "signature": "x: int, y: int, t: Fraction, *, iterations=5, bit_cap=200000, primes=(2, 3, 5, 7, 11, 13)",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/height_lab.py",
+      "line": 273,
+      "name": "run",
+      "signature": "iterations=5, bit_cap=200000",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/height_lab.py",
+      "line": 289,
+      "name": "main",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/plot_stage03.py",
+      "line": 19,
+      "name": "style",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/plot_stage03.py",
+      "line": 26,
+      "name": "basin",
+      "signature": "n, size=520, steps=60",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/plot_stage03.py",
+      "line": 57,
+      "name": "flower",
+      "signature": "ax, A, x, B, y, C, z, color, title",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/plot_stage03.py",
+      "line": 76,
+      "name": "make_flowers",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/plot_stage03.py",
+      "line": 104,
+      "name": "make_heights",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/plot_stage03.py",
+      "line": 156,
+      "name": "make_cycle",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/plot_stage03.py",
+      "line": 166,
+      "name": "make_cycle.newton",
+      "signature": "t",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/resultant_ledger.py",
+      "line": 12,
+      "name": "bareiss_determinant",
+      "signature": "matrix",
+      "docstring_first_line": "Fraction-free determinant with exact divisibility checks."
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/resultant_ledger.py",
+      "line": 34,
+      "name": "homogeneous_resultant_abs",
+      "signature": "f, g",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/resultant_ledger.py",
+      "line": 44,
+      "name": "formula",
+      "signature": "x, y, t",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/resultant_ledger.py",
+      "line": 60,
+      "name": "factor_integer",
+      "signature": "n",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "03_arithmetic_audit/resultant_ledger.py",
+      "line": 73,
+      "name": "run",
+      "signature": "",
+      "docstring_first_line": ""
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "run_collection.py",
+      "line": 23,
+      "name": "verify_collection",
+      "signature": "",
+      "docstring_first_line": "Verify every indexed payload against the collection-level manifest."
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "run_collection.py",
+      "line": 41,
+      "name": "run_program",
+      "signature": "path, label",
+      "docstring_first_line": "Run an included program; display details if an assertion or command fails."
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "run_collection.py",
+      "line": 52,
+      "name": "reproduce",
+      "signature": "working, *, include_originals=False, plots=False",
+      "docstring_first_line": "Rerun audited certificates in a disposable or separately saved copy."
+    },
+    {
+      "language": "Python",
+      "kind": "function or method",
+      "file": "run_collection.py",
+      "line": 86,
+      "name": "main",
+      "signature": "",
+      "docstring_first_line": ""
+    }
+  ]
+}

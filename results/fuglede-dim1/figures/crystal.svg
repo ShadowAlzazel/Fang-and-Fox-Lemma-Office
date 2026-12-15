@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" width="720" height="500" role="img" aria-label="divisor lattice of 180">
+<rect width="720" height="500" fill="#ffffff"/>
+<text x="20.0" y="30.0" font-size="12.5" font-family="Helvetica, Arial, sans-serif" font-weight="normal" fill="#1b2230" text-anchor="start">The divisor lattice of 180 = 2²·3²·5, coloured by the shadows of A + B = Z₁₈₀ (|A| = 30, |B| = 6, a mixed-radix digit tiling).</text>
+<text x="20.0" y="48.0" font-size="12.5" font-family="Helvetica, Arial, sans-serif" font-weight="normal" fill="#586275" text-anchor="start">Each node d is the class of roots of unity of order d; the tiling forces every d > 1 into S_A or S_B.</text>
+<line x1="250" y1="440" x2="370" y2="420" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="250" y1="440" x2="180" y2="385" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="250" y1="440" x2="410" y2="290" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="410" y1="290" x2="530" y2="270" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="410" y1="290" x2="340" y2="235" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="180" y1="385" x2="300" y2="365" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="180" y1="385" x2="110" y2="330" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="180" y1="385" x2="340" y2="235" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="340" y1="235" x2="460" y2="215" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="340" y1="235" x2="270" y2="180" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="110" y1="330" x2="230" y2="310" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="110" y1="330" x2="270" y2="180" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="270" y1="180" x2="390" y2="160" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="370" y1="420" x2="490" y2="400" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="370" y1="420" x2="300" y2="365" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="370" y1="420" x2="530" y2="270" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="530" y1="270" x2="650" y2="250" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="530" y1="270" x2="460" y2="215" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="300" y1="365" x2="420" y2="345" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="300" y1="365" x2="230" y2="310" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="300" y1="365" x2="460" y2="215" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="460" y1="215" x2="580" y2="195" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="460" y1="215" x2="390" y2="160" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="230" y1="310" x2="350" y2="290" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="230" y1="310" x2="390" y2="160" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="390" y1="160" x2="510" y2="140" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="490" y1="400" x2="420" y2="345" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="490" y1="400" x2="650" y2="250" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="650" y1="250" x2="580" y2="195" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="420" y1="345" x2="350" y2="290" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="420" y1="345" x2="580" y2="195" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="580" y1="195" x2="510" y2="140" stroke="#d8dde7" stroke-width="1.5"/>
+<line x1="350" y1="290" x2="510" y2="140" stroke="#d8dde7" stroke-width="1.5"/>
+<circle cx="250" cy="440" r="17" fill="#ffffff" stroke="#1b2230" stroke-width="2"><title>d = 1: trivial</title></circle>
+<text x="250.0" y="444.0" font-size="11" font-family="Menlo, monospace" font-weight="bold" fill="#1b2230" text-anchor="middle">1</text>
+<circle cx="410" cy="290" r="17" fill="#cf5428" stroke="#ffffff" stroke-width="2"><title>d = 5: Phi divides A</title></circle>
+<text x="410.0" y="294.0" font-size="11" font-family="Menlo, monospace" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+<circle cx="180" cy="385" r="17" fill="#cf5428" stroke="#ffffff" stroke-width="2"><title>d = 3: Phi divides A</title></circle>
+<text x="180.0" y="389.0" font-size="11" font-family="Menlo, monospace" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+<circle cx="340" cy="235" r="17" fill="#cf5428" stroke="#ffffff" stroke-width="2"><title>d = 15: Phi divides A</title></circle>
+<text x="340.0" y="239.0" font-size="11" font-family="Menlo, monospace" font-weight="bold" fill="#ffffff" text-anchor="middle">15</text>
+<circle cx="110" cy="330" r="17" fill="#2563b8" stroke="#ffffff" stroke-width="2"><title>d = 9: Phi divides B</title></circle>
+<text x="110.0" y="334.0" font-size="11" font-family="Menlo, monospace" font-weight="bold" fill="#ffffff" text-anchor="middle">9</text>
+<circle cx="270" cy="180" r="17" fill="#cf5428" stroke="#ffffff" stroke-width="2"><title>d = 45: Phi divides A</title></circle>
+<text x="270.0" y="184.0" font-size="11" font-family="Menlo, monospace" font-weight="bold" fill="#ffffff" text-anchor="middle">45</text>
+<circle cx="370" cy="420" r="17" fill="#cf5428" stroke="#ffffff" stroke-width="2"><title>d = 2: Phi divides A</title></circle>
+<text x="370.0" y="424.0" font-size="11" font-family="Menlo, monospace" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+<circle cx="530" cy="270" r="17" fill="#cf5428" stroke="#ffffff" stroke-width="2"><title>d = 10: Phi divides A</title></circle>
+<text x="530.0" y="274.0" font-size="11" font-family="Menlo, monospace" font-weight="bold" fill="#ffffff" text-anchor="middle">10</text>
+<circle cx="300" cy="365" r="17" fill="#cf5428" stroke="#ffffff" stroke-width="2"><title>d = 6: Phi divides A</title></circle>
+<text x="300.0" y="369.0" font-size="11" font-family="Menlo, monospace" font-weight="bold" fill="#ffffff" text-anchor="middle">6</text>
+<circle cx="460" cy="215" r="17" fill="#cf5428" stroke="#ffffff" stroke-width="2"><title>d = 30: Phi divides A</title></circle>
+<text x="460.0" y="219.0" font-size="11" font-family="Menlo, monospace" font-weight="bold" fill="#ffffff" text-anchor="middle">30</text>
+<circle cx="230" cy="310" r="17" fill="#2563b8" stroke="#ffffff" stroke-width="2"><title>d = 18: Phi divides B</title></circle>
+<text x="230.0" y="314.0" font-size="11" font-family="Menlo, monospace" font-weight="bold" fill="#ffffff" text-anchor="middle">18</text>
+<circle cx="390" cy="160" r="17" fill="#cf5428" stroke="#ffffff" stroke-width="2"><title>d = 90: Phi divides A</title></circle>
+<text x="390.0" y="164.0" font-size="11" font-family="Menlo, monospace" font-weight="bold" fill="#ffffff" text-anchor="middle">90</text>
+<circle cx="490" cy="400" r="17" fill="#2563b8" stroke="#ffffff" stroke-width="2"><title>d = 4: Phi divides B</title></circle>
+<text x="490.0" y="404.0" font-size="11" font-family="Menlo, monospace" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+<circle cx="650" cy="250" r="17" fill="#cf5428" stroke="#ffffff" stroke-width="2"><title>d = 20: Phi divides A</title></circle>
+<text x="650.0" y="254.0" font-size="11" font-family="Menlo, monospace" font-weight="bold" fill="#ffffff" text-anchor="middle">20</text>
+<circle cx="420" cy="345" r="17" fill="#cf5428" stroke="#ffffff" stroke-width="2"><title>d = 12: Phi divides A</title></circle>
+<text x="420.0" y="349.0" font-size="11" font-family="Menlo, monospace" font-weight="bold" fill="#ffffff" text-anchor="middle">12</text>
+<circle cx="580" cy="195" r="17" fill="#cf5428" stroke="#ffffff" stroke-width="2"><title>d = 60: Phi divides A</title></circle>
+<text x="580.0" y="199.0" font-size="11" font-family="Menlo, monospace" font-weight="bold" fill="#ffffff" text-anchor="middle">60</text>
+<circle cx="350" cy="290" r="17" fill="#2563b8" stroke="#ffffff" stroke-width="2"><title>d = 36: Phi divides B</title></circle>
+<text x="350.0" y="294.0" font-size="11" font-family="Menlo, monospace" font-weight="bold" fill="#ffffff" text-anchor="middle">36</text>
+<circle cx="510" cy="140" r="17" fill="#cf5428" stroke="#ffffff" stroke-width="2"><title>d = 180: Phi divides A</title></circle>
+<text x="510.0" y="144.0" font-size="11" font-family="Menlo, monospace" font-weight="bold" fill="#ffffff" text-anchor="middle">180</text>
+<rect x="560" y="400" width="12" height="12" rx="3" fill="#cf5428"/>
+<text x="580.0" y="410.0" font-size="12" font-family="Helvetica, Arial, sans-serif" font-weight="normal" fill="#1b2230" text-anchor="start">in S_A</text>
+<rect x="560" y="422" width="12" height="12" rx="3" fill="#2563b8"/>
+<text x="580.0" y="432.0" font-size="12" font-family="Helvetica, Arial, sans-serif" font-weight="normal" fill="#1b2230" text-anchor="start">in S_B</text>
+<rect x="560" y="444" width="12" height="12" rx="3" fill="#1b2230"/>
+<text x="580.0" y="454.0" font-size="12" font-family="Helvetica, Arial, sans-serif" font-weight="normal" fill="#1b2230" text-anchor="start">in both</text>
+<text x="20.0" y="488.0" font-size="11.5" font-family="Helvetica, Arial, sans-serif" font-weight="normal" fill="#586275" text-anchor="start">Axes: right = powers of 2, back-left = powers of 3, up = the factor 5. Fuglede for Z₁₈₀ is a statement about such colourings.</text>
+</svg>

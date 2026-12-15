@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Beal Belyi–Newton Explorer · Stage 02</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --panel: #121722;
+    --panel-2: #182030;
+    --border: #263147;
+    --text: #e6edf7;
+    --muted: #8fa1bf;
+    --gold: #f5c451;
+    --cyan: #58d5e8;
+    --rose: #f26d85;
+    --emerald: #4ade80;
+    --violet: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.45;
+  }
+  header {
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #131926 0%, #0b0e14 100%);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.18rem;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+  }
+  header .sub {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 2px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--gold);
+  }
+  .badge.proven { color: var(--emerald); border-color: rgba(74, 222, 128, 0.35); }
+  .badge.audit { color: var(--rose); border-color: rgba(242, 109, 133, 0.35); }
+
+  .controls-bar {
+    padding: 12px 22px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+  .ctrl-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--panel-2);
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 0.84rem;
+  }
+  select, button, input[type="number"] {
+    background: #0d121c;
+    color: var(--text);
+    border: 1px solid #30405d;
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 0.83rem;
+  }
+  button {
+    cursor: pointer;
+    font-weight: 550;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  button:hover { border-color: var(--gold); background: #161f30; }
+  button.active { border-color: var(--gold); color: var(--gold); background: rgba(245, 196, 81, 0.1); }
+
+  main {
+    padding: 16px 22px 28px;
+    max-width: 1520px;
+    margin: 0 auto;
+  }
+  .planes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-head {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: rgba(24, 32, 48, 0.65);
+  }
+  .card-head h2 {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 600;
+  }
+  .card-head .hint {
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+  .canvas-wrap {
+    position: relative;
+    background: #07090e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: crosshair;
+  }
+  .card-foot {
+    padding: 10px 14px;
+    border-top: 1px solid var(--border);
+    font-size: 0.81rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--text); }
+  .gold { color: var(--gold); }
+  .cyan { color: var(--cyan); }
+  .emerald { color: var(--emerald); }
+  .rose { color: var(--rose); }
+
+  .metrics-strip {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .metric-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px;
+  }
+  .metric-box .label {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+  .metric-box .val {
+    margin-top: 4px;
+    font-size: 1.02rem;
+    font-weight: 650;
+  }
+  .metric-box .desc {
+    margin-top: 3px;
+    font-size: 0.77rem;
+    color: var(--muted);
+  }
+
+  .bottom-section {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
+    gap: 16px;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+  .dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .lift-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 14px;
+    border-top: 1px solid var(--border);
+    background: #0f1420;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Beal Belyi–Newton Lab · Stage 02 <span class="badge">UNICRITICAL GIFT</span> <span class="badge proven">PARITY DICHOTOMY</span></h1>
+    <div class="sub">
+      Explore the 1D unicritical parameter plane of $N_{x,y;t}$ seeded at $w_{x,y}=\frac{x-1}{x+y-2}$, fractal Voronoi root basins, real-axis bifurcation cascades, and the 3-arm Beal epicycle flower.
+    </div>
+  </div>
+  <div class="badge audit">OFFLINE LAB · NO CLAIMS BEYOND PROVEN LEMMAS</div>
+</header>
+
+<div class="controls-bar">
+  <div class="ctrl-group">
+    <label for="presetSel">Look-Alike Control:</label>
+    <select id="presetSel">
+      <option value="c1">C1 · Hyperbolic Exp-2: 13² + 7³ = 2⁹  (2,3)</option>
+      <option value="c2">C2 · Hyperbolic Exp-2: 7² + 2⁵ = 3⁴  (2,5)</option>
+      <option value="c3">C3 · Non-Coprime Beal: 3³ + 6³ = 3⁵  (3,3)</option>
+      <option value="c4">C4 · Non-Coprime Beal: 7³ + 7⁴ = 14³ (3,4)</option>
+      <option value="c5">C5 · Coprime Near-Miss: 5³ + 6³ ≈ 7³ (3,3)</option>
+    </select>
+  </div>
+
+  <div class="ctrl-group">
+    <label>Exponents (x, y):</label>
+    <input id="xInput" type="number" min="2" max="6" value="2" style="width:52px" />
+    <input id="yInput" type="number" min="2" max="6" value="3" style="width:52px" />
+    <button id="applyXYBtn">Apply</button>
+  </div>
+
+  <div class="ctrl-group">
+    <span>Zoom t-Plane:</span>
+    <button id="zoomWideBtn">Wide</button>
+    <button id="zoomMinusBtn">Misiurewicz t⁻</button>
+    <button id="zoomPlusBtn">Misiurewicz t⁺</button>
+    <button id="zoomInBtn">Zoom ×2</button>
+    <button id="zoomOutBtn">Zoom ÷2</button>
+  </div>
+</div>
+
+<main>
+  <div class="planes-grid">
+    <!-- Left: Parameter t-Plane -->
+    <div class="card">
+      <div class="card-head">
+        <h2>Parameter t-Plane (Mandelbrot Copies &amp; S₃/C₃ Lifts)</h2>
+        <span class="hint">Click to pick t · Shift+Click to zoom in</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="tCanvas" width="520" height="420"></canvas>
+      </div>
+      <div class="lift-buttons" id="liftButtons"></div>
+      <div class="card-foot">
+        <div class="legend">
+          <span><i class="dot" style="background:#f5c451"></i>Period 2</span>
+          <span><i class="dot" style="background:#4ade80"></i>Period 3</span>
+          <span><i class="dot" style="background:#f26d85"></i>Period 4</span>
+          <span><i class="dot" style="background:#a78bfa"></i>Period ≥5 / Chaos</span>
+          <span><i class="dot" style="background:#ffffff"></i>Selected t</span>
+        </div>
+        <span class="mono" id="tCoordReadout">t = -0.4927 + 0.0000i</span>
+      </div>
+    </div>
+
+    <!-- Right: Dynamical T-Plane -->
+    <div class="card">
+      <div class="card-head">
+        <h2>Dynamical T-Plane (Fractal Voronoi Root Basins &amp; Seed Orbit)</h2>
+        <span class="hint">White × = roots · Cyan ○ = w_{x,y} · Gold = orbit</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="zCanvas" width="520" height="420"></canvas>
+      </div>
+      <div class="card-foot">
+        <span>Unique Free Critical Seed: <span class="mono cyan" id="seedReadout">w = 1/3</span></span>
+        <span>Orbit Status: <span class="mono gold" id="orbitStatusReadout">Computing...</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Mathematical Diagnostics -->
+  <div class="metrics-strip">
+    <div class="metric-box">
+      <div class="label">Parity Regime (Theorem 2.1)</div>
+      <div class="val" id="parityVal">Even–Odd</div>
+      <div class="desc" id="parityDesc">Zero real roots on (−∞, 0); real Mandelbrot copies live on (−∞, 0).</div>
+    </div>
+    <div class="metric-box">
+      <div class="label">Cycle / Root Classification</div>
+      <div class="val" id="cycleVal">—</div>
+      <div class="desc" id="cycleDesc">Period and convergence behavior of N^n(w).</div>
+    </div>
+    <div class="metric-box">
+      <div class="label">Exact Multiplier |λ| (Prop 2.3)</div>
+      <div class="val" id="multVal">—</div>
+      <div class="desc" id="multDesc">Inside Mandelbrot component iff 0 ≤ |λ| &lt; 1.</div>
+    </div>
+    <div class="metric-box">
+      <div class="label">Misiurewicz Pre-Poles (t⁻, t⁺)</div>
+      <div class="val" id="poleVal">—</div>
+      <div class="desc" id="poleDesc">Exact t where N(w)=0 or N(w)=1 (lands on ∞ in 2 steps).</div>
+    </div>
+  </div>
+
+  <!-- Bottom Row: Bifurcation Diagram & Beal Epicycle Flower -->
+  <div class="bottom-section">
+    <div class="card">
+      <div class="card-head">
+        <h2>Real-Axis Bifurcation Diagram (Parity Dichotomy Proof-in-Action)</h2>
+        <span class="hint" id="bifurcHint">Ray t ∈ (−3.0, −0.01)</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="bifCanvas" width="520" height="270"></canvas>
+      </div>
+      <div class="card-foot">
+        <span id="bifurcCaption">Click along this diagram to jump t straight onto the real ray.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>3-Arm Beal Epicycle Flower: F(1 + iτ) = Aˣe^{iτx ln A} + Bʸe^{iτy ln B} − Cᶻe^{iτz ln C}</h2>
+        <span class="hint">Hits origin at τ = 0 iff Aˣ + Bʸ = Cᶻ</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="flowerCanvas" width="520" height="270"></canvas>
+      </div>
+      <div class="card-foot">
+        <span class="mono" id="flowerReadout">13² + 7³ − 2⁹ = 0</span>
+        <span id="flowerClosureNote">Coprime bases → incommensurate frequencies (non-closing flower)</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+// ============================================================================
+// Exact Belyi-Beta Polynomial & Complex Arithmetic Helpers
+// ============================================================================
+
+function factorial(n) {
+  let r = 1;
+  for (let i = 2; i <= n; i++) r *= i;
+  return r;
+}
+
+function comb(n, k) {
+  if (k < 0 || k > n) return 0;
+  k = Math.min(k, n - k);
+  let num = 1, den = 1;
+  for (let i = 1; i <= k; i++) {
+    num *= (n - k + i);
+    den *= i;
+  }
+  return Math.round(num / den);
+}
+
+function buildBetaModel(x, y) {
+  const d = x + y - 1;
+  const K = factorial(d) / (factorial(x - 1) * factorial(y - 1));
+  const coeffs = new Array(d + 1).fill(0);
+  for (let j = 0; j < y; j++) {
+    const sign = (j % 2 === 1) ? -1 : 1;
+    coeffs[x + j] = sign * comb(d, x + j) * comb(x + j - 1, j);
+  }
+  const w = (x - 1) / (d - 1);
+  const bw = evalPolyReal(coeffs, w);
+  const bpw = K * Math.pow(w, x - 1) * Math.pow(1 - w, y - 1);
+  const tMinus = bw - w * bpw;
+  const tPlus = bw + (1 - w) * bpw;
+  return { x, y, d, K, coeffs, w, bw, bpw, tMinus, tPlus };
+}
+
+function evalPolyReal(coeffs, T) {
+  let acc = 0;
+  for (let i = coeffs.length - 1; i >= 0; i--) acc = acc * T + coeffs[i];
+  return acc;
+}
+
+// Complex ops as [re, im] for zero-allocation speed in pixel loops
+function cMul(ar, ai, br, bi) { return [ar * br - ai * bi, ar * bi + ai * br]; }
+
+function evalBetaComplex(coeffs, zr, zi) {
+  let rr = 0, ri = 0;
+  for (let i = coeffs.length - 1; i >= 0; i--) {
+    const nr = rr * zr - ri * zi + coeffs[i];
+    const ni = rr * zi + ri * zr;
+    rr = nr; ri = ni;
+  }
+  return [rr, ri];
+}
+
+function evalBetaPrimeComplex(model, zr, zi) {
+  // K * z^(x-1) * (1 - z)^(y-1)
+  let pr = model.K, pi = 0;
+  for (let i = 0; i < model.x - 1; i++) {
+    const nr = pr * zr - pi * zi;
+    const ni = pr * zi + pi * zr;
+    pr = nr; pi = ni;
+  }
+  const omr = 1 - zr, omi = -zi;
+  for (let i = 0; i < model.y - 1; i++) {
+    const nr = pr * omr - pi * omi;
+    const ni = pr * omi + pi * omr;
+    pr = nr; pi = ni;
+  }
+  return [pr, pi];
+}
+
+function newtonStep(model, tr, ti, zr, zi) {
+  const [vr, vi] = evalBetaComplex(model.coeffs, zr, zi);
+  const [bpr, bpi] = evalBetaPrimeComplex(model, zr, zi);
+  const denom = bpr * bpr + bpi * bpi;
+  if (denom < 1e-28 || !Number.isFinite(denom)) return [NaN, NaN, NaN, NaN];
+  const fr = vr - tr, fi = vi - ti;
+  const dr = (fr * bpr + fi * bpi) / denom;
+  const di = (fi * bpr - fr * bpi) / denom;
+  return [zr - dr, zi - di, dr, di];
+}
+
+function newtonDeriv(model, zr, zi, znr, zni) {
+  // N'(z) = (z - N(z)) * ((x-1) - (d-1)*z) / (z * (1 - z))
+  const dxr = zr - znr, dxi = zi - zni;
+  const nr = (model.x - 1) - (model.d - 1) * zr;
+  const ni = -(model.d - 1) * zi;
+  const topR = dxr * nr - dxi * ni;
+  const topI = dxr * ni + dxi * nr;
+  const denR = zr * (1 - zr) + zi * zi;
+  const denI = zi * (1 - 2 * zr);
+  const den2 = denR * denR + denI * denI;
+  if (den2 < 1e-28) return [NaN, NaN];
+  return [(topR * denR + topI * denI) / den2, (topI * denR - topR * denI) / den2];
+}
+
+// Find all d complex roots of beta(T) - t = 0 via Durand-Kerner
+function findRoots(model, tr, ti) {
+  const d = model.d;
+  const ad = model.coeffs[d];
+  const R = 1.15 + Math.pow(Math.hypot(tr, ti) / Math.abs(ad) + 0.1, 1 / d);
+  const roots = [];
+  for (let k = 0; k < d; k++) {
+    const ang = (2 * Math.PI * k) / d + 0.314159;
+    roots.push([R * Math.cos(ang), R * Math.sin(ang)]);
+  }
+  for (let iter = 0; iter < 65; iter++) {
+    let maxStep = 0;
+    for (let k = 0; k < d; k++) {
+      const [zr, zi] = roots[k];
+      const [vr, vi] = evalBetaComplex(model.coeffs, zr, zi);
+      const pr = (vr - tr) / ad, pi = (vi - ti) / ad;
+      let qr = 1, qi = 0;
+      for (let j = 0; j < d; j++) {
+        if (j === k) continue;
+        const dr = zr - roots[j][0], di = zi - roots[j][1];
+        const nr = qr * dr - qi * di;
+        const ni = qr * di + qi * dr;
+        qr = nr; qi = ni;
+      }
+      const q2 = qr * qr + qi * qi;
+      if (q2 < 1e-28) continue;
+      const sr = (pr * qr + pi * qi) / q2;
+      const si = (pi * qr - pr * qi) / q2;
+      roots[k][0] -= sr;
+      roots[k][1] -= si;
+      maxStep = Math.max(maxStep, Math.hypot(sr, si));
+    }
+    if (maxStep < 1e-12) break;
+  }
+  // Sort deterministically by angle for consistent basin coloring
+  roots.sort((a, b) => Math.atan2(a[1], a[0]) - Math.atan2(b[1], b[0]));
+  return roots;
+}
+
+// ============================================================================
+// Look-Alike Control Presets
+// ============================================================================
+
+const PRESETS = {
+  c1: { name: "13² + 7³ = 2⁹", A: 13, x: 2, B: 7, y: 3, C: 2, z: 9, defaultLift: 2 },
+  c2: { name: "7² + 2⁵ = 3⁴", A: 7, x: 2, B: 2, y: 5, C: 3, z: 4, defaultLift: 2 },
+  c3: { name: "3³ + 6³ = 3⁵", A: 3, x: 3, B: 6, y: 3, C: 3, z: 5, defaultLift: 3 },
+  c4: { name: "7³ + 7⁴ = 14³", A: 7, x: 3, B: 7, y: 4, C: 14, z: 3, defaultLift: 1 },
+  c5: { name: "5³ + 6³ ≈ 7³", A: 5, x: 3, B: 6, y: 3, C: 7, z: 3, defaultLift: 3 },
+};
+
+function c3Mobius(tReal) {
+  // M_omega(t) = (t + omega) / (omega * t + 1), omega = -0.5 + i*sqrt(3)/2
+  const wr = -0.5, wi = Math.sqrt(3) / 2;
+  const nr = tReal + wr, ni = wi;
+  const dr = wr * tReal + 1, di = wi * tReal;
+  const d2 = dr * dr + di * di;
+  return [(nr * dr + ni * di) / d2, (ni * dr - nr * di) / d2];
+}
+
+function getPresetLifts(p) {
+  const Ax = Math.pow(p.A, p.x), By = Math.pow(p.B, p.y), Cz = Math.pow(p.C, p.z);
+  const t0 = Ax / Cz, t1 = Cz / Ax, t2 = -Ax / By;
+  const m0 = c3Mobius(t0);
+  const m2 = c3Mobius(t2);
+  return [
+    { label: "t₀ = Aˣ/Cᶻ", tr: t0, ti: 0 },
+    { label: "t₁ = Cᶻ/Aˣ", tr: t1, ti: 0 },
+    { label: "t₂ = −Aˣ/Bʸ", tr: t2, ti: 0 },
+    { label: "M_ω(t₀) [C₃]", tr: m0[0], ti: m0[1] },
+    { label: "M_ω(t₂) [C₃]", tr: m2[0], ti: m2[1] },
+  ];
+}
+
+// ============================================================================
+// Application State
+// ============================================================================
+
+let state = {
+  presetKey: "c1",
+  model: buildBetaModel(2, 3),
+  tr: -169 / 343,
+  ti: 0,
+  tView: { cx: 0.4, cy: 0.0, halfW: 2.6 },
+};
+
+const ROOT_PALETTE = [
+  [56, 189, 248],  // sky
+  [244, 114, 182], // pink
+  [52, 211, 153],  // emerald
+  [167, 139, 250], // violet
+  [251, 146, 60],  // orange
+  [96, 165, 250],  // blue
+  [250, 204, 21],  // yellow
+  [45, 212, 191],  // teal
+  [248, 113, 113], // red
+  [192, 132, 252], // purple
+  [163, 230, 53],  // lime
+];
+
+// ============================================================================
+// Orbit Analyzer (High-Precision Tail + Exact Cycle Multiplier)
+// ============================================================================
+
+function analyzeOrbit(model, tr, ti, maxIter = 260) {
+  let zr = model.w, zi = 0;
+  const pts = [[zr, zi]];
+  for (let n = 1; n <= maxIter; n++) {
+    const [znr, zni, dr, di] = newtonStep(model, tr, ti, zr, zi);
+    if (!Number.isFinite(znr) || !Number.isFinite(zni) || Math.hypot(znr, zni) > 1e7) {
+      return { status: "POLE_ESCAPE", period: 0, pts, mult: null, steps: n };
+    }
+    zr = znr; zi = zni;
+    pts.push([zr, zi]);
+    if (Math.hypot(dr, di) < 1e-8) {
+      const [vr, vi] = evalBetaComplex(model.coeffs, zr, zi);
+      if (Math.hypot(vr - tr, vi - ti) < 1e-5) {
+        const isReal = Math.abs(zi) < 1e-5;
+        return {
+          status: isReal ? "ROOT_REAL" : "ROOT_COMPLEX",
+          period: 1,
+          pts,
+          mult: [0, 0],
+          steps: n,
+        };
+      }
+    }
+  }
+  const last = pts[pts.length - 1];
+  for (let p = 2; p <= 24; p++) {
+    const prev = pts[pts.length - 1 - p];
+    if (Math.hypot(last[0] - prev[0], last[1] - prev[1]) < 1e-4) {
+      // Exact multiplier via Proposition 2.3
+      let mr = 1, mi = 0;
+      for (let j = 0; j < p; j++) {
+        const a = pts[pts.length - p + j];
+        const b = pts[pts.length - p + ((j + 1) % p)];
+        const [dr, di] = newtonDeriv(model, a[0], a[1], b[0], b[1]);
+        const nr = mr * dr - mi * di;
+        const ni = mr * di + mi * dr;
+        mr = nr; mi = ni;
+      }
+      return { status: "CYCLE", period: p, pts, mult: [mr, mi], steps: maxIter };
+    }
+  }
+  return { status: "CHAOTIC", period: 0, pts, mult: null, steps: maxIter };
+}
+
+// ============================================================================
+// Canvas 1: Parameter t-Plane Renderer
+// ============================================================================
+
+function renderTPlane() {
+  const canvas = document.getElementById("tCanvas");
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const img = ctx.createImageData(W, H);
+  const data = img.data;
+  const model = state.model;
+  const { cx, cy, halfW } = state.tView;
+  const halfH = halfW * (H / W);
+  const maxIter = 72;
+
+  const trailR = new Float64Array(16);
+  const trailI = new Float64Array(16);
+
+  for (let py = 0; py < H; py++) {
+    const ti = cy + halfH - (py / (H - 1)) * 2 * halfH;
+    for (let px = 0; px < W; px++) {
+      const tr = cx - halfW + (px / (W - 1)) * 2 * halfW;
+      let zr = model.w, zi = 0;
+      let converged = false;
+      let escaped = false;
+      let iter = 0;
+
+      for (iter = 1; iter <= maxIter; iter++) {
+        const [znr, zni, dr, di] = newtonStep(model, tr, ti, zr, zi);
+        if (!Number.isFinite(znr) || Math.abs(znr) + Math.abs(zni) > 1e6) {
+          escaped = true;
+          break;
+        }
+        zr = znr; zi = zni;
+        if (iter > maxIter - 16) {
+          trailR[iter - (maxIter - 16) - 1] = zr;
+          trailI[iter - (maxIter - 16) - 1] = zi;
+        }
+        if (dr * dr + di * di < 1e-11) {
+          converged = true;
+          break;
+        }
+      }
+
+      const idx = (py * W + px) * 4;
+      if (converged) {
+        const ang = Math.atan2(zi, zr);
+        const hue = (ang + Math.PI) / (2 * Math.PI);
+        const shade = 0.22 + 0.68 * Math.exp(-iter / 24);
+        data[idx]     = Math.floor((0.45 + 0.45 * Math.cos(2 * Math.PI * hue)) * 255 * shade);
+        data[idx + 1] = Math.floor((0.45 + 0.45 * Math.cos(2 * Math.PI * (hue + 0.33))) * 255 * shade);
+        data[idx + 2] = Math.floor((0.45 + 0.45 * Math.cos(2 * Math.PI * (hue + 0.67))) * 255 * shade);
+      } else if (escaped) {
+        data[idx] = 28; data[idx + 1] = 34; data[idx + 2] = 48;
+      } else {
+        // Non-converging -> Mandelbrot copy or chaotic window! Detect period.
+        let per = 0;
+        const lr = trailR[15], li = trailI[15];
+        for (let p = 2; p <= 12; p++) {
+          const dr = lr - trailR[15 - p], di = li - trailI[15 - p];
+          if (dr * dr + di * di < 1e-5) { per = p; break; }
+        }
+        if (per === 2)      { data[idx] = 245; data[idx + 1] = 196; data[idx + 2] = 81; }
+        else if (per === 3) { data[idx] = 74;  data[idx + 1] = 222; data[idx + 2] = 128; }
+        else if (per === 4) { data[idx] = 242; data[idx + 1] = 109; data[idx + 2] = 133; }
+        else if (per >= 5)  { data[idx] = 167; data[idx + 1] = 139; data[idx + 2] = 250; }
+        else                { data[idx] = 15;  data[idx + 1] = 18;  data[idx + 2] = 28; }
+      }
+      data[idx + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+
+  // Coordinate helpers
+  const toX = r => ((r - (cx - halfW)) / (2 * halfW)) * W;
+  const toY = im => ((cy + halfH - im) / (2 * halfH)) * H;
+
+  // Axes and [0, 1] monotonic interval
+  ctx.strokeStyle = "rgba(255,255,255,0.22)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(0, toY(0)); ctx.lineTo(W, toY(0));
+  ctx.moveTo(toX(0), 0); ctx.lineTo(toX(0), H);
+  ctx.stroke();
+
+  // Highlight (0, 1) monotonic trap
+  ctx.strokeStyle = "rgba(88, 213, 232, 0.7)";
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(toX(0), toY(0));
+  ctx.lineTo(toX(1), toY(0));
+  ctx.stroke();
+
+  // Misiurewicz pre-poles t- and t+
+  for (const [val, lbl] of [[model.tMinus, "t⁻"], [model.tPlus, "t⁺"]]) {
+    const mx = toX(val), my = toY(0);
+    if (mx >= -10 && mx <= W + 10 && my >= -10 && my <= H + 10) {
+      ctx.fillStyle = "#f26d85";
+      ctx.beginPath();
+      ctx.arc(mx, my, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = "11px monospace";
+      ctx.fillText(lbl, mx + 5, my - 6);
+    }
+  }
+
+  // Preset S3 / C3 markers
+  const preset = PRESETS[state.presetKey];
+  if (preset && preset.x === model.x && preset.y === model.y) {
+    for (const lift of getPresetLifts(preset)) {
+      const lx = toX(lift.tr), ly = toY(lift.ti);
+      if (lx >= -10 && lx <= W + 10 && ly >= -10 && ly <= H + 10) {
+        ctx.strokeStyle = "#58d5e8";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(lx, ly, 5.5, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+  }
+
+  // Selected t crosshair
+  const sx = toX(state.tr), sy = toY(state.ti);
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(sx, sy, 6.5, 0, Math.PI * 2);
+  ctx.moveTo(sx - 11, sy); ctx.lineTo(sx + 11, sy);
+  ctx.moveTo(sx, sy - 11); ctx.lineTo(sx, sy + 11);
+  ctx.stroke();
+}
+
+// ============================================================================
+// Canvas 2: Dynamical T-Plane (Fractal Voronoi Basins & Critical Orbit)
+// ============================================================================
+
+function renderZPlane(orbitInfo) {
+  const canvas = document.getElementById("zCanvas");
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const img = ctx.createImageData(W, H);
+  const data = img.data;
+  const model = state.model;
+  const roots = findRoots(model, state.tr, state.ti);
+
+  // Auto-frame around roots and [0, 1]
+  let maxR = 1.65;
+  for (const r of roots) maxR = Math.max(maxR, Math.hypot(r[0] - 0.5, r[1]) * 1.35);
+  maxR = Math.min(maxR, 6.0);
+  const cx = 0.5, cy = 0.0, halfW = maxR, halfH = halfW * (H / W);
+  const maxIter = 44;
+
+  for (let py = 0; py < H; py++) {
+    const z0i = cy + halfH - (py / (H - 1)) * 2 * halfH;
+    for (let px = 0; px < W; px++) {
+      const z0r = cx - halfW + (px / (W - 1)) * 2 * halfW;
+      let zr = z0r, zi = z0i;
+      let hitRoot = -1;
+      let iter = 0;
+
+      for (iter = 1; iter <= maxIter; iter++) {
+        const [znr, zni, dr, di] = newtonStep(model, state.tr, state.ti, zr, zi);
+        if (!Number.isFinite(znr) || Math.abs(znr) + Math.abs(zni) > 1e6) break;
+        zr = znr; zi = zni;
+        if (dr * dr + di * di < 1e-8) {
+          let best = 1e9, bestIdx = -1;
+          for (let k = 0; k < roots.length; k++) {
+            const dist = Math.hypot(zr - roots[k][0], zi - roots[k][1]);
+            if (dist < best) { best = dist; bestIdx = k; }
+          }
+          if (best < 1e-2) { hitRoot = bestIdx; break; }
+        }
+      }
+
+      const idx = (py * W + px) * 4;
+      if (hitRoot >= 0) {
+        const col = ROOT_PALETTE[hitRoot % ROOT_PALETTE.length];
+        const shade = 0.25 + 0.75 * Math.exp(-iter / 18);
+        data[idx]     = Math.floor(col[0] * shade);
+        data[idx + 1] = Math.floor(col[1] * shade);
+        data[idx + 2] = Math.floor(col[2] * shade);
+      } else {
+        // Non-root Fatou basin (attracting cycle!) or Julia set
+        data[idx] = 12; data[idx + 1] = 14; data[idx + 2] = 22;
+      }
+      data[idx + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+
+  const toX = r => ((r - (cx - halfW)) / (2 * halfW)) * W;
+  const toY = im => ((cy + halfH - im) / (2 * halfH)) * H;
+
+  // Draw anchors 0 and 1
+  for (const [a, lbl] of [[0, "0 (A-pole)"], [1, "1 (B-pole)"]]) {
+    const ax = toX(a), ay = toY(0);
+    ctx.strokeStyle = "#f26d85";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.rect(ax - 4, ay - 4, 8, 8);
+    ctx.stroke();
+    ctx.fillStyle = "#ffd6de";
+    ctx.font = "10.5px monospace";
+    ctx.fillText(lbl, ax - 18, ay + 16);
+  }
+
+  // Draw roots
+  for (const r of roots) {
+    const rx = toX(r[0]), ry = toY(r[1]);
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(rx - 5, ry - 5); ctx.lineTo(rx + 5, ry + 5);
+    ctx.moveTo(rx - 5, ry + 5); ctx.lineTo(rx + 5, ry - 5);
+    ctx.stroke();
+  }
+
+  // Draw critical orbit polyline (first 36 steps)
+  const pts = orbitInfo.pts;
+  ctx.strokeStyle = "rgba(245, 196, 81, 0.85)";
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  const limit = Math.min(pts.length, 40);
+  for (let i = 0; i < limit; i++) {
+    const ox = toX(pts[i][0]), oy = toY(pts[i][1]);
+    if (i === 0) ctx.moveTo(ox, oy);
+    else ctx.lineTo(ox, oy);
+  }
+  ctx.stroke();
+
+  // Highlight tail cycle points if periodic
+  if (orbitInfo.status === "CYCLE" && orbitInfo.period >= 2) {
+    ctx.fillStyle = "#f5c451";
+    for (let j = 0; j < orbitInfo.period; j++) {
+      const pt = pts[pts.length - 1 - j];
+      ctx.beginPath();
+      ctx.arc(toX(pt[0]), toY(pt[1]), 4.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Draw free critical seed w_{x,y}
+  const wx = toX(model.w), wy = toY(0);
+  ctx.fillStyle = "#58d5e8";
+  ctx.beginPath();
+  ctx.arc(wx, wy, 5, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+// ============================================================================
+// Canvas 3: Real-Axis Bifurcation Diagram (Parity Dichotomy)
+// ============================================================================
+
+let bifRange = { tMin: -3.0, tMax: -0.02 };
+
+function renderBifurcation() {
+  const canvas = document.getElementById("bifCanvas");
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const model = state.model;
+
+  // Pick the most interesting real ray based on parity!
+  const xEven = model.x % 2 === 0;
+  const yEven = model.y % 2 === 0;
+  if (!xEven && yEven) {
+    bifRange = { tMin: 1.02, tMax: 9.0 };
+    document.getElementById("bifurcHint").textContent = "Odd–Even Chaos Ray: t ∈ (1.02, 9.0)";
+  } else {
+    bifRange = { tMin: -3.0, tMax: -0.02 };
+    document.getElementById("bifurcHint").textContent = xEven
+      ? "Even–Odd / Even–Even Chaos Ray: t ∈ (−3.0, −0.02)"
+      : "Odd–Odd Control Ray: t ∈ (−3.0, −0.02) (Proved zero real Mandelbrot copies!)";
+  }
+
+  ctx.fillStyle = "#07090e";
+  ctx.fillRect(0, 0, W, H);
+
+  // Horizontal grid lines at T = 0, w, 1
+  const yMin = -2.2, yMax = 2.6;
+  const toY = v => H - ((v - yMin) / (yMax - yMin)) * H;
+  ctx.strokeStyle = "rgba(255,255,255,0.12)";
+  ctx.lineWidth = 1;
+  for (const lvl of [0, 1]) {
+    ctx.beginPath();
+    ctx.moveTo(0, toY(lvl)); ctx.lineTo(W, toY(lvl));
+    ctx.stroke();
+  }
+
+  // Plot real orbit tail for each column
+  for (let px = 0; px < W; px++) {
+    const tVal = bifRange.tMin + (px / (W - 1)) * (bifRange.tMax - bifRange.tMin);
+    let T = model.w;
+    let ok = true;
+    for (let i = 0; i < 95; i++) {
+      const bp = model.K * Math.pow(T, model.x - 1) * Math.pow(1 - T, model.y - 1);
+      if (Math.abs(bp) < 1e-13 || !Number.isFinite(T) || Math.abs(T) > 1e5) { ok = false; break; }
+      T = T - (evalPolyReal(model.coeffs, T) - tVal) / bp;
+    }
+    if (!ok) continue;
+
+    // Sample next 36 points
+    const tail = [];
+    for (let i = 0; i < 36; i++) {
+      const bp = model.K * Math.pow(T, model.x - 1) * Math.pow(1 - T, model.y - 1);
+      if (Math.abs(bp) < 1e-13 || !Number.isFinite(T) || Math.abs(T) > 1e5) break;
+      T = T - (evalPolyReal(model.coeffs, T) - tVal) / bp;
+      tail.push(T);
+    }
+    // Distinguish fixed root vs oscillation
+    const spread = tail.length > 2 ? Math.abs(Math.max(...tail) - Math.min(...tail)) : 0;
+    ctx.fillStyle = spread < 1e-4 ? "rgba(88, 213, 232, 0.75)" : "rgba(245, 196, 81, 0.42)";
+    for (const v of tail) {
+      if (v >= yMin && v <= yMax) ctx.fillRect(px, toY(v), 1.2, 1.2);
+    }
+  }
+
+  // Mark current real t if inside range
+  if (Math.abs(state.ti) < 1e-5 && state.tr >= bifRange.tMin && state.tr <= bifRange.tMax) {
+    const sx = ((state.tr - bifRange.tMin) / (bifRange.tMax - bifRange.tMin)) * W;
+    ctx.strokeStyle = "#f26d85";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(sx, 0); ctx.lineTo(sx, H);
+    ctx.stroke();
+  }
+}
+
+// ============================================================================
+// Canvas 4: 3-Arm Beal Epicycle Flower
+// ============================================================================
+
+function renderFlower() {
+  const canvas = document.getElementById("flowerCanvas");
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const p = PRESETS[state.presetKey];
+
+  ctx.fillStyle = "#07090e";
+  ctx.fillRect(0, 0, W, H);
+
+  const Ax = Math.pow(p.A, p.x);
+  const By = Math.pow(p.B, p.y);
+  const Cz = Math.pow(p.C, p.z);
+  const wA = p.x * Math.log(p.A);
+  const wB = p.y * Math.log(p.B);
+  const wC = p.z * Math.log(p.C);
+  const maxR = Ax + By + Cz;
+  const scale = (Math.min(W, H) * 0.44) / maxR;
+  const ox = W / 2, oy = H / 2;
+
+  // Axes
+  ctx.strokeStyle = "rgba(255,255,255,0.14)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(0, oy); ctx.lineTo(W, oy);
+  ctx.moveTo(ox, 0); ctx.lineTo(ox, H);
+  ctx.stroke();
+
+  // Trace tau in [-10, 10]
+  const N = 2600;
+  const tauMax = 12.0;
+  ctx.lineWidth = 1.15;
+  ctx.strokeStyle = "rgba(88, 213, 232, 0.72)";
+  ctx.beginPath();
+  for (let i = 0; i <= N; i++) {
+    const tau = -tauMax + (2 * tauMax * i) / N;
+    const re = Ax * Math.cos(tau * wA) + By * Math.cos(tau * wB) - Cz * Math.cos(tau * wC);
+    const im = Ax * Math.sin(tau * wA) + By * Math.sin(tau * wB) - Cz * Math.sin(tau * wC);
+    const px = ox + re * scale;
+    const py = oy - im * scale;
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+
+  // Origin marker and tau = 0 point
+  const diff = Ax + By - Cz;
+  ctx.fillStyle = diff === 0 ? "#4ade80" : "#f26d85";
+  ctx.beginPath();
+  ctx.arc(ox + diff * scale, oy, 4.5, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.strokeStyle = "#f5c451";
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.arc(ox, oy, 7, 0, Math.PI * 2);
+  ctx.stroke();
+
+  document.getElementById("flowerReadout").textContent =
+    `${p.A}^${p.x} + ${p.B}^${p.y} − ${p.C}^${p.z} = ${diff}`;
+
+  const gcd3 = (a, b, c) => {
+    const g2 = (u, v) => v === 0 ? u : g2(v, u % v);
+    return g2(g2(a, b), c);
+  };
+  const g = gcd3(p.A, p.B, p.C);
+  document.getElementById("flowerClosureNote").textContent =
+    g === 1
+      ? "gcd(A,B,C) = 1 → ln A, ln B, ln C are Q-independent (non-closing quasiperiodic petals)"
+      : `gcd(A,B,C) = ${g} > 1 → shared prime frequency component`;
+}
+
+// ============================================================================
+// UI Updates & Event Wiring
+// ============================================================================
+
+function rebuildLiftButtons() {
+  const box = document.getElementById("liftButtons");
+  box.innerHTML = "";
+  const preset = PRESETS[state.presetKey];
+  if (!preset) return;
+  const lifts = getPresetLifts(preset);
+  lifts.forEach(lift => {
+    const btn = document.createElement("button");
+    btn.textContent = `${lift.label} (${lift.tr.toFixed(3)}${lift.ti !== 0 ? (lift.ti > 0 ? "+" : "") + lift.ti.toFixed(3) + "i" : ""})`;
+    btn.onclick = () => {
+      state.tr = lift.tr;
+      state.ti = lift.ti;
+      if (Math.hypot(lift.tr - state.tView.cx, lift.ti - state.tView.cy) > state.tView.halfW * 0.9) {
+        state.tView.cx = lift.tr;
+        state.tView.cy = lift.ti;
+        state.tView.halfW = Math.max(2.2, Math.abs(lift.tr) * 0.55);
+      }
+      refreshAll();
+    };
+    box.appendChild(btn);
+  });
+}
+
+function updateMetrics(orbitInfo) {
+  const m = state.model;
+  document.getElementById("tCoordReadout").textContent =
+    `t = ${state.tr >= 0 ? "+" : ""}${state.tr.toFixed(5)} ${state.ti >= 0 ? "+" : ""}${state.ti.toFixed(5)}i`;
+  document.getElementById("seedReadout").textContent =
+    `w = ${m.x - 1}/${m.d - 1} = ${m.w.toFixed(5)}`;
+
+  // Parity card
+  const xE = m.x % 2 === 0, yE = m.y % 2 === 0;
+  let pLabel = "", pDesc = "";
+  if (!xE && !yE) {
+    pLabel = "Odd–Odd";
+    pDesc = "PROVEN (Thm 2.1): Zero real Mandelbrot copies on R! Must use complex lift (e.g. M_ω).";
+  } else if (xE && !yE) {
+    pLabel = "Even–Odd";
+    pDesc = "PROVEN (Thm 2.1): Zero real roots on (−∞, 0); real Mandelbrot copies live on (−∞, 0).";
+  } else if (!xE && yE) {
+    pLabel = "Odd–Even";
+    pDesc = "PROVEN (Thm 2.1): Zero real roots on (1, ∞); real Mandelbrot copies live on (1, ∞).";
+  } else {
+    pLabel = "Even–Even";
+    pDesc = "Opposite-side real root exists; orbits either cross to distant root or enter pole-straddling cycles.";
+  }
+  document.getElementById("parityVal").textContent = `${pLabel}  (d = ${m.d})`;
+  document.getElementById("parityDesc").textContent = pDesc;
+
+  // Cycle card
+  const statusEl = document.getElementById("orbitStatusReadout");
+  const cycVal = document.getElementById("cycleVal");
+  const multVal = document.getElementById("multVal");
+  if (orbitInfo.status === "ROOT_REAL" || orbitInfo.status === "ROOT_COMPLEX") {
+    const tag = orbitInfo.status === "ROOT_REAL" ? "Real Root Basin" : "Complex Root Basin";
+    statusEl.textContent = `${tag} (${orbitInfo.steps} steps)`;
+    cycVal.textContent = `${tag} (period 1)`;
+    cycVal.className = "val cyan";
+    multVal.textContent = "|λ| = 0 (superattracting root)";
+    multVal.className = "val cyan";
+  } else if (orbitInfo.status === "CYCLE") {
+    const lamAbs = Math.hypot(orbitInfo.mult[0], orbitInfo.mult[1]);
+    statusEl.textContent = `ATTRACTING ${orbitInfo.period}-CYCLE (Mandelbrot copy!)`;
+    cycVal.textContent = `Attracting Period-${orbitInfo.period} Cycle`;
+    cycVal.className = "val gold";
+    multVal.textContent = `|λ| = ${lamAbs.toFixed(5)}  (${orbitInfo.mult[0].toFixed(3)}${orbitInfo.mult[1] >= 0 ? "+" : ""}${orbitInfo.mult[1].toFixed(3)}i)`;
+    multVal.className = lamAbs < 1 ? "val emerald" : "val rose";
+  } else if (orbitInfo.status === "CHAOTIC") {
+    statusEl.textContent = "Chaotic / High-Period (non-root)";
+    cycVal.textContent = "Non-Converging / Chaotic";
+    cycVal.className = "val rose";
+    multVal.textContent = "No low-period cycle (p ≤ 24)";
+    multVal.className = "val rose";
+  } else {
+    statusEl.textContent = `Pole Escape (${orbitInfo.steps} steps)`;
+    cycVal.textContent = "Misiurewicz / Pole Hit";
+    cycVal.className = "val rose";
+    multVal.textContent = "∞ (repelling fixed point)";
+    multVal.className = "val rose";
+  }
+
+  document.getElementById("poleVal").textContent =
+    `t⁻ = ${m.tMinus.toFixed(4)},  t⁺ = ${m.tPlus.toFixed(4)}`;
+}
+
+function refreshAll() {
+  const orbitInfo = analyzeOrbit(state.model, state.tr, state.ti);
+  updateMetrics(orbitInfo);
+  renderTPlane();
+  renderZPlane(orbitInfo);
+  renderBifurcation();
+  renderFlower();
+}
+
+function loadPreset(key) {
+  state.presetKey = key;
+  const p = PRESETS[key];
+  state.model = buildBetaModel(p.x, p.y);
+  document.getElementById("xInput").value = p.x;
+  document.getElementById("yInput").value = p.y;
+  const lifts = getPresetLifts(p);
+  const chosen = lifts[p.defaultLift];
+  state.tr = chosen.tr;
+  state.ti = chosen.ti;
+  state.tView = { cx: p.x % 2 === 1 && p.y % 2 === 0 ? 3.5 : 0.4, cy: 0.0, halfW: p.x % 2 === 1 && p.y % 2 === 0 ? 5.2 : 2.6 };
+  rebuildLiftButtons();
+  refreshAll();
+}
+
+// Event Listeners
+document.getElementById("presetSel").addEventListener("change", e => loadPreset(e.target.value));
+document.getElementById("applyXYBtn").addEventListener("click", () => {
+  const x = Math.max(2, Math.min(6, parseInt(document.getElementById("xInput").value, 10) || 2));
+  const y = Math.max(2, Math.min(6, parseInt(document.getElementById("yInput").value, 10) || 3));
+  state.model = buildBetaModel(x, y);
+  state.tView = { cx: 0.4, cy: 0.0, halfW: 2.6 };
+  refreshAll();
+});
+
+document.getElementById("zoomWideBtn").addEventListener("click", () => {
+  state.tView = { cx: 0.4, cy: 0.0, halfW: 2.8 };
+  renderTPlane();
+});
+document.getElementById("zoomMinusBtn").addEventListener("click", () => {
+  state.tView = { cx: state.model.tMinus, cy: 0.0, halfW: 0.55 };
+  renderTPlane();
+});
+document.getElementById("zoomPlusBtn").addEventListener("click", () => {
+  state.tView = { cx: state.model.tPlus, cy: 0.0, halfW: 0.55 };
+  renderTPlane();
+});
+document.getElementById("zoomInBtn").addEventListener("click", () => {
+  state.tView.cx = state.tr;
+  state.tView.cy = state.ti;
+  state.tView.halfW *= 0.5;
+  renderTPlane();
+});
+document.getElementById("zoomOutBtn").addEventListener("click", () => {
+  state.tView.halfW *= 2.0;
+  renderTPlane();
+});
+
+document.getElementById("tCanvas").addEventListener("click", e => {
+  const canvas = e.target;
+  const rect = canvas.getBoundingClientRect();
+  const px = (e.clientX - rect.left) / rect.width;
+  const py = (e.clientY - rect.top) / rect.height;
+  const { cx, cy, halfW } = state.tView;
+  const halfH = halfW * (canvas.height / canvas.width);
+  state.tr = cx - halfW + px * 2 * halfW;
+  state.ti = cy + halfH - py * 2 * halfH;
+  if (e.shiftKey) {
+    state.tView.cx = state.tr;
+    state.tView.cy = state.ti;
+    state.tView.halfW *= 0.45;
+  }
+  refreshAll();
+});
+
+document.getElementById("bifCanvas").addEventListener("click", e => {
+  const rect = e.target.getBoundingClientRect();
+  const px = (e.clientX - rect.left) / rect.width;
+  state.tr = bifRange.tMin + px * (bifRange.tMax - bifRange.tMin);
+  state.ti = 0;
+  refreshAll();
+});
+
+// Boot
+loadPreset("c1");
+</script>
+</body>
+</html>

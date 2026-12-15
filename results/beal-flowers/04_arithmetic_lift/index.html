@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fang &amp; Fox · Beal Stage 04 Arithmetic Lift</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1321;--panel:#142237;--line:#354963;--fg:#edf3fb;--muted:#afc0d4;--mint:#90e1c8;--gold:#f0ce85;--pink:#f3a2b9;--blue:#94bff6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1140px;margin:auto;padding:38px 24px 64px}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;margin:12px 0 18px}h2{font-size:1.25rem;margin:0 0 12px}p{max-width:88ch}.eyebrow{color:var(--mint);letter-spacing:.12em;font-size:.8rem;text-transform:uppercase}.intro,.muted{color:var(--muted)}a{color:var(--mint);text-underline-offset:3px}.panel{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:22px;margin:18px 0}.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:end}label{display:block;color:var(--muted);font-size:.85rem;margin-bottom:5px}input,select,button{font:inherit;background:#0b1727;color:var(--fg);border:1px solid #526b8a;border-radius:6px;padding:9px 10px}input[type=number]{width:76px}input.fraction{width:168px}select{max-width:100%;width:100%}button{cursor:pointer}button:hover{border-color:var(--mint)}button.primary{background:#235c55;border-color:var(--mint)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.gate{padding:18px;background:#0c192b;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}.gate.pass{border-color:var(--mint)}.gate.fail{border-color:var(--pink)}.gate .heading{font-size:.86rem;color:var(--muted)}.gate .value{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;margin:8px 0;font-size:1.02rem}.gate .status{font-weight:650}.pass .status{color:var(--mint)}.fail .status{color:var(--pink)}.summary{border-left:4px solid var(--gold);padding:14px 17px;background:#0c192b;white-space:pre-line}.summary.pass{border-color:var(--mint)}.summary.fail{border-color:var(--pink)}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}.small{font-size:.87rem;color:var(--muted)}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}canvas{display:block;width:100%;height:auto;background:#090f1b;border:1px solid var(--line);border-radius:6px}.legend{display:flex;flex-wrap:wrap;gap:9px 18px;font-size:.8rem;color:var(--muted);margin-top:10px}.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}.equation{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.91rem;overflow-wrap:anywhere}.buttons{display:flex;gap:8px;align-items:center}.note{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.9rem}.error{color:var(--pink)}@media(max-width:780px){main{padding:26px 16px 46px}.two,.grid{grid-template-columns:1fr}.panel{padding:18px}input.fraction{width:148px}}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">Fang &amp; Fox Lemma Office · Beal flower journey</div>
+<h1>Stage 04 · The arithmetic lift</h1>
+<p class="intro">The same complex flower can carry different arithmetic answers. Fix a signature (x, y, z), reduce t = a/c, and test the three exact power gates a, c − a, and c.</p>
+<p class="small"><a href="README.md">Stage 04 report</a> · <a href="PROOF.md">Written lemmas</a> · <a href="same_flower_arithmetic.png">Flower and prime tiles</a> · <a href="valuation_tripod.png">Valuation diagram</a></p>
+<div class="panel">
+<label for="preset">Exact controls</label>
+<select id="preset">
+<option value="allbases33z2">All bases &gt; 1 · t = 1331/51984, (3,3,2): primitive 11³ + 37³ = 228²</option>
+<option value="allbases33z5">Same flower · t = 1331/51984, (3,3,5): no primitive lift</option>
+<option value="same33z2">Same flower A · t = 1/9, (3,3,2): primitive 1³ + 2³ = 3²</option>
+<option value="same33z5">Same flower A · t = 1/9, (3,3,5): no primitive lift</option>
+<option value="same37z2">Same flower B · t = 4913/5041, (3,7,2): primitive 17³ + 2⁷ = 71²</option>
+<option value="same37z5">Same flower B · t = 4913/5041, (3,7,5): no primitive lift</option>
+<option value="exp2">Primitive exponent-two control · 169/512, (2,3,9)</option>
+<option value="nonprimitive">Nonprimitive equality control · 1/8, (3,4,3)</option>
+<option value="near">Near miss · 125/343, (3,3,3): complement is 218</option>
+<option value="cycle">Certified-cycle parameter · −37/20: outside the positive arithmetic interval</option>
+</select>
+<div class="controls" style="margin-top:18px">
+<div><label for="numerator">Numerator of t</label><input class="fraction" id="numerator" value="1331" inputmode="numeric" maxlength="121"></div>
+<div><label for="denominator">Denominator of t</label><input class="fraction" id="denominator" value="51984" inputmode="numeric" maxlength="121"></div>
+<div><label for="x">x</label><input id="x" type="number" min="2" max="12" value="3"></div>
+<div><label for="y">y</label><input id="y" type="number" min="2" max="12" value="3"></div>
+<div><label for="z">z · arithmetic label</label><div class="buttons"><button id="zMinus" aria-label="Decrease z">−</button><input id="z" type="number" min="2" max="12" value="2"><button id="zPlus" aria-label="Increase z">+</button></div></div>
+<button class="primary" id="apply">Apply exact gates</button>
+</div>
+<p class="small">Integer input, up to 120 digits per fraction entry. Exponents 2–12. The arithmetic layer uses BigInt only. Bases equal to one are allowed, as in the conjecture.</p>
+<div id="error" class="error" role="alert"></div>
+</div>
+<div class="panel">
+<h2>Three exact power gates</h2>
+<p id="reduced" class="equation"></p>
+<div id="gates" class="grid"></div>
+<p id="summary" class="summary" aria-live="polite"></p>
+<p class="small">For reduced 0 &lt; a/c &lt; 1, a, c − a, c are pairwise coprime. All three gates pass exactly when this signature and parameter have a unique primitive positive-integer lift. A failed primitive lift can still share its parameter with a nonprimitive equality.</p>
+</div>
+<div class="panel two">
+<section><h2>The complex state plane</h2>
+<canvas id="plane" width="280" height="248" aria-label="Finite numerical Newton root-basin samples"></canvas>
+<div class="legend"><span><span class="swatch" style="background:#81c7c4"></span>numeric root candidates, colored by phase</span><span><span class="swatch" style="background:#253149"></span>iteration limit</span><span><span class="swatch" style="background:#85536e"></span>numerical failure</span></div>
+<p id="renderStatus" class="small" aria-live="polite"></p></section>
+<section><h2>z does not occur in this map</h2>
+<p class="equation">β′<sub>x,y</sub>(T) = κ T<sup>x−1</sup>(1−T)<sup>y−1</sup></p>
+<p class="equation">N<sub>x,y;t</sub>(T) = T − (β<sub>x,y</sub>(T) − t)/β′<sub>x,y</sub>(T)</p>
+<p>The third exponent changes the denominator power gate. It does not change β, the critical seed, the Newton map, or its cycle multipliers when x, y, and t stay fixed.</p>
+<p>Try z = 2 and z = 5 at t = 1331/51984. The primitive arithmetic answer changes while the state-plane image is reused exactly. The nonprimitive equality 2508³ + 8436³ = 228⁵ has this same parameter.</p>
+<p id="imageKey" class="small"></p>
+<p class="small">The canvas is a finite floating-point visualization: 40 iterations per sample, with numerical root-candidate, iteration-limit, and numerical-failure labels. It proves neither a cycle nor chaos nor a Mandelbrot copy. The exact arithmetic result does not depend on these pixels.</p>
+<p class="small">Numerical images are omitted for x or y above 8 and for unsafe parameter ranges. The exact integer gates remain available.</p>
+</section>
+</div>
+<div class="note">This explorer tests one rational parameter at a time. A finite search or an empty picture does not establish the Beal conjecture. No Lean receipt is asserted. The Stage 03 attracting four-cycle concerns a different arithmetic question: its parameter −37/20 lies outside 0 &lt; t &lt; 1.</div>
+</main>
+<script>
+'use strict';
+const PRESETS = {
+  allbases33z2:{a:'1331',c:'51984',x:3,y:3,z:2}, allbases33z5:{a:'1331',c:'51984',x:3,y:3,z:5},
+  same33z2:{a:'1',c:'9',x:3,y:3,z:2}, same33z5:{a:'1',c:'9',x:3,y:3,z:5},
+  same37z2:{a:'4913',c:'5041',x:3,y:7,z:2}, same37z5:{a:'4913',c:'5041',x:3,y:7,z:5},
+  exp2:{a:'169',c:'512',x:2,y:3,z:9}, nonprimitive:{a:'1',c:'8',x:3,y:4,z:3},
+  near:{a:'125',c:'343',x:3,y:3,z:3}, cycle:{a:'-37',c:'20',x:2,y:3,z:3}
+};
+function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){const next=a%b;a=b;b=next;}return a;}
+function parseInteger(text){const s=String(text).trim();if(!/^[+-]?\d+$/.test(s))throw new Error('Fraction entries must be decimal integers.');if(s.replace(/^[+-]/,'').length>120)throw new Error('Each fraction entry is limited to 120 digits.');return BigInt(s);}
+function normalizeRational(numerator,denominator){let a=typeof numerator==='bigint'?numerator:parseInteger(numerator);let c=typeof denominator==='bigint'?denominator:parseInteger(denominator);if(c===0n)throw new Error('The denominator must be nonzero.');if(c<0n){a=-a;c=-c;}const d=gcd(a,c);return {a:a/d,c:c/d};}
+function checkExponent(k){if(!Number.isInteger(k)||k<2||k>12)throw new Error('Use integer exponents from 2 through 12.');return k;}
+function integerRoot(n,k){if(typeof n!=='bigint'||n<0n)throw new Error('The integer root requires a nonnegative BigInt.');checkExponent(k);if(n<2n)return n;const shift=BigInt(Math.ceil(n.toString(2).length/k));let lo=0n,hi=(1n<<shift)+1n;while(lo+1n<hi){const mid=(lo+hi)>>1n;if(mid**BigInt(k)<=n)lo=mid;else hi=mid;}return lo;}
+function powerGate(n,k,label){const root=integerRoot(n,k),power=root**BigInt(k);return {label,n,k,root,power,remainder:n-power,exact:power===n};}
+function primitiveLift(numerator,denominator,x,y,z){[x,y,z].forEach(checkExponent);const q=normalizeRational(numerator,denominator);if(q.a<=0n||q.a>=q.c)return {status:'OUTSIDE_POSITIVE_INTERVAL',x,y,z,reduced:q,gates:[],primitive:null};const b=q.c-q.a;const gates=[powerGate(q.a,x,'a'),powerGate(b,y,'c − a'),powerGate(q.c,z,'c')];const pass=gates.every(g=>g.exact);let primitive=null;if(pass){const [A,B,C]=gates.map(g=>g.root);if(A**BigInt(x)+B**BigInt(y)!==C**BigInt(z)||gcd(gcd(A,B),C)!==1n)throw new Error('Internal exact-lift invariant failed.');primitive={A,B,C};}return {status:pass?'PRIMITIVE_LIFT':'NO_PRIMITIVE_LIFT',x,y,z,reduced:q,b,gates,primitive};}
+function geometryKey(x,y,numerator,denominator){checkExponent(x);checkExponent(y);const q=normalizeRational(numerator,denominator);return `${x},${y};${q.a}/${q.c}`;}
+function choose(n,k){let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r);}
+function buildBetaModel(x,y,numerator,denominator){checkExponent(x);checkExponent(y);const q=normalizeRational(numerator,denominator);const d=x+y-1,coeffs=new Array(d+1).fill(0);for(let j=0;j<y;j++)coeffs[x+j]=(j%2?-1:1)*choose(d,x+j)*choose(x+j-1,j);let kappa=1;for(let i=1;i<=d;i++)kappa*=i;for(let i=1;i<x;i++)kappa/=i;for(let i=1;i<y;i++)kappa/=i;return {x,y,d,coeffs,kappa,t:Number(q.a)/Number(q.c),key:geometryKey(x,y,q.a,q.c)};}
+function multiply(a,b){return [a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];}
+function complexPower(z,n){let a=[1,0];for(let i=0;i<n;i++)a=multiply(a,z);return a;}
+function evaluate(coeffs,z){let a=[0,0];for(let i=coeffs.length-1;i>=0;i--){a=multiply(a,z);a[0]+=coeffs[i];}return a;}
+function newtonStep(model,z){const value=evaluate(model.coeffs,z);value[0]-=model.t;let bp=multiply(complexPower(z,model.x-1),complexPower([1-z[0],-z[1]],model.y-1));bp=[model.kappa*bp[0],model.kappa*bp[1]];const den=bp[0]*bp[0]+bp[1]*bp[1];if(!Number.isFinite(den)||den<1e-28)return null;const correction=[(value[0]*bp[0]+value[1]*bp[1])/den,(value[1]*bp[0]-value[0]*bp[1])/den];const next=[z[0]-correction[0],z[1]-correction[1]];if(!next.every(Number.isFinite)||Math.hypot(...next)>1e8)return null;return {next,step:Math.hypot(...correction),residual:Math.hypot(...value)};}
+function classifySample(model,point,maxSteps=40){let z=point.slice();for(let step=1;step<=maxSteps;step++){const result=newtonStep(model,z);if(!result)return {status:'NUMERICAL_FAILURE',step,z};z=result.next;if(result.step<1e-8*(1+Math.hypot(...z))&&result.residual<1e-6*(1+Math.abs(model.t)))return {status:'ROOT_CANDIDATE',step,z};}return {status:'ITERATION_LIMIT',step:maxSteps,z};}
+function pixelColor(result){if(result.status==='NUMERICAL_FAILURE')return [133,83,110,255];if(result.status==='ITERATION_LIMIT')return [37,49,73,255];const hue=Math.atan2(result.z[1],result.z[0]-.5),shade=.35+.65*Math.exp(-result.step/22);return [0,1,2].map(k=>Math.round((125+100*Math.cos(hue+2*Math.PI*k/3))*shade)).concat(255);}
+function hashBytes(bytes){let h=2166136261;for(const b of bytes)h=Math.imul(h^b,16777619)>>>0;return h.toString(16).padStart(8,'0');}
+function sampleRaster(x,y,numerator,denominator,width=16,height=14,maxSteps=40){const model=buildBetaModel(x,y,numerator,denominator);const bytes=new Uint8ClampedArray(width*height*4);const counts={ROOT_CANDIDATE:0,ITERATION_LIMIT:0,NUMERICAL_FAILURE:0};for(let row=0;row<height;row++)for(let col=0;col<width;col++){const result=classifySample(model,[-1.25+3.5*(col+.5)/width,1.55-3.1*(row+.5)/height],maxSteps);counts[result.status]++;bytes.set(pixelColor(result),4*(row*width+col));}return {key:model.key,hash:hashBytes(bytes),counts,bytes};}
+globalThis.BealStage04Lab={PRESETS,gcd,parseInteger,normalizeRational,integerRoot,powerGate,primitiveLift,geometryKey,buildBetaModel,newtonStep,classifySample,sampleRaster,hashBytes};
+const imageCache=new Map();let drawingGeneration=0,pendingKey=null;
+function element(id){return document.getElementById(id);}
+function textElement(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=text;return e;}
+function displayGates(result){element('reduced').textContent=`Reduced t = ${result.reduced.a}/${result.reduced.c}`+(result.b!==undefined?`; c − a = ${result.b}`:'');const list=element('gates');list.replaceChildren();for(const gate of result.gates){const card=textElement('div','gate '+(gate.exact?'pass':'fail'),'');card.append(textElement('div','heading',`${gate.label} · exact ${gate.k}-th power gate`),textElement('div','value',`${gate.label} = ${gate.n}`),textElement('div','status',gate.exact?'PASS':'FAIL'),textElement('div','value',`floor root = ${gate.root}`),textElement('div','small',`remainder n − root^${gate.k} = ${gate.remainder}`));list.append(card);}const summary=element('summary');summary.className='summary '+(result.status==='PRIMITIVE_LIFT'?'pass':'fail');if(result.status==='OUTSIDE_POSITIVE_INTERVAL'){summary.textContent='Outside 0 < t < 1: no primitive positive-integer lift in this normalization. The complex dynamical family can still be explored separately.';}else if(result.primitive){const {A,B,C}=result.primitive;summary.textContent=`Exact primitive lift: ${A}^${result.x} + ${B}^${result.y} = ${C}^${result.z}.\n`+(Math.min(result.x,result.y,result.z)>2?'All exponents exceed two. This would be a candidate Beal counterexample; save the exact inputs for independent verification.':'This is an exponent-two control, outside the Beal exponent regime.');}else{summary.textContent='No primitive lift for this fixed signature and reduced parameter. A nonprimitive equality may still produce the same flower parameter.';}}
+function drawStatePlane(model){const canvas=element('plane'),ctx=canvas.getContext('2d'),key=model.key;const safe=model.x<=8&&model.y<=8&&Number.isFinite(model.t)&&Math.abs(model.t)>1e-10&&Math.abs(model.t-1)>1e-10&&Math.abs(model.t)<1e8;element('imageKey').textContent=`Geometry key (x, y, reduced t): ${key}. The exponent z is deliberately absent.`;if(!safe){drawingGeneration++;pendingKey=null;ctx.clearRect(0,0,canvas.width,canvas.height);element('renderStatus').textContent='Numerical image omitted for this degree or parameter range; exact gates are unaffected.';return;}if(imageCache.has(key)){drawingGeneration++;pendingKey=null;const cached=imageCache.get(key);ctx.putImageData(cached.image,0,0);element('renderStatus').textContent=`Reused unchanged state plane · pixel hash ${cached.hash}. ${cached.description}`;return;}if(pendingKey===key){element('renderStatus').textContent='The same x, y, t image is still being sampled; changing z updates only the arithmetic gates.';return;}const generation=++drawingGeneration;pendingKey=key;const width=canvas.width,height=canvas.height,image=ctx.createImageData(width,height),counts={ROOT_CANDIDATE:0,ITERATION_LIMIT:0,NUMERICAL_FAILURE:0};let row=0;function batch(){if(generation!==drawingGeneration)return;const stop=Math.min(height,row+6);for(;row<stop;row++)for(let col=0;col<width;col++){const result=classifySample(model,[-1.25+3.5*(col+.5)/width,1.55-3.1*(row+.5)/height]);counts[result.status]++;image.data.set(pixelColor(result),4*(row*width+col));}ctx.putImageData(image,0,0);element('renderStatus').textContent=`Finite sampling: ${Math.round(100*row/height)}%.`;if(row<height){setTimeout(batch,0);return;}pendingKey=null;const hash=hashBytes(image.data),description=`${counts.ROOT_CANDIDATE} root candidates; ${counts.ITERATION_LIMIT} iteration-limit; ${counts.NUMERICAL_FAILURE} numerical-failure samples.`;imageCache.set(key,{image,hash,description});if(imageCache.size>4)imageCache.delete(imageCache.keys().next().value);element('renderStatus').textContent=`40-iteration state plane · pixel hash ${hash}. ${description}`;}setTimeout(batch,0);}
+function refresh(){try{element('error').textContent='';const x=Number(element('x').value),y=Number(element('y').value),z=Number(element('z').value),a=element('numerator').value,c=element('denominator').value;const result=primitiveLift(a,c,x,y,z);displayGates(result);drawStatePlane(buildBetaModel(x,y,result.reduced.a,result.reduced.c));}catch(error){drawingGeneration++;pendingKey=null;element('error').textContent=error.message;element('reduced').textContent='';element('gates').replaceChildren();element('summary').className='summary fail';element('summary').textContent='Inputs are invalid; no new arithmetic result is asserted.';element('plane').getContext('2d').clearRect(0,0,280,248);element('renderStatus').textContent='Numerical image not sampled because the inputs are invalid.';element('imageKey').textContent='';}}
+function loadPreset(key){const p=PRESETS[key];if(!p)return;for(const [id,value]of Object.entries({numerator:p.a,denominator:p.c,x:p.x,y:p.y,z:p.z}))element(id).value=String(value);refresh();}
+function initialize(){element('preset').addEventListener('change',event=>loadPreset(event.target.value));element('apply').addEventListener('click',refresh);element('z').addEventListener('change',refresh);for(const [id,delta]of [['zMinus',-1],['zPlus',1]])element(id).addEventListener('click',()=>{const current=Number(element('z').value);element('z').value=String(Math.max(2,Math.min(12,current+delta)));refresh();});loadPreset('allbases33z2');}
+if(typeof document!=='undefined'&&!globalThis.__BEAL_STAGE04_TEST__)initialize();
+</script>
+</body></html>

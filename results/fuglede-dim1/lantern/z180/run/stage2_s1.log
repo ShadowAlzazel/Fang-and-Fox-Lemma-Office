@@ -1,0 +1,37 @@
+{"N": 180, "pairs": 11394, "already_decided": 0}
+k=6: 7188 shadows; decided 7188; solver calls 3240; 484s
+k=14: 37 shadows; decided 37; solver calls 3250; 484s
+UNKNOWN 15 [5, 6, 12, 30, 60] OPTIMAL UNKNOWN
+UNKNOWN 15 [3, 5, 6, 12, 30, 60] OPTIMAL UNKNOWN
+UNKNOWN 15 [5, 6, 12, 15, 30, 60] OPTIMAL UNKNOWN
+UNKNOWN 15 [5, 6, 12, 18, 30, 60] OPTIMAL UNKNOWN
+UNKNOWN 15 [3, 5, 6, 12, 18, 30, 60] OPTIMAL UNKNOWN
+UNKNOWN 15 [5, 6, 12, 15, 18, 30, 60] OPTIMAL UNKNOWN
+k=15: 1019 shadows; decided 1013; solver calls 4200; 1837s
+k=16: 145 shadows; decided 145; solver calls 4230; 1839s
+UNKNOWN 20 [2, 5, 10, 12, 60] OPTIMAL UNKNOWN
+UNKNOWN 20 [2, 4, 5, 10, 12, 60] OPTIMAL UNKNOWN
+UNKNOWN 20 [2, 5, 6, 10, 12, 60] OPTIMAL UNKNOWN
+UNKNOWN 20 [2, 5, 10, 12, 15, 60] OPTIMAL UNKNOWN
+UNKNOWN 20 [2, 5, 10, 12, 20, 60] OPTIMAL UNKNOWN
+UNKNOWN 20 [2, 5, 10, 12, 30, 60] OPTIMAL UNKNOWN
+UNKNOWN 20 [2, 5, 10, 12, 60, 90] OPTIMAL UNKNOWN
+UNKNOWN 20 [2, 4, 5, 6, 10, 12, 60] OPTIMAL UNKNOWN
+UNKNOWN 20 [2, 4, 5, 10, 12, 15, 60] OPTIMAL UNKNOWN
+UNKNOWN 20 [2, 5, 6, 10, 12, 15, 60] OPTIMAL UNKNOWN
+UNKNOWN 20 [2, 5, 10, 12, 15, 18, 60] OPTIMAL UNKNOWN
+UNKNOWN 20 [2, 5, 6, 10, 12, 20, 60] OPTIMAL UNKNOWN
+{"N": 180, "pairs": 11394, "already_decided": 8411}
+k=6: 7188 shadows; decided 7188; solver calls 0; 0s
+k=14: 37 shadows; decided 37; solver calls 0; 0s
+k=15: 1019 shadows; decided 1019; solver calls 9; 35s
+k=16: 145 shadows; decided 145; solver calls 9; 35s
+UNKNOWN 20 [4, 5, 6, 10, 12, 20, 30, 60] OPTIMAL UNKNOWN
+UNKNOWN 20 [4, 5, 6, 10, 12, 18, 20, 30, 60] OPTIMAL UNKNOWN
+UNKNOWN 20 [4, 5, 6, 10, 12, 20, 30, 36, 60] OPTIMAL UNKNOWN
+UNKNOWN 20 [4, 5, 6, 10, 12, 18, 20, 30, 36, 60] OPTIMAL UNKNOWN
+UNKNOWN 20 [4, 5, 6, 10, 12, 18, 20, 30, 60, 90] OPTIMAL UNKNOWN
+UNKNOWN 20 [4, 5, 6, 10, 12, 20, 30, 36, 60, 180] OPTIMAL UNKNOWN
+k=20: 2749 shadows; decided 2743; solver calls 586; 2606s
+k=45: 256 shadows; decided 256; solver calls 783; 2654s
+INCOMPLETE {"N": 180, "shard": "1/4", "pairs": 11394, "decided": {"exact_infeasible": 2038, "relaxed_infeasible": 6377, "forced_divisor": 2973}, "undecided": 6, "seconds_this_run": 2654}

@@ -1,0 +1,103 @@
+{
+  "finite_check_scope": "49 exponent pairs, one exact collision, three local-lift controls",
+  "collision": {
+    "signature": [
+      3,
+      3
+    ],
+    "parameter": "1/2",
+    "seed": "1/2",
+    "newton_second_derivative_at_seed": "0",
+    "newton_third_derivative_at_seed": "-32",
+    "root_local_degree": 3,
+    "reducible_factor_degrees": [
+      1,
+      4
+    ]
+  },
+  "green_checks": [
+    {
+      "x": 2,
+      "y": 3,
+      "d": 4,
+      "p": 7,
+      "t": "-169/343",
+      "affine_orbit_valuations": [
+        -3,
+        -3,
+        -3,
+        -3
+      ],
+      "rational_lift_log_norm_base_p": [
+        3,
+        12,
+        48,
+        192
+      ],
+      "integral_lift_log_norm_base_p": [
+        0,
+        -3,
+        -15,
+        -63
+      ],
+      "derived_rational_lift_green_over_log_p": "3/4",
+      "derived_integral_lift_green_over_log_p": "-1/4"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "d": 5,
+      "p": 11,
+      "t": "5/1331",
+      "affine_orbit_valuations": [
+        -3,
+        -3,
+        -3,
+        -3
+      ],
+      "rational_lift_log_norm_base_p": [
+        3,
+        15,
+        75,
+        375
+      ],
+      "integral_lift_log_norm_base_p": [
+        0,
+        -3,
+        -18,
+        -93
+      ],
+      "derived_rational_lift_green_over_log_p": "3/5",
+      "derived_integral_lift_green_over_log_p": "-3/20"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "d": 6,
+      "p": 13,
+      "t": "7/169",
+      "affine_orbit_valuations": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "rational_lift_log_norm_base_p": [
+        2,
+        12,
+        72,
+        432
+      ],
+      "integral_lift_log_norm_base_p": [
+        0,
+        -2,
+        -14,
+        -86
+      ],
+      "derived_rational_lift_green_over_log_p": "1/3",
+      "derived_integral_lift_green_over_log_p": "-1/15"
+    }
+  ],
+  "proof_location": "STAGE01_AUDIT.md",
+  "beal_proof_claimed": false
+}

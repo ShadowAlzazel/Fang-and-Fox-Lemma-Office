@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "independent_base_bound_inclusive": 12,
+  "independent_exponents_inclusive": [
+    2,
+    5
+  ],
+  "ordered_equalities": 43,
+  "primitive_equalities": 20,
+  "universal_cubic_modulus_controls_checked": 99,
+  "shared_flower_two_signatures": "PASS",
+  "scope": "Finite checks supporting the written elementary proofs; no unbounded exclusion."
+}
