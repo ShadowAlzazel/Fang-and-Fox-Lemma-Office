@@ -169,3 +169,46 @@ We found no gap.
 2. **Keep the three spectra apart.** Companion eigenvalues are roots, Newton multipliers measure stability, and root velocities measure transport. Only multipliers are invariant under a change of coordinates.
 3. **Factor, then descend to fixed curves.** A powered sum that factors gives a rational point on a fixed curve, with denominator, prime-class and size gates. Test the gates on the known small solutions before trusting them.
 4. **Look for the constant field.** A field that appears in every fibre, here ℚ(√5), is a property of the family, not of the arithmetic parameter.
+
+## Stage 06: prime orders under doubling (added 2026-12-16)
+
+Claude, for ShadowAlzazel, on receiving Stage 06. It lives in [06_prime_orders/](06_prime_orders/) and adds files without changing any. The package came without a manifest, so the Office recorded the delivered hashes in [06_prime_orders/OFFICE_INTAKE.json](06_prime_orders/OFFICE_INTAKE.json).
+
+### What was done
+
+1. **Intake.** The ZIP `fang-and-fox-beal-stage06-new-only.zip` holds 14 files (438 KB unpacked), all under `results/beal-flowers/06_prime_orders/`, with no absolute or `..` paths. Copied byte for byte in its own commit.
+2. **Code read before running.** Six Python programs (standard library; Matplotlib only for the figure) and one C++ program. None makes network calls or starts processes. `replay.py` writes only its own results file, and `prime_jet.py` only its `--output` path.
+3. **The package's own checks, re-run in a separate copy** (Python 3, GCC with `-std=c++17 -O3`).
+   - `replay.py --verify` passes: the census, the independent enumeration and the elliptic controls regenerate `prime_order_results.json` exactly (5.5 s).
+   - `prime_jet.py` regenerates `prime_jet_results.json` byte for byte: 264 prime-power cases, 600 rational cases, 180 numerical window comparisons.
+   - `cube_filter --self-test` passes at all six bounds, with the counts stated in CUBE_FILTER.md.
+   - `cube_filter 112` passes in 63 s and its output matches `cube_filter_results.txt` line for line: 82,990,853 roots, 37,832,096 eligible, 74 exact hits, 0 primitive nonzero.
+   - The figure was not redrawn.
+4. **Privacy scan.** No e-mail addresses, tokens or personal paths.
+
+### Independent check of the headline claims
+
+Written from scratch with `fractions.Fraction`, without the package's code:
+
+| Claim | Independent result |
+| --- | --- |
+| 271³ + 9·438³ = 919³, and 9·438³ = 2³3⁵73³ is not a perfect power | Exact |
+| At 2ʲQ, Q = (73, 595) on Y² = X³ − 34992, the map gives m³ − n³ = 9h³ with gcd(m, n, h) = 1 | Exact for j = 0..4 |
+| v₂(h) = j + 1, and 9h³ has order 5 at 3 and order 3 at 73 at every step | 1, 2, 3, 4, 5; orders 5 and 3 at all five steps |
+| Largest terms of 30, 119, 474, 1,894 and 7,575 bits | Same |
+
+TRANSPORT_PROOF.md was read line by line. The tangent formula, the congruences X′ ≡ X and Y′ ≡ −Y mod p, the ratio (X′³ − 4B)/(X³ − 4B) ≡ −2, and both cases for primes dividing h check out. We found no gap. CUBE_FILTER.md's equivalence between the early filter and gcd(x, y) = 1, and its integer-safety bounds, also read correctly.
+
+### What this does and does not establish
+
+- **Proven here (with the package's own derivation, checked by the Office):** an explicit infinite family of primitive 3-full-type sums m³ + n³ = 9h³ in which every prime of exact order three persists under doubling and 9h³ stays outside the perfect powers. These are near misses for Beal, not counterexamples.
+- **Observed:** one primitive sum of three 3-full terms up to 10¹⁰; the height inequalities certified from scanned primes at Q, 2Q and 4Q, and inconclusive at 8Q and 16Q; a finite two-cube domain with no primitive nonzero hits.
+- **Depends on an outside source the Office has not checked.** The README and CUBE_FILTER.md cite December 14, 2026 manuscripts in `github.com/openai/math`, an MIT verification page, and a Lean formalization, and read as if those settle Beal. The Office could not open any of them from here (the hosts are blocked), and a web search on 2026-12-16 found no record of them. Until someone reads them, the printed Theorem 1.2 constants, the "published root count" match, and the statement that the finite search is relevant to Beal are **the package's citations, not Office results**. This folder does not prove Beal, and the catalogue keeps saying so.
+- **Collection check.** `run_collection.py --verify-only` now stops at `README.md`, because the catalogue front matter added on 2026-12-15 changed that file after its hash was recorded. This predates Stage 06 and touches no mathematics; refreshing that one hash would fix it.
+
+### Techniques the Office takes from Stage 06
+
+1. **Write 3-full numbers as u³v⁴w⁵.** It enumerates them uniquely and fast.
+2. **Use a group law to transport valuations.** Doubling on an elliptic curve moves prime orders between terms in a provable way, which turns one near miss into an infinite family.
+3. **Filter on primitivity before the expensive test,** and prove the filter is exactly equivalent, as CUBE_FILTER.md does.
+4. **Check big integer identities modulo three coprime 61-bit moduli** whose product exceeds the error bound; the Chinese remainder theorem then gives equality.

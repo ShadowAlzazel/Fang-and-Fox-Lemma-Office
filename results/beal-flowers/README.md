@@ -3,7 +3,7 @@ title: Beal flower journey
 subject: Arithmetic dynamics
 kind: research
 lean: none
-summary: Stages 00–05: Belyi–Newton dynamics, an exact period-four and seed-capture certificate, height controls and audited gaps. Not a Beal proof.
+summary: Stages 00–06: Belyi–Newton dynamics, an exact period-four and seed-capture certificate, height controls, audited gaps, and an elliptic doubling family that keeps prime orders. Not a Beal proof.
 proof: PROOF.md
 story: index.html
 review: OFFICE_REVIEW.md
