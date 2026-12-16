@@ -47,11 +47,35 @@ NAV = [("Results", "index.html"), ("Partial results", "index.html#partial"), ("R
 CURRENT = ' aria-current="page"'
 KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist"
 
+# Light/dark toggle. The head script runs before paint so a saved choice never flashes.
+THEME_HEAD_JS = ("try{var t=localStorage.getItem('lo-theme');"
+                 "if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}")
+THEME_BODY_JS = """(function(){
+var root=document.documentElement,btn=document.getElementById('theme-toggle');
+if(!btn)return;
+var mq=window.matchMedia('(prefers-color-scheme: dark)');
+function current(){return root.dataset.theme||(mq.matches?'dark':'light')}
+function show(){var dark=current()==='dark';
+document.getElementById('theme-icon').textContent=dark?'\u2600':'\u263E';
+document.getElementById('theme-label').textContent=dark?'Light mode':'Dark mode';
+btn.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode')}
+btn.addEventListener('click',function(){var next=current()==='dark'?'light':'dark';
+root.dataset.theme=next;try{localStorage.setItem('lo-theme',next)}catch(e){}show()});
+if(mq.addEventListener)mq.addEventListener('change',show);
+show()})();"""
+
 CSS = """
 :root{--paper:#f5f6f9;--surface:#fff;--ink:#1b2230;--soft:#3a4354;--muted:#586275;--rule:#d8dde7;--line:#2563b8;
 --petal:#cf5428;--proven:#14613f;--proven-bg:#e3f3ea;--open:#7a4a0e;--open-bg:#f8ecd9;--none-bg:#eceff4;--code:#1b2230;--code-ink:#e3e7ef}
-@media (prefers-color-scheme:dark){:root{--paper:#10141c;--surface:#171d28;--ink:#e3e7ef;--soft:#c5cdd9;--muted:#9aa4b5;--rule:#29313f;
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#10141c;--surface:#171d28;--ink:#e3e7ef;--soft:#c5cdd9;--muted:#9aa4b5;--rule:#29313f;
 --line:#73a9ee;--petal:#f0804f;--proven:#5fcf98;--proven-bg:#173226;--open:#e6b25c;--open-bg:#3a2c15;--none-bg:#242b38;--code:#0b0f16}}
+:root[data-theme=dark]{--paper:#10141c;--surface:#171d28;--ink:#e3e7ef;--soft:#c5cdd9;--muted:#9aa4b5;--rule:#29313f;
+--line:#73a9ee;--petal:#f0804f;--proven:#5fcf98;--proven-bg:#173226;--open:#e6b25c;--open-bg:#3a2c15;--none-bg:#242b38;--code:#0b0f16}
+:root{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark}}
+.theme{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;color:var(--muted);background:transparent;border:1px solid var(--rule);border-radius:999px;padding:5px 12px;cursor:pointer}
+.theme:hover{color:var(--ink);border-color:var(--muted)}.theme:focus-visible{outline:2px solid var(--line);outline-offset:2px}
+.headright{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:"Instrument Sans",system-ui,sans-serif}
 a{color:var(--line)}a:hover{color:var(--ink)}
@@ -164,12 +188,14 @@ def page(title: str, path: str, body: str, current: str = "", desc: str = "", ex
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono&display=swap">
 <link rel="stylesheet" href="{rel('assets/site.css', path)}">
+<script>{THEME_HEAD_JS}</script>
 {extra_head}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="brand" href="{rel('index.html', path)}"><span class="mark" aria-hidden="true">∎</span><span>{SITE_NAME}</span></a>
-<nav class="main" aria-label="Main navigation">{nav}</nav>
+<div class="headright"><nav class="main" aria-label="Main navigation">{nav}</nav>
+<button type="button" class="theme" id="theme-toggle" aria-label="Switch colour theme"><span aria-hidden="true" id="theme-icon">◐</span><span id="theme-label">Theme</span></button></div>
 </div></header>
 <main id="main"><div class="wrap">
 {body}
@@ -178,6 +204,7 @@ def page(title: str, path: str, body: str, current: str = "", desc: str = "", ex
 <span>By ShadowAlzazel, Alo and Kumi-San. Proofs are unrefereed unless marked.</span>
 <span><a href="{rel('catalogue/index.html', path)}">Catalogue and sources</a><a href="{rel('history/index.html', path)}">History</a><a href="{rel('rules/index.html', path)}">Rules</a><a href="{rel('board.html', path)}">The board</a></span>
 </div></footer>
+<script>{THEME_BODY_JS}</script>
 {script}</body>
 </html>
 """
