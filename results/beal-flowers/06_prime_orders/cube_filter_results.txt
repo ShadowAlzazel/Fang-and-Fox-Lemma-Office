@@ -1,0 +1,40 @@
+norm_power_exclusive=2^112 primitive_input_filter=enabled
+k=4 max_norm=268435455 roots=81160901 eligible=36999050 positive=221994299 exact=2 nonzero=0 primitive=0
+k=5 max_norm=5534417 roots=1674917 eligible=762824 positive=4576943 exact=2 nonzero=0 primitive=0
+k=6 max_norm=416127 roots=126301 eligible=57351 positive=344105 exact=2 nonzero=0 primitive=0
+k=7 max_norm=65535 roots=20011 eligible=9041 positive=54245 exact=2 nonzero=0 primitive=0
+k=8 max_norm=16383 roots=5050 eligible=2256 positive=13535 exact=2 nonzero=0 primitive=0
+k=9 max_norm=5573 roots=1745 eligible=768 positive=4607 exact=2 nonzero=0 primitive=0
+k=10 max_norm=2352 roots=747 eligible=322 positive=1931 exact=2 nonzero=0 primitive=0
+k=11 max_norm=1161 roots=379 eligible=163 positive=977 exact=2 nonzero=0 primitive=0
+k=12 max_norm=645 roots=215 eligible=91 positive=545 exact=2 nonzero=0 primitive=0
+k=13 max_norm=392 roots=133 eligible=53 positive=317 exact=2 nonzero=0 primitive=0
+k=14 max_norm=255 roots=89 eligible=36 positive=215 exact=2 nonzero=0 primitive=0
+k=15 max_norm=176 roots=64 eligible=25 positive=149 exact=2 nonzero=0 primitive=0
+k=16 max_norm=127 roots=47 eligible=18 positive=107 exact=2 nonzero=0 primitive=0
+k=17 max_norm=96 roots=36 eligible=14 positive=83 exact=2 nonzero=0 primitive=0
+k=18 max_norm=74 roots=28 eligible=11 positive=65 exact=2 nonzero=0 primitive=0
+k=19 max_norm=59 roots=23 eligible=8 positive=47 exact=2 nonzero=0 primitive=0
+k=20 max_norm=48 roots=19 eligible=7 positive=41 exact=2 nonzero=0 primitive=0
+k=21 max_norm=40 roots=17 eligible=6 positive=35 exact=2 nonzero=0 primitive=0
+k=22 max_norm=34 roots=14 eligible=5 positive=29 exact=2 nonzero=0 primitive=0
+k=23 max_norm=29 roots=13 eligible=4 positive=23 exact=2 nonzero=0 primitive=0
+k=24 max_norm=25 roots=11 eligible=4 positive=23 exact=2 nonzero=0 primitive=0
+k=25 max_norm=22 roots=10 eligible=4 positive=23 exact=2 nonzero=0 primitive=0
+k=26 max_norm=19 roots=9 eligible=4 positive=23 exact=2 nonzero=0 primitive=0
+k=27 max_norm=17 roots=8 eligible=3 positive=17 exact=2 nonzero=0 primitive=0
+k=28 max_norm=15 roots=7 eligible=3 positive=17 exact=2 nonzero=0 primitive=0
+k=29 max_norm=14 roots=7 eligible=3 positive=17 exact=2 nonzero=0 primitive=0
+k=30 max_norm=13 roots=7 eligible=3 positive=17 exact=2 nonzero=0 primitive=0
+k=31 max_norm=12 roots=6 eligible=2 positive=11 exact=2 nonzero=0 primitive=0
+k=32 max_norm=11 roots=5 eligible=2 positive=11 exact=2 nonzero=0 primitive=0
+k=33 max_norm=10 roots=5 eligible=2 positive=11 exact=2 nonzero=0 primitive=0
+k=34 max_norm=9 roots=5 eligible=2 positive=11 exact=2 nonzero=0 primitive=0
+k=35 max_norm=9 roots=5 eligible=2 positive=11 exact=2 nonzero=0 primitive=0
+k=36 max_norm=8 roots=4 eligible=2 positive=11 exact=2 nonzero=0 primitive=0
+k=37 max_norm=8 roots=4 eligible=2 positive=11 exact=2 nonzero=0 primitive=0
+k=38 max_norm=7 roots=4 eligible=2 positive=11 exact=2 nonzero=0 primitive=0
+k=39 max_norm=7 roots=4 eligible=2 positive=11 exact=2 nonzero=0 primitive=0
+k=40 max_norm=6 roots=3 eligible=1 positive=5 exact=2 nonzero=0 primitive=0
+TOTAL roots=82990853 eligible=37832096 positive=226992539 exact=74 nonzero=0 primitive=0
+FINITE_CHECK_PASS

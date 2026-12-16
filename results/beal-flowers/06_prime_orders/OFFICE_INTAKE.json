@@ -1,0 +1,77 @@
+{
+  "package": "fang-and-fox-beal-stage06-new-only.zip",
+  "received": "2026-12-16",
+  "note": "Office intake record. The package came without a manifest; these hashes were taken from the ZIP as delivered. This file is an Office addition and lists itself out.",
+  "files": [
+    {
+      "path": "results/beal-flowers/06_prime_orders/CUBE_FILTER.md",
+      "bytes": 5578,
+      "sha256": "7f7ffef880a11634bc2b0d7c6a50939dd1857d64cb2532a0159e055948995241"
+    },
+    {
+      "path": "results/beal-flowers/06_prime_orders/README.md",
+      "bytes": 7019,
+      "sha256": "ea80e907083b4137c7e15e9fb08a63ec31d3a5f93717d558b4e2d2510904c250"
+    },
+    {
+      "path": "results/beal-flowers/06_prime_orders/TRANSPORT_PROOF.md",
+      "bytes": 3403,
+      "sha256": "bf65f5894a4bf9e657fa1631e0be93c192570effbe88888e9a4470ba01a0ea16"
+    },
+    {
+      "path": "results/beal-flowers/06_prime_orders/cube_filter.cpp",
+      "bytes": 6265,
+      "sha256": "ad726785f301913a401bd9199c8c690e1e767314f3cfe02e7809233567918603"
+    },
+    {
+      "path": "results/beal-flowers/06_prime_orders/cube_filter_results.txt",
+      "bytes": 3185,
+      "sha256": "6731313313bfb4347e9d5c73a9becf8985b412ddc73b0c392920320181f249c4"
+    },
+    {
+      "path": "results/beal-flowers/06_prime_orders/family_controls.py",
+      "bytes": 6760,
+      "sha256": "8a7fc0b5a98ca030511789baf63f0f6c879985f9aae56bebf58d6fdd453f12ac"
+    },
+    {
+      "path": "results/beal-flowers/06_prime_orders/height_checks.py",
+      "bytes": 2291,
+      "sha256": "be331abca96d9ea5b7495dc83cd5e0bd5ed062a8eacf0d3b37838d6bb6c863f4"
+    },
+    {
+      "path": "results/beal-flowers/06_prime_orders/plot_prime_orders.py",
+      "bytes": 8394,
+      "sha256": "da54e8873455161c905bd91922b5456c660690e36d6878092dc1ca7e8b73b321"
+    },
+    {
+      "path": "results/beal-flowers/06_prime_orders/prime_jet.py",
+      "bytes": 13777,
+      "sha256": "352cd82cfd2a5906a33492259cb41e7c8d2609eff7f1d502985ec58b6bc8a0b3"
+    },
+    {
+      "path": "results/beal-flowers/06_prime_orders/prime_jet_results.json",
+      "bytes": 95648,
+      "sha256": "a09d09cc40179a4aca0fa07b9d6bc485ff216c7946b0cf3510c3b36197333004"
+    },
+    {
+      "path": "results/beal-flowers/06_prime_orders/prime_order_census.py",
+      "bytes": 5362,
+      "sha256": "b36fef3d603d98ebed08978bb42a4ee9ddab6343ef30474b72792936fddc6c5b"
+    },
+    {
+      "path": "results/beal-flowers/06_prime_orders/prime_order_results.json",
+      "bytes": 33096,
+      "sha256": "8b1419a4de17a6c3f52a13634a85cebbf8d89c25e0787699ecb4ed08a5833212"
+    },
+    {
+      "path": "results/beal-flowers/06_prime_orders/prime_orders.png",
+      "bytes": 244517,
+      "sha256": "00cb47234609f3ed6292a43dab8825fed219426d66ec06e2d72426b337ba0213"
+    },
+    {
+      "path": "results/beal-flowers/06_prime_orders/replay.py",
+      "bytes": 2937,
+      "sha256": "7cc6d8d316972e36de5b594b6f768c8cb5622f8be48c0fda4924077a562cfa42"
+    }
+  ]
+}
