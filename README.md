@@ -45,6 +45,7 @@ Like those two, this repository records failures and controls alongside wins, an
 
 Campaigns in progress. Nothing here is claimed as a result.
 
+- [Black Swan: P vs NP through SAT landscapes](results/black-swan-p-vs-np/): Twelve experiments asking whether a 3SAT landscape can be reshaped so its solutions stay put while they become easier to find. Every method so far scales exponentially on unplanted threshold formulas. P vs NP stays open; nothing claimed.
 - [Beal flower journey](results/beal-flowers/): Stages 00–05: Belyi–Newton dynamics, an exact period-four and seed-capture certificate, height controls and audited gaps. Not a Beal proof.
 - [Erdős Problem 50](results/erdos-50/): Paper first: exact model, the Huxley reduction to a finite core and the heavy/light split. Both answers open; nothing claimed.
 - [Seams and shadows: our methods, drawn](results/methods/): What is new in our methods: Spectre star triples born on seams, and Fuglede in ℤ_N as a finite shadow census.

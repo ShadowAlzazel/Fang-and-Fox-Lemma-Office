@@ -36,6 +36,7 @@ Every result folder, grouped by kind, with its exact scope and the evidence behi
 
 | Result | Subject | Scope | Lean | Evidence |
 | --- | --- | --- | --- | --- |
+| [Black Swan: P vs NP through SAT landscapes](results/black-swan-p-vs-np/) | Satisfiability | Twelve experiments asking whether a 3SAT landscape can be reshaped so its solutions stay put while they become easier to find. Every method so far scales exponentially on unplanted threshold formulas. P vs NP stays open; nothing claimed. | ⬜ not formalized | [Black Swan](https://github.com/ShadowAlzazel/black-swan-jeweled-math) |
 | [Beal flower journey](results/beal-flowers/) | Arithmetic dynamics | Stages 00–05: Belyi–Newton dynamics, an exact period-four and seed-capture certificate, height controls and audited gaps. Not a Beal proof. | ⬜ not formalized | [Proof](results/beal-flowers/PROOF.md) · [Story](results/beal-flowers/index.html) · [Review](results/beal-flowers/OFFICE_REVIEW.md) |
 | [Erdős Problem 50](results/erdos-50/) | Analytic number theory | Paper first: exact model, the Huxley reduction to a finite core and the heavy/light split. Both answers open; nothing claimed. | ⬜ not formalized | [Proof](results/erdos-50/JOURNEY.md) · [Left to Solve](https://lefttosolve.com/p/Erdos50.erdos_50) |
 | [Seams and shadows: our methods, drawn](results/methods/) | Methods | What is new in our methods: Spectre star triples born on seams, and Fuglede in ℤ_N as a finite shadow census. | ⬜ not formalized | [Story](results/methods/index.html) |
