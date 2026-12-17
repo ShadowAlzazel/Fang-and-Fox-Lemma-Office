@@ -1,0 +1,37 @@
+{
+  "package": "fang-and-fox-lattes-graphic-packing-new-only.zip",
+  "received": "2026-12-17",
+  "note": "Office intake record. The package came without a manifest; these hashes were taken from the ZIP as delivered (17 entries, no unsafe paths). This file is an Office addition and lists itself out.",
+  "files": [
+    {
+      "path": "results/seven-cycle-packing/README.md",
+      "bytes": 4308,
+      "sha256": "e2026edfe9675065bb68a7f5a18e6e9d25a9f288a53da235c695b465f69fdfa3"
+    },
+    {
+      "path": "results/seven-cycle-packing/boundary_profiles.png",
+      "bytes": 95915,
+      "sha256": "a6ea7b1bd4c97c4f466abd8dfd5a7c081b444b7f2c5de7012c3f82e1527f9c1c"
+    },
+    {
+      "path": "results/seven-cycle-packing/packing.py",
+      "bytes": 8053,
+      "sha256": "127cb572510e4d46e5de773886c17022d0d17a40ef5c6cf06b22c6ee3a440c89"
+    },
+    {
+      "path": "results/seven-cycle-packing/packing_results.json",
+      "bytes": 4676,
+      "sha256": "24605e5ccdbe090a402221510f7ba196f1d0a42eb10924d6378b555d030427e3"
+    },
+    {
+      "path": "results/seven-cycle-packing/plot_boundary.py",
+      "bytes": 3175,
+      "sha256": "4337841d18f1980e6860498fa5451016c75784ca754368f26dd0929a56168960"
+    },
+    {
+      "path": "results/seven-cycle-packing/replay.py",
+      "bytes": 2355,
+      "sha256": "2e4fb8cd632415a609f0f63500993c9af62570eea3f9df8cf40561df412a2033"
+    }
+  ]
+}

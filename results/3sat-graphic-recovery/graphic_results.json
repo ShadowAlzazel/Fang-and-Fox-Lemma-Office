@@ -1,0 +1,612 @@
+{
+  "dense_scrambled_cliques": [
+    {
+      "expected_minimum": 7605903601369376408980219235645,
+      "maximum_recovered_support": 2,
+      "maximum_scrambled_support": 9,
+      "method": "nonnegative vertex-potential certificate",
+      "minimum_cost": 7605903601369376408980219235645,
+      "optimality_certificate": {
+        "kind": "doubled vertex potentials",
+        "lower_bound": 7605903601369376408980219235645,
+        "potentials": [
+          2535301200456458802993406412068,
+          2535301200456458802993406412000,
+          2535301200456458802993406412742,
+          2535301200456458802993406411316,
+          2535301200456458802993406412098,
+          2535301200456458802993406411066
+        ],
+        "terminals": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "original_repairs": 15,
+      "rank": 5,
+      "recognition_status": "GRAPHIC",
+      "repeated_nonzero_check_rows": 1,
+      "selected_repairs": [
+        6,
+        11,
+        12
+      ],
+      "status": "OPTIMAL",
+      "trial": 0,
+      "triangle_seeds": 1,
+      "vertices": 6
+    },
+    {
+      "expected_minimum": 7605903601369376408980219235206,
+      "maximum_recovered_support": 2,
+      "maximum_scrambled_support": 8,
+      "method": "nonnegative vertex-potential certificate",
+      "minimum_cost": 7605903601369376408980219235206,
+      "optimality_certificate": {
+        "kind": "doubled vertex potentials",
+        "lower_bound": 7605903601369376408980219235206,
+        "potentials": [
+          2535301200456458802993406412580,
+          2535301200456458802993406411018,
+          2535301200456458802993406410830,
+          2535301200456458802993406411984,
+          2535301200456458802993406412116,
+          2535301200456458802993406411884
+        ],
+        "terminals": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "original_repairs": 15,
+      "rank": 5,
+      "recognition_status": "GRAPHIC",
+      "repeated_nonzero_check_rows": 3,
+      "selected_repairs": [
+        3,
+        9,
+        10
+      ],
+      "status": "OPTIMAL",
+      "trial": 1,
+      "triangle_seeds": 1,
+      "vertices": 6
+    },
+    {
+      "expected_minimum": 7605903601369376408980219234864,
+      "maximum_recovered_support": 2,
+      "maximum_scrambled_support": 10,
+      "method": "nonnegative vertex-potential certificate",
+      "minimum_cost": 7605903601369376408980219234864,
+      "optimality_certificate": {
+        "kind": "doubled vertex potentials",
+        "lower_bound": 7605903601369376408980219234864,
+        "potentials": [
+          2535301200456458802993406411356,
+          2535301200456458802993406412396,
+          2535301200456458802993406412302,
+          2535301200456458802993406411020,
+          2535301200456458802993406411538,
+          2535301200456458802993406411116
+        ],
+        "terminals": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "original_repairs": 15,
+      "rank": 5,
+      "recognition_status": "GRAPHIC",
+      "repeated_nonzero_check_rows": 0,
+      "selected_repairs": [
+        2,
+        10,
+        11
+      ],
+      "status": "OPTIMAL",
+      "trial": 2,
+      "triangle_seeds": 1,
+      "vertices": 6
+    },
+    {
+      "expected_minimum": 15211807202738752817960438470325,
+      "maximum_recovered_support": 2,
+      "maximum_scrambled_support": 15,
+      "method": "nonnegative vertex-potential certificate",
+      "minimum_cost": 15211807202738752817960438470325,
+      "optimality_certificate": {
+        "kind": "doubled vertex potentials",
+        "lower_bound": 15211807202738752817960438470325,
+        "potentials": [
+          2535301200456458802993406412154,
+          2535301200456458802993406412314,
+          2535301200456458802993406412182,
+          2535301200456458802993406411144,
+          2535301200456458802993406412604,
+          2535301200456458802993406411552,
+          2535301200456458802993406411178,
+          2535301200456458802993406411294,
+          2535301200456458802993406410860,
+          2535301200456458802993406411294,
+          2535301200456458802993406412516,
+          2535301200456458802993406411558
+        ],
+        "terminals": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "original_repairs": 66,
+      "rank": 11,
+      "recognition_status": "GRAPHIC",
+      "repeated_nonzero_check_rows": 0,
+      "selected_repairs": [
+        37,
+        39,
+        45,
+        56,
+        57,
+        60
+      ],
+      "status": "OPTIMAL",
+      "trial": 0,
+      "triangle_seeds": 1,
+      "vertices": 12
+    },
+    {
+      "expected_minimum": 15211807202738752817960438470545,
+      "maximum_recovered_support": 2,
+      "maximum_scrambled_support": 18,
+      "method": "nonnegative vertex-potential certificate",
+      "minimum_cost": 15211807202738752817960438470545,
+      "optimality_certificate": {
+        "kind": "doubled vertex potentials",
+        "lower_bound": 15211807202738752817960438470545,
+        "potentials": [
+          2535301200456458802993406411302,
+          2535301200456458802993406412186,
+          2535301200456458802993406411080,
+          2535301200456458802993406412104,
+          2535301200456458802993406411278,
+          2535301200456458802993406411818,
+          2535301200456458802993406412434,
+          2535301200456458802993406410946,
+          2535301200456458802993406412430,
+          2535301200456458802993406412370,
+          2535301200456458802993406411726,
+          2535301200456458802993406411416
+        ],
+        "terminals": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "original_repairs": 66,
+      "rank": 11,
+      "recognition_status": "GRAPHIC",
+      "repeated_nonzero_check_rows": 0,
+      "selected_repairs": [
+        12,
+        26,
+        39,
+        43,
+        60,
+        63
+      ],
+      "status": "OPTIMAL",
+      "trial": 1,
+      "triangle_seeds": 1,
+      "vertices": 12
+    },
+    {
+      "expected_minimum": 15211807202738752817960438470670,
+      "maximum_recovered_support": 2,
+      "maximum_scrambled_support": 16,
+      "method": "nonnegative vertex-potential certificate",
+      "minimum_cost": 15211807202738752817960438470670,
+      "optimality_certificate": {
+        "kind": "doubled vertex potentials",
+        "lower_bound": 15211807202738752817960438470670,
+        "potentials": [
+          2535301200456458802993406411176,
+          2535301200456458802993406411882,
+          2535301200456458802993406412140,
+          2535301200456458802993406411364,
+          2535301200456458802993406411980,
+          2535301200456458802993406412186,
+          2535301200456458802993406412726,
+          2535301200456458802993406411376,
+          2535301200456458802993406411034,
+          2535301200456458802993406411658,
+          2535301200456458802993406411326,
+          2535301200456458802993406412492
+        ],
+        "terminals": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "original_repairs": 66,
+      "rank": 11,
+      "recognition_status": "GRAPHIC",
+      "repeated_nonzero_check_rows": 0,
+      "selected_repairs": [
+        4,
+        6,
+        8,
+        27,
+        34,
+        56
+      ],
+      "status": "OPTIMAL",
+      "trial": 2,
+      "triangle_seeds": 1,
+      "vertices": 12
+    },
+    {
+      "expected_minimum": 25353012004564588029934064118084,
+      "maximum_recovered_support": 2,
+      "maximum_scrambled_support": 29,
+      "method": "nonnegative vertex-potential certificate",
+      "minimum_cost": 25353012004564588029934064118084,
+      "optimality_certificate": {
+        "kind": "doubled vertex potentials",
+        "lower_bound": 25353012004564588029934064118084,
+        "potentials": [
+          2535301200456458802993406411636,
+          2535301200456458802993406411390,
+          2535301200456458802993406412256,
+          2535301200456458802993406412150,
+          2535301200456458802993406411438,
+          2535301200456458802993406411632,
+          2535301200456458802993406412404,
+          2535301200456458802993406410978,
+          2535301200456458802993406412492,
+          2535301200456458802993406411832,
+          2535301200456458802993406411694,
+          2535301200456458802993406411894,
+          2535301200456458802993406411994,
+          2535301200456458802993406411014,
+          2535301200456458802993406411718,
+          2535301200456458802993406412722,
+          2535301200456458802993406412718,
+          2535301200456458802993406411524,
+          2535301200456458802993406411808,
+          2535301200456458802993406410874
+        ],
+        "terminals": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ]
+      },
+      "original_repairs": 190,
+      "rank": 19,
+      "recognition_status": "GRAPHIC",
+      "repeated_nonzero_check_rows": 0,
+      "selected_repairs": [
+        29,
+        33,
+        63,
+        81,
+        88,
+        120,
+        125,
+        142,
+        146,
+        176
+      ],
+      "status": "OPTIMAL",
+      "trial": 0,
+      "triangle_seeds": 1,
+      "vertices": 20
+    },
+    {
+      "expected_minimum": 25353012004564588029934064117500,
+      "maximum_recovered_support": 2,
+      "maximum_scrambled_support": 28,
+      "method": "nonnegative vertex-potential certificate",
+      "minimum_cost": 25353012004564588029934064117500,
+      "optimality_certificate": {
+        "kind": "doubled vertex potentials",
+        "lower_bound": 25353012004564588029934064117500,
+        "potentials": [
+          2535301200456458802993406412258,
+          2535301200456458802993406410792,
+          2535301200456458802993406411964,
+          2535301200456458802993406412704,
+          2535301200456458802993406411900,
+          2535301200456458802993406411620,
+          2535301200456458802993406411546,
+          2535301200456458802993406411458,
+          2535301200456458802993406412458,
+          2535301200456458802993406411842,
+          2535301200456458802993406410808,
+          2535301200456458802993406410946,
+          2535301200456458802993406411310,
+          2535301200456458802993406411790,
+          2535301200456458802993406412734,
+          2535301200456458802993406411332,
+          2535301200456458802993406411666,
+          2535301200456458802993406412072,
+          2535301200456458802993406411866,
+          2535301200456458802993406411934
+        ],
+        "terminals": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ]
+      },
+      "original_repairs": 190,
+      "rank": 19,
+      "recognition_status": "GRAPHIC",
+      "repeated_nonzero_check_rows": 0,
+      "selected_repairs": [
+        38,
+        53,
+        66,
+        85,
+        94,
+        119,
+        133,
+        160,
+        164,
+        183
+      ],
+      "status": "OPTIMAL",
+      "trial": 1,
+      "triangle_seeds": 1,
+      "vertices": 20
+    },
+    {
+      "expected_minimum": 25353012004564588029934064115058,
+      "maximum_recovered_support": 2,
+      "maximum_scrambled_support": 28,
+      "method": "nonnegative vertex-potential certificate",
+      "minimum_cost": 25353012004564588029934064115058,
+      "optimality_certificate": {
+        "kind": "doubled vertex potentials",
+        "lower_bound": 25353012004564588029934064115058,
+        "potentials": [
+          2535301200456458802993406412200,
+          2535301200456458802993406411084,
+          2535301200456458802993406412720,
+          2535301200456458802993406412176,
+          2535301200456458802993406410954,
+          2535301200456458802993406410894,
+          2535301200456458802993406411126,
+          2535301200456458802993406411526,
+          2535301200456458802993406411180,
+          2535301200456458802993406411022,
+          2535301200456458802993406410770,
+          2535301200456458802993406411552,
+          2535301200456458802993406411566,
+          2535301200456458802993406412282,
+          2535301200456458802993406411458,
+          2535301200456458802993406411206,
+          2535301200456458802993406410766,
+          2535301200456458802993406411900,
+          2535301200456458802993406412702,
+          2535301200456458802993406411032
+        ],
+        "terminals": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ]
+      },
+      "original_repairs": 190,
+      "rank": 19,
+      "recognition_status": "GRAPHIC",
+      "repeated_nonzero_check_rows": 0,
+      "selected_repairs": [
+        39,
+        41,
+        83,
+        90,
+        142,
+        145,
+        155,
+        161,
+        170,
+        176
+      ],
+      "status": "OPTIMAL",
+      "trial": 2,
+      "triangle_seeds": 1,
+      "vertices": 20
+    }
+  ],
+  "edge_cases": {
+    "cheapest_duplicate": {
+      "maximum_recovered_support": 1,
+      "method": "two-terminal shortest path",
+      "minimum_cost": 2,
+      "optimality_certificate": {
+        "distances": [
+          0,
+          2
+        ],
+        "kind": "shortest-path distance labels",
+        "lower_bound": 2,
+        "terminals": [
+          0,
+          1
+        ]
+      },
+      "rank": 1,
+      "recognition_status": "GRAPHIC",
+      "selected_repairs": [
+        1
+      ],
+      "status": "OPTIMAL",
+      "triangle_seeds": 0
+    },
+    "damaged_certificate_rejected": true,
+    "empty": {
+      "maximum_recovered_support": 0,
+      "method": "empty T-join",
+      "minimum_cost": 0,
+      "optimality_certificate": {
+        "kind": "nonnegative costs",
+        "lower_bound": 0
+      },
+      "rank": 0,
+      "recognition_status": "GRAPHIC",
+      "selected_repairs": [],
+      "status": "OPTIMAL",
+      "triangle_seeds": 0
+    },
+    "invalid_inputs_rejected": 4,
+    "iterator_input": true
+  },
+  "negative_controls": {
+    "fano": {
+      "maximum_recovered_support": null,
+      "method": null,
+      "minimum_cost": null,
+      "optimality_certificate": null,
+      "rank": 3,
+      "recognition_status": "NON_GRAPHIC",
+      "selected_repairs": null,
+      "status": "UNKNOWN",
+      "triangle_seeds": 0
+    },
+    "recognized_graph_with_disabled_general_matching": {
+      "maximum_recovered_support": 2,
+      "method": null,
+      "minimum_cost": null,
+      "optimality_certificate": null,
+      "rank": 3,
+      "recognition_status": "GRAPHIC",
+      "selected_repairs": null,
+      "status": "UNKNOWN",
+      "triangle_seeds": 1
+    },
+    "target_outside_span": {
+      "maximum_recovered_support": null,
+      "method": null,
+      "minimum_cost": null,
+      "optimality_certificate": null,
+      "rank": 1,
+      "recognition_status": "INFEASIBLE",
+      "selected_repairs": null,
+      "status": "INFEASIBLE",
+      "triangle_seeds": 0
+    },
+    "triangle_free_graphic_cycle": {
+      "maximum_recovered_support": null,
+      "method": null,
+      "minimum_cost": null,
+      "optimality_certificate": null,
+      "rank": 3,
+      "recognition_status": "UNKNOWN",
+      "selected_repairs": null,
+      "status": "UNKNOWN",
+      "triangle_seeds": 0
+    }
+  },
+  "random_weighted_two_terminal": {
+    "cheaper_than_direct_edge": 53,
+    "inputs": 180,
+    "methods": {
+      "nonnegative vertex-potential certificate": 36,
+      "two-terminal shortest path": 144
+    }
+  },
+  "seed": 916320
+}
