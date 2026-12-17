@@ -1,0 +1,146 @@
+{
+ "bound_B": 100000000000000000,
+ "num_H_values_incl_1": 21346,
+ "num_H7_values_incl_1": 635,
+ "num_cubes": 464158,
+ "candidates": 3581,
+ "noncoprime_candidates": 3571,
+ "hyperbolic_coprime_solutions": [
+  {
+   "values": [
+    1,
+    8,
+    9
+   ],
+   "max_exponents": [
+    "inf",
+    3,
+    2
+   ],
+   "reciprocal_sum": "5/6"
+  },
+  {
+   "values": [
+    32,
+    49,
+    81
+   ],
+   "max_exponents": [
+    5,
+    2,
+    4
+   ],
+   "reciprocal_sum": "19/20"
+  },
+  {
+   "values": [
+    128,
+    4913,
+    5041
+   ],
+   "max_exponents": [
+    7,
+    3,
+    2
+   ],
+   "reciprocal_sum": "41/42"
+  },
+  {
+   "values": [
+    169,
+    343,
+    512
+   ],
+   "max_exponents": [
+    2,
+    3,
+    9
+   ],
+   "reciprocal_sum": "17/18"
+  },
+  {
+   "values": [
+    243,
+    14641,
+    14884
+   ],
+   "max_exponents": [
+    5,
+    4,
+    2
+   ],
+   "reciprocal_sum": "19/20"
+  },
+  {
+   "values": [
+    410338673,
+    443688652450511,
+    443689062789184
+   ],
+   "max_exponents": [
+    7,
+    3,
+    2
+   ],
+   "reciprocal_sum": "41/42"
+  },
+  {
+   "values": [
+    2827145944,
+    4899400744681,
+    4902227890625
+   ],
+   "max_exponents": [
+    3,
+    2,
+    7
+   ],
+   "reciprocal_sum": "41/42"
+  },
+  {
+   "values": [
+    794537372728,
+    234466010672089,
+    235260548044817
+   ],
+   "max_exponents": [
+    3,
+    2,
+    7
+   ],
+   "reciprocal_sum": "41/42"
+  },
+  {
+   "values": [
+    1406408618241,
+    2399506333156,
+    3805914951397
+   ],
+   "max_exponents": [
+    8,
+    2,
+    3
+   ],
+   "reciprocal_sum": "23/24"
+  },
+  {
+   "values": [
+    11688200277601,
+    890888060733048,
+    902576261010649
+   ],
+   "max_exponents": [
+    8,
+    3,
+    2
+   ],
+   "reciprocal_sum": "23/24"
+  }
+ ],
+ "coprime_nonhyperbolic_hits": [],
+ "seconds": {
+  "L1": 294.6,
+  "L2": 79.3,
+  "L3": 2.1
+ }
+}

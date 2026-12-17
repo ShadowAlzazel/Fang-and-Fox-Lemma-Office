@@ -1,0 +1,11 @@
+1^7 + 2^3 = 3^2: equal=True pairwise_coprime=True 1/x+1/y+1/z=41/42 (<1: True) max_term=9 (4 bits)
+2^5 + 7^2 = 3^4: equal=True pairwise_coprime=True 1/x+1/y+1/z=19/20 (<1: True) max_term=81 (7 bits)
+7^3 + 13^2 = 2^9: equal=True pairwise_coprime=True 1/x+1/y+1/z=17/18 (<1: True) max_term=512 (10 bits)
+2^7 + 17^3 = 71^2: equal=True pairwise_coprime=True 1/x+1/y+1/z=41/42 (<1: True) max_term=5041 (13 bits)
+3^5 + 11^4 = 122^2: equal=True pairwise_coprime=True 1/x+1/y+1/z=19/20 (<1: True) max_term=14884 (14 bits)
+17^7 + 76271^3 = 21063928^2: equal=True pairwise_coprime=True 1/x+1/y+1/z=41/42 (<1: True) max_term=443689062789184 (49 bits)
+1414^3 + 2213459^2 = 65^7: equal=True pairwise_coprime=True 1/x+1/y+1/z=41/42 (<1: True) max_term=4902227890625 (43 bits)
+9262^3 + 15312283^2 = 113^7: equal=True pairwise_coprime=True 1/x+1/y+1/z=41/42 (<1: True) max_term=235260548044817 (48 bits)
+43^8 + 96222^3 = 30042907^2: equal=True pairwise_coprime=True 1/x+1/y+1/z=23/24 (<1: True) max_term=902576261010649 (50 bits)
+33^8 + 1549034^2 = 15613^3: equal=True pairwise_coprime=True 1/x+1/y+1/z=23/24 (<1: True) max_term=3805914951397 (42 bits)
+ALL 10 VERIFIED

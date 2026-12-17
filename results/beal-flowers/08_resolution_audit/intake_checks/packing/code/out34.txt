@@ -1,0 +1,10 @@
+N=34: 28 profiles, 4 up to rotation/reversal
+profile 4 6 4 6 4 6 4 : none  visited: 630 2871 27401 115604 1213445 0
+profile 4 6 4 6 4 5 5 : none  visited: 630 2871 27401 115604 27013368 0
+profile 4 6 4 5 5 5 5 : none  visited: 630 2871 628980 1391875 9681077 0
+profile 5 5 5 5 5 5 4 : none  visited: 756 5340 30017 196263 1198690 0
+RESULT N=34: no packing in any profile
+
+real	0m5.695s
+user	0m5.620s
+sys	0m0.000s

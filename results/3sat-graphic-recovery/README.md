@@ -1,3 +1,13 @@
+---
+title: Recover a graph after the check coordinates have been scrambled
+subject: Satisfiability
+kind: partial
+rank: 7
+lean: none
+summary: After dense XOR row scrambling, a triangle-seed procedure still recovers a verified graph representation of clique repair matrices and keeps exact repair costs; nonplanar compiled instances stay UNKNOWN, as Whitney's criterion predicts.
+review: OFFICE_REVIEW.md
+added: 2026-12-17
+---
 # Recover a graph after the check coordinates have been scrambled
 
 The preceding repair-tree experiment had a family whose explicit syndrome tables are wide on every tree, while duplicate check rows reveal an ordinary graph problem. This experiment applies dense invertible XOR row operations so the duplicate signatures can disappear. The new input-only procedure still recovers a graph representation from column dependencies and verifies its entire linear map before optimizing any cost.

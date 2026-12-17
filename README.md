@@ -40,16 +40,18 @@ Like those two, this repository records failures and controls alongside wins, an
 | **3.** [Refactor the jewel, then transport its loop constraints](results/3sat-boundary-branching/) | ⬜ | — | — |
 | **4.** [Which part of a 3SAT boundary survives a spectral projection?](results/3sat-affine-boundary/) | ⬜ | — | — |
 | **5.** [Planar tilings, signed costs and holomorphic dynamics](results/3sat-planar-holomorphic/) | ⬜ | — | — |
+| **6.** [Recover a graph after the check coordinates have been scrambled](results/3sat-graphic-recovery/) | ⬜ | — | — |
 
 ### Research desk
 
 Campaigns in progress. Nothing here is claimed as a result.
 
 - [Black Swan: P vs NP through SAT landscapes](results/black-swan-p-vs-np/): Twelve experiments asking whether a 3SAT landscape can be reshaped so its solutions stay put while they become easier to find. Every method so far scales exponentially on unplanted threshold formulas. P vs NP stays open; nothing claimed.
-- [Beal flower journey](results/beal-flowers/): Stages 00–06: Belyi–Newton dynamics, an exact period-four and seed-capture certificate, height controls, audited gaps, and an elliptic doubling family that keeps prime orders. Not a Beal proof.
+- [Beal flower journey](results/beal-flowers/): Stages 00–08: Belyi–Newton dynamics, height controls, an elliptic family that keeps prime orders, and its Lattès entry census. Stage 08 audits OpenAI's December 2026 Lean proof of Beal and writes it as a paper proof; the proof is theirs, not the Office's.
 - [Erdős Problem 50](results/erdos-50/): Paper first: exact model, the Huxley reduction to a finite core and the heavy/light split. Both answers open; nothing claimed.
 - [Seams and shadows: our methods, drawn](results/methods/): What is new in our methods: Spectre star triples born on seams, and Fuglede in ℤ_N as a finite shadow census.
 - [Star triples in the Spectre tiling](results/spectre/): The journey behind A400813/A400814: an exact generator, the reduction to four seam formulas and the boundary substitution behind 2 ± √5.
+- [The seven-cycle as a boundary packing problem](results/seven-cycle-packing/): Recreates α(C₅⊠C₅)=5, α(C₇⊠C₇)=10 and α(C₇^⊠3)=33 with exact boundary checks, and shows two layers with the same number of permitted anchors that glue differently. Known values; the method is the point.
 <!-- catalogue:results:end -->
 
 The tables above are generated from each result folder's front matter by `scripts/catalogue.py`, so edit the folder's README rather than the table. Each folder holds a mathematician-readable proof beside its Lean file. The public site, a searchable catalogue built from `main` by `scripts/build_site.py`, is [shadowalzazel.github.io/Fang-and-Fox-Lemma-Office](https://shadowalzazel.github.io/Fang-and-Fox-Lemma-Office/). Older public page URLs still work: a tiny stub at the former path redirects to `results/<slug>/`.

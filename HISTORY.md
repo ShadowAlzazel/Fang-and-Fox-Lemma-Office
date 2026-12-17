@@ -5,6 +5,8 @@
 When each folder joined the Office, newest first. The day-by-day log of who did what is in [STATUS.md](STATUS.md).
 
 <!-- catalogue:history:start -->
+- 2026-12-17 · [The seven-cycle as a boundary packing problem](results/seven-cycle-packing/) (research desk)
+- 2026-12-17 · [Recover a graph after the check coordinates have been scrambled](results/3sat-graphic-recovery/) (partial results on open problems)
 - 2026-12-16 · [Black Swan: P vs NP through SAT landscapes](results/black-swan-p-vs-np/) (research desk)
 - 2026-12-04 · [Which part of a 3SAT boundary survives a spectral projection?](results/3sat-affine-boundary/) (partial results on open problems)
 - 2026-12-04 · [Planar tilings, signed costs and holomorphic dynamics](results/3sat-planar-holomorphic/) (partial results on open problems)

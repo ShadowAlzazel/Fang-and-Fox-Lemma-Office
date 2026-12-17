@@ -1,0 +1,7522 @@
+{
+"sorry": [],
+"admit": [],
+"axiom": [],
+"native_decide": [],
+"ofReduceBool": [],
+"decide": [
+[
+"OAI/NumberTheory/Beal/Bose/Slot.lean",
+67,
+"private def bit (z : Fin m) : Bool := decide (z = 0)"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/SweepInstantiate.lean",
+89,
+"_ \u2264 g.r 200000 := by rw [\u2190 g.r_add]; exact g.r_strictMono.monotone (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/SweepInstantiate.lean",
+93,
+"exact hs.base.2.trans (g.r_strictMono.monotone (by decide))"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/SweepNoise.lean",
+96,
+"exact g.r_strictMono.monotone (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/SweepNoise.lean",
+106,
+"(g.big.le.trans (g.r_strictMono.monotone (by decide)))"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/SweepNoise.lean",
+117,
+"exact g.r_strictMono.monotone (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/SweepNoise.lean",
+121,
+"exact g.r_strictMono.monotone (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/SweepNoise.lean",
+122,
+"\u00b7 grw [show g.r (-9_000_000) \u2264 g.r 6000 from g.r_strictMono.monotone (by decide)]"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/SweepNoise.lean",
+126,
+"exact g.r_strictMono.monotone (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/SweepNoise.lean",
+131,
+"exact g.r_strictMono.monotone (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/SweepNoise.lean",
+136,
+"exact g.r_strictMono.monotone (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/SweepNoise.lean",
+143,
+"(Rate.tendsto_atTop (by decide : (0 : \u2124) < 11)).eventually hEnt] with g hK hent"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/SweepNoise.lean",
+146,
+"testPrice L hs hp _ _ (slack g) (g.r_strictMono.monotone (by decide)) (twice g 510000) hent\u27e9"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/SweepPrime.lean",
+62,
+"_ \u2264 _ := g.r_strictMono.monotone (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeClose.lean",
+62,
+"have e : g.r (-10000) \u2264 g.r (-1500) := g.r_strictMono.monotone (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeClose.lean",
+172,
+"have h\u03b5' : \u03b5 \u2264 1 := r.r_zero \u25b8 r.r_strictMono.monotone (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeClose.lean",
+186,
+"absorb U (by decide : (1:\u2124) \u2264 12000) (by decide : (12000:\u2124) < 500000),"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeClose.lean",
+189,
+"absorb (i := 30000) (j := 40000) (5 * (\u03b5 / 7)) (by decide) (by decide),"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeClose.lean",
+192,
+"(absorb (i := 30000) (j := 40000) (gap s t v + 6 * (\u03b5 / 7)) (by decide) (by decide)))]"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeClose.lean",
+194,
+"have herr : g.r (-1500) \u2264 \u03b5 / 7 := (g.r_strictMono.monotone (by decide)).trans he'"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeClose.lean",
+197,
+"have hdvdp : p \u2223 D := dvd_trans (dvd_mul_of_dvd_left (dvd_pow_self _ (by decide)) _) hdvd"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeClose.lean",
+199,
+"refine \u27e8q,A,f,ne,S,D^2,hpos,dvd_pow ((dvd_mul_right ..).trans hD) (by decide),?_\u27e9"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeClose.lean",
+204,
+"have hl := lower h pol T (p^2) hpos.ne' (dvd_pow hdvd (by decide)) ht htu.le hU'"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeClose.lean",
+206,
+"(hU.trans (g.r_strictMono.monotone (by decide))))"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreePrice.lean",
+35,
+"(g.n_strictMono.monotone (by decide)) (g.r 11000) (g.r_pos _).le"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreePrice.lean",
+36,
+"(g.r_strictMono.monotone (by decide))"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreePrice.lean",
+77,
+"(r.good.step w _ hx.unit x.f.slots (g.r 200000) (g.r_strictMono.monotone (by decide)) _ hh)"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeSelect.lean",
+32,
+"private lemma grow (hx : x \u2264 g.r i) (h : i \u2264 k := by decide) : x \u2264 g.r k :="
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeSelect.lean",
+36,
+"(hi : i < k := by decide) (hj : j < k := by decide) : x + y \u2264 g.r k :="
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeSelect.lean",
+48,
+"((step_sum (by decide) (by decide)).le.trans (sub_le_iff_le_add'.mp hy))"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeSelect.lean",
+49,
+"\u00b7 exact (sub_le_iff_le_add.mp hx).trans (step_sum (by decide) (by decide)).le"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeSelect.lean",
+58,
+"\u00b7 have hlow : g.r (10000+1) \u2264 y := (g.r_strictMono.monotone (by decide)).trans hy.1"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeSelect.lean",
+71,
+"exact ((g.r_strictMono.monotone (by decide)).trans hn').trans"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeSelect.lean",
+120,
+"have h := step_sum (g := g) (by decide : (49000:\u2124) < 50000) (by decide : (1:\u2124) < 50000)"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeSelect.lean",
+265,
+"exact step_sum (by decide) (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeValidity.lean",
+46,
+"exact (abs_sub x y).trans ((add_le_add hx hy).trans (step_sum (by decide) (by decide)).le)"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeValidity.lean",
+48,
+"(h.trans (g.r_zero \u25b8 g.r_strictMono.monotone (by decide))))).2"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeValidity.lean",
+53,
+"exact h2.trans (g.r_strictMono.monotone (by decide))"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeValidity.lean",
+86,
+"exact (step_sum (by decide) (by decide)).le"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/DegreeSixBound.lean",
+319,
+"obtain \u27e8x, hx\u27e9 := IsAlgClosed.exists_pow_nat_eq (X:Qbar) (show 0 < 2 by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/DegreeSixBound.lean",
+320,
+"obtain \u27e8y, hy\u27e9 := IsAlgClosed.exists_pow_nat_eq (Y:Qbar) (show 0 < 2 by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/DegreeTwelveBound.lean",
+83,
+"show 2*2 = (4:\u2115) by decide, hz]"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/DegreeTwelveBound.lean",
+157,
+"Polynomial.mem_nthRootsFinset (show 0 < 2 by decide),"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/DegreeTwelveBound.lean",
+158,
+"Polynomial.mem_nthRootsFinset (show 0 < 4 by decide)]"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/DegreeTwelveBound.lean",
+197,
+"obtain \u27e8u,hu\u27e9 := IsAlgClosed.exists_pow_nat_eq (X:Qbar) (show 0 < 4 by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/DegreeTwelveBound.lean",
+198,
+"obtain \u27e8v,hv\u27e9 := IsAlgClosed.exists_pow_nat_eq (Y:Qbar) (show 0 < 4 by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/DegreeTwelveLocal.lean",
+130,
+"exact_mod_cast h.of_pow (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/DegreeTwelveLocal.lean",
+246,
+"apply Packet.scale _ (by simpa using hv.val.of_pow (by decide))"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/Directions.lean",
+128,
+"simpa using hs.val.of_pow (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/FiberLocal.lean",
+32,
+"lemma k_pos (F : Fiber) : 0 < F.k := by unfold k; split <;> decide"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/FiberLocal.lean",
+43,
+"def same (F : Fiber) : Bool := decide (F = three)"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/LocalRoot.lean",
+89,
+"simpa [vd] using h.of_pow (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/Shape.lean",
+19,
+"lemma n_prime : s.n.Prime := by cases s <;> unfold n <;> decide"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/Shape.lean",
+29,
+"obtain \u27e8d, hd\u27e9 := IsAlgClosed.exists_pow_nat_eq ((s.e:K)^2 - 4) (show 0 < 2 by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Bridge.lean",
+55,
+"\u00b7 have gain := d12.bound h t n (q.mono (by decide))"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Bridge.lean",
+87,
+"have pa := base_pos (by decide) h.a_pos"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Bridge.lean",
+88,
+"have pb := base_pos (by decide) h.b_pos"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Bridge.lean",
+89,
+"have pc := base_pos (by decide) h.c_pos"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Bridge.lean",
+106,
+"exact Nat.Coprime.of_dvd (dvd_pow_self _ (by decide))"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Bridge.lean",
+107,
+"(dvd_pow_self _ (by decide)) h.ac.symm"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Descent.lean",
+304,
+"exact (by decide : \u00ac 1 \u2264 height (0,0)) ht"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Lift.lean",
+63,
+"(mul_nonneg ((by decide : Even 30).pow_nonneg _) hx)"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Lift.lean",
+70,
+"have e : r t ^ 12 = Z (p t) / z := Real.rpow_inv_natCast_pow hp.le (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Lift.lean",
+81,
+"apply (by decide : Odd 3).strictMono_pow.injective"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Sound.lean",
+183,
+"apply mul_left_cancel\u2080 (show (2:\u2124) \u2260 0 by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Sound.lean",
+263,
+"rw [(Nat.pow_left_inj (by decide : 2 \u2260 0)).mp eq] at hc"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Verify.lean",
+18,
+"theorem zero_verified : loop 300 (fun i => zeroCase (i+1)) = true := by decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Verify.lean",
+20,
+"theorem nonzero_verified : loop 768 (fun i => nonzeroCase (i+1)) = true := by decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Basic.lean",
+33,
+"theorem sqrtm3_sq : sqrtm3 ^ 2 = -3 := by decide"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Basic.lean",
+34,
+"theorem sqrtm3_ne_zero : sqrtm3 \u2260 0 := by decide"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Basic.lean",
+35,
+"theorem sqrtm3_norm : sqrtm3.norm = 3 := by decide"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Basic.lean",
+36,
+"theorem sqrtm3_star : star sqrtm3 = - sqrtm3 := by decide"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Basic.lean",
+37,
+"theorem omega_cube : (\u03c9 : Eisenstein) ^ 3 = 1 := by decide"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Basic.lean",
+38,
+"theorem omega_sq : (\u03c9 : Eisenstein) ^ 2 = -1 - \u03c9 := by decide"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Basic.lean",
+105,
+"interval_cases x <;> interval_cases y <;> revert hz <;> decide"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Basic.lean",
+108,
+"rcases unit_cases hz with rfl|rfl|rfl|rfl|rfl|rfl <;> decide"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Basic.lean",
+110,
+"theorem omega_unit : IsUnit (\u03c9 : Eisenstein) := isUnit_iff.mpr (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Case334.lean",
+55,
+"have hv2 : 3 \u2223 ((tr \u03b2)^2 - \u03b2.norm)^2 := dvd_pow hv (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Case334.lean",
+67,
+"obtain \u27e8e,s,\u03b2,h,he'\u27e9 := split_pm (by decide) hc hz he"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Case334.lean",
+70,
+"\u00b7 refine first hx hy (by rw [\u2190 h.e_sum]; decide)"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+58,
+"obtain \u27e8b,rfl\u27e9 := two.dvd_of_dvd_pow ((two.dvd_or_dvd hd).resolve_left (by decide))"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+60,
+"exact \u27e83,b,h.of_mul_left (Associated.refl _) (by decide)\u27e9"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+62,
+"exact \u27e8k,t,h.of_mul_left (Associated.refl _) (by decide)\u27e9"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+75,
+"rw [show (4:\u2124) = 2^2 by decide]"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+79,
+"have hs := (h.of_mul_left (Associated.refl _) (pow_ne_zero _ (by decide))).symm"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+89,
+"rw [show (243:\u2124) = 3^5 by decide]"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+94,
+"have h' := h.of_mul_left (Associated.refl _) (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+112,
+"| 0 | 1 => decide"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+120,
+"have h0 := Int.emod_nonneg x (by decide : (32:\u2124) \u2260 0)"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+121,
+"have h1 := Int.emod_lt_of_pos x (by decide : (0:\u2124) < 32)"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+124,
+"interval_cases r <;> revert hh <;> decide"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+144,
+"20 \u2260 s \u2227 14 \u2260 s \u2227 18 \u2260 s \u2227 12 \u2260 s := by decide"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+164,
+"have h0 := Int.emod_nonneg w (by decide : (3:\u2124) \u2260 0)"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+165,
+"have h1 := Int.emod_lt_of_pos w (by decide : (0:\u2124) < 3)"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+167,
+"interval_cases r <;> decide"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+171,
+"have h0 := Int.emod_nonneg w (by decide : (8:\u2124) \u2260 0)"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+172,
+"have h1 := Int.emod_lt_of_pos w (by decide : (0:\u2124) < 8)"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+174,
+"interval_cases r <;> decide"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+185,
+"rw [two.dvd_pow_iff_dvd (by decide)] at hw"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+197,
+"have hd' : 3 \u2223 y := dvd_trans (by decide) hy.dvd"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+230,
+"\u00b7 have ho : t^4%2 = 1 := by rw [powMod,ht]; decide"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+276,
+"have h0 := Int.emod_nonneg d (by decide : (8:\u2124) \u2260 0)"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+277,
+"have h1 := Int.emod_lt_of_pos d (by decide : (0:\u2124) < 8)"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+279,
+"interval_cases r <;> revert h <;> decide"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+286,
+"have hn : 243*s^8 \u2260 0 := mul_ne_zero (by decide) (pow_ne_zero _ hs)"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+296,
+"have h2 : t^2%2 = 1 := by rw [powMod,ht]; decide"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+299,
+"have h4 : t^4%2 = 1 := by rw [powMod,ht]; decide"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/Descent334.lean",
+300,
+"obtain \u27e8s',hs'\u27e9 := two.dvd_of_dvd_pow ((two.dvd_or_dvd ho).resolve_left (by decide))"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/TwoCube.lean",
+40,
+"refine \u27e80,\u03c9 * (x : Eisenstein) + \u03c9^2 * (y : Eisenstein),by decide, by simp [hd], by simp, ?_\u27e9"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/TwoCube.lean",
+139,
+"have hp : 0 < (3:\u2124)^e := pow_pos (by decide) _"
+],
+[
+"OAI/NumberTheory/Beal/Eisenstein/TwoCube.lean",
+148,
+"\u2190 p3.dvd_pow_iff_dvd (by decide : 3 \u2260 0), h, dvd_add_left (dvd_mul_right ..)]"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Cover.lean",
+67,
+"rw [\u2190 T.joint_unram ((discr_norm v).trans hu) (Nat.zero_le _) le_rfl (by decide)]"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Envelope.lean",
+44,
+"obtain \u27e8z, x, hz, hn, hd\u27e9 := P.bezout m c.a c.a_ne 2 (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Envelope.lean",
+79,
+"(fun _ _ _ _ he => congrArg Prod.snd he) (by decide) le_rfl (fun _ _ => c.a_ne _) hg]"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Frobenius.lean",
+118,
+"refine eq_of_cap_le (T.jet_twist hu hs c.J 1 (by decide) ?_) ?_"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/FullRank.lean",
+189,
+"have hb : 0 < b.n := Nat.lt_of_lt_of_le (by decide) b.big"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/FullRank.lean",
+204,
+"have hb : 1 \u2264 b.n := le_trans (by decide) b.big"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/FullRank.lean",
+235,
+"have hi : 2*1 \u2264 b.n := le_trans (by decide) b.big"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Jet.lean",
+138,
+"rw [T.jet_eq_ker I hs (by decide), pow_one]"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Jet.lean",
+165,
+"simpa using T.kill_jet I hs (by decide : 0 \u2264 2) g"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Jet.lean",
+185,
+"rw [T.star_congr I hs (by decide) hd, T.jet_teich I _ _ (P.isTeich_teich ..) hn, hw]"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Leaf.lean",
+28,
+"\u00b7 rw [Probe.cap_zero, M.len_raw, T.cap_mark a I le_rfl (by decide)]"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/OverlapMeet.lean",
+177,
+"rw [defect_inf, cap_marker, T.cap_mark active I (by decide) le_rfl, remainder,"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Savings.lean",
+80,
+"simpa using T.kill_block I hm (by decide : 1 \u2264 2) g"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Savings.lean",
+84,
+"have hj : 1 \u2264 2 := by decide"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Savings.lean",
+196,
+"\u00b7 have hj : 1 \u2264 2 := by decide"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Sweep.lean",
+156,
+"(by decide : 1 \u2264 2) le_rfl (fun i => emb v i.\u03c3) (fun i => C.rect i.band H)]"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Taper.lean",
+90,
+"all_goals first | exact Nat.zero_le _ | decide"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Taper.lean",
+96,
+"pow_dvd_pow _ (le_trans (by decide) b.big)"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Taper.lean",
+192,
+"T.additive_slots ((discr_norm v).trans S.good) (Nat.zero_le _) (by decide : 1 \u2264 2)"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Box.lean",
+31,
+"let pair := fun s t : \u2124 => decide ((78^2)^42 * (s*t) \u2264 (108 * 100^2)^42)"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Box.lean",
+35,
+"decide (b.g = b.d \u2227 0 < b.d) && pair y z && pair z x && pair x y"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Box.lean",
+38,
+"private theorem all_ok : boxes.all ok = true := by decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Box.lean",
+119,
+"have h := le_of_pow_le_pow_left\u2080 (by decide) (by positivity) power"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Certificate.lean",
+57,
+"decide (2 \u2264 p \u2227 p < (k+1)^2 \u2227 p.Coprime k.factorial)"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Certificate.lean",
+61,
+"prime p && decide (5 \u2264 p \u2227 p \u2260 7) &&"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Certificate.lean",
+92,
+"prime p && decide (n \u2260 0 \u2227 (p:\u2124) \u2223 n \u2227 \u00ac (p:\u2124) \u2223 d) &&"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Conclude.lean",
+235,
+"(R.of_blocked hr (by decide) b\u2082) (R.of_blocked hr (by decide) b\u2083) vol"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryCanonical.lean",
+43,
+"have h' := one_lt_pow\u2080 h (by decide : 2 \u2260 0)"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryCanonical.lean",
+125,
+"refine \u27e8\u27e8108, by decide, by simpa only [Int.cast_ofNat] using hl\u27e9, ?_\u27e9"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryCanonical.lean",
+133,
+"apply isZ \u27e8108^n, pow_ne_zero _ (by decide), by simpa only [Int.cast_pow, Int.cast_ofNat]\u27e9"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryLift.lean",
+27,
+"\u00b7 exact \u27e8_, Real.rpow_inv_natCast_pow hx (by decide)\u27e9"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryLift.lean",
+29,
+"rw [Odd.neg_pow (by decide), Real.rpow_inv_natCast_pow (neg_nonneg.mpr hx) (by decide), neg_neg]"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryLift.lean",
+32,
+"have h\u2083 : (-1.06:\u211d)^3 \u2264 b^3 := (Odd.strictMono_pow (by decide)).monotone hb"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryLift.lean",
+58,
+"(pow_pos hh _)) (Odd.pow_neg (by decide) hZ), e\u27e9"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryLift.lean",
+91,
+"have hv : 0 < h v / Z := Odd.pow_pos_iff (n := 7) (by decide) |>.mp <|"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryLift.lean",
+113,
+"\u27e8_, Real.rpow_inv_natCast_pow (inv_pos.mpr hpos).le (by decide)\u27e9"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryLift.lean",
+119,
+"apply (Odd.strictMono_pow (n := 3) (by decide)).injective"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryLift.lean",
+121,
+"rw [mul_pow, ht, \u2190 pow_mul, show (14:\u2115)*3 = 6*7 by decide, pow_mul, \u2190 mul_assoc,"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryLift.lean",
+145,
+"apply le_of_pow_le_pow_left\u2080 (n := 2) (by decide) (by positivity)"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryLift.lean",
+148,
+"apply le_of_pow_le_pow_left\u2080 (n := 3) (by decide) (by positivity)"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryLift.lean",
+150,
+"apply le_of_pow_le_pow_left\u2080 (n := 7) (by decide) (by positivity)"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryLift.lean",
+158,
+"apply le_of_pow_le_pow_left\u2080 (n := 7) (by decide) (by positivity)"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryLift.lean",
+160,
+"apply le_of_pow_le_pow_left\u2080 (n := 3) (by decide) (by positivity)"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryLocalBound.lean",
+33,
+"Real.rpow_inv_natCast_pow (by norm_num) (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryLocalBound.lean",
+106,
+"have h := pow_lt_one\u2080 zero_le hn (by decide : 3 \u2260 0)"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometrySaturation.lean",
+97,
+"\u27e8_, mul_ne_zero (by decide) hn, covers_basic hL hX hv\u27e9"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometrySaturation.lean",
+122,
+"iterate 2 apply peel hL hX (by decide) b2"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometrySaturation.lean",
+123,
+"iterate 3 apply peel hL hX (by decide) b3"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryVal.lean",
+44,
+"exact mul_le_mul_of_nonneg_right (pow_le_of_le_one zero_le hs (by decide)) zero_le"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryVal.lean",
+94,
+"have h3 : 1 < \u03bd r ^ 3 := one_lt_pow\u2080 hn (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryVal.lean",
+97,
+"exact (mul_le_of_le_one_left' ha).trans_lt (pow_lt_pow_right\u2080 hn (by decide))"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryVal.lean",
+101,
+"(by simpa only [pow_one] using pow_lt_pow_right\u2080 hn (by decide : 1 < 3))"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryVal.lean",
+110,
+"have h := one_lt_pow\u2080 hn (by decide : 3 \u2260 0)"
+],
+[
+"OAI/NumberTheory/Beal/Klein/InitialGlobal.lean",
+130,
+"rcases e with rfl|rfl|rfl|rfl|rfl|rfl <;> decide"
+],
+[
+"OAI/NumberTheory/Beal/Klein/InitialLocal.lean",
+182,
+"have z : (3:ZMod 3) = 0 := by decide"
+],
+[
+"OAI/NumberTheory/Beal/Klein/InitialLocal.lean",
+244,
+"have int := h9.integral (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Klein/InitialLocal.lean",
+271,
+"exact h.of_isCoprime_of_dvd_left (pow_dvd_pow _ (by decide))"
+],
+[
+"OAI/NumberTheory/Beal/Klein/InitialLocal.lean",
+339,
+"refine \u27e8by decide, by decide, by decide, by decide, ?_\u27e9"
+],
+[
+"OAI/NumberTheory/Beal/Klein/InitialRun.lean",
+21,
+"decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Klein/PhysicalBounds.lean",
+207,
+"| none => decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Klein/PhysicalBounds.lean",
+208,
+"| some d => cases d <;> decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Klein/PhysicalCovariance.lean",
+373,
+"refine \u27e8\u27e83, by decide, A.kCol u, ?_\u27e9, \u27e83, by decide, A.wCol u, ?_\u27e9,"
+],
+[
+"OAI/NumberTheory/Beal/Klein/PhysicalCovariance.lean",
+374,
+"\u27e89, by decide, A.lCol u, ?_\u27e9\u27e9 <;> unfold Vec.cast"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveBoxesProof.lean",
+13,
+"private theorem wpos : 0 < width := by decide"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveBoxesProof.lean",
+71,
+"have hf := ifPower_ok h'' (by decide) hu"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveSyzygy.lean",
+87,
+"(fun b => decide (a = b))"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveSyzygy.lean",
+91,
+"lookup a candidates || decide (a \u2208 exceptions)"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveSyzygyProof.lean",
+36,
+"\u00b7 exact local_bit (by decide) (by decide) hi ha.1"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveSyzygyProof.lean",
+37,
+"\u00b7 exact local_bit (by decide) (by decide) hi ha.2.1"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveSyzygyProof.lean",
+38,
+"\u00b7 exact local_bit (by decide) (by decide) hi ha.2.2"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveSyzygyProof.lean",
+76,
+"change decide (a = b) = true at hl"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveSyzygyProof.lean",
+117,
+"exact known_ok (ifPower_ok hp (by decide) he)"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveVerifyBoxes.lean",
+17,
+"| decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveVerifySyzygy.lean",
+17,
+"| decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Verify.lean",
+330,
+"decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Axis.lean",
+31,
+"add_le_add ((show Odd 3 by decide).pow_le_pow.mpr h.upper)"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Axis.lean",
+51,
+"apply (pow_le_pow_right\u2080 (by decide : (1:\u2124) \u2264 68) h.five).trans"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Axis.lean",
+64,
+"have hd2 := pow_le_pow_left\u2080 (by decide : (0:\u2124) \u2264 480000000) (show _ \u2264 |D| by omega) 2"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Bounds.lean",
+60,
+"exact (show Odd 3 by decide).pow_le_pow.mpr"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Bounds.lean",
+90,
+"(add_le_add_left ((show Odd 3 by decide).pow_le_pow.mpr hx) _) hf.score_nonneg"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Congruence.lean",
+95,
+"exact pow_ne_zero _ (ne_of_gt (lt_of_lt_of_le (by decide) h.two))"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Congruence.lean",
+133,
+"fun h\u2081 h\u2082 => (by decide : \u00ac(3:\u2124) \u2223 1) (h.prim.isUnit_of_dvd' h\u2081 h\u2082).dvd"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Congruence.lean",
+163,
+"\u00b7 rw [show (-1:\u2124) ^ 3 = -1 by decide] at hd"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Congruence.lean",
+174,
+"exact (by decide : \u00ac(3:\u2124) \u2223 1) (h.cop.isUnit_of_dvd' h3 hz).dvd"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Key.lean",
+88,
+"_ < (37170:\u2124) ^ 11 := by decide"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Key.lean",
+89,
+"_ \u2264 |f.disc| ^ 11 := pow_le_pow_left\u2080 (by decide) hn _"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Key.lean",
+93,
+"have := pow_le_pow_left\u2080 (by decide) hn 4"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Key.lean",
+98,
+"have hsq := pow_le_pow_left\u2080 (by decide) hn 2"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Key.lean",
+106,
+"have := pow_le_pow_left\u2080 (by decide) hn 2"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Key.lean",
+148,
+"exact \u27e8by omega, by omega, by decide, monoD ..\u27e9"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Reduction.lean",
+68,
+"rw [hx, zero_pow (by decide), mul_zero, add_zero] at hs"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Reduction.lean",
+71,
+"apply (show Odd 3 by decide).pow_pos_iff.mp"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Reduction.lean",
+141,
+"\u00b7 exact \u27e81, by decide, by simpa\u27e9"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Reduction.lean",
+142,
+"\u00b7 exact \u27e8-1, by decide, by simpa\u27e9"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Reduction.lean",
+161,
+"\u00b7 apply (show Odd 3 by decide).pow_nonneg_iff.mp"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Reduction.lean",
+194,
+"obtain \u27e8k, hk\u27e9 := rem (f.trans p q).c (mul_pos (by decide : (0:\u2124) < 2) hb)"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Signature34.lean",
+40,
+"\u00b7 have := rat.c3_lt h.cab fj fc (fa.mono (by decide)) big"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Signature34.lean",
+61,
+"\u00b7 have := d12.sharp h.acb fc (fj.mono (by decide)) fa tiny"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Signature34.lean",
+80,
+"have three : Odd 3 := by decide"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Signature34.lean",
+98,
+"have ha := root_pos h.a_pos (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Signature34.lean",
+99,
+"have hb := root_pos h.b_pos (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Signature34.lean",
+104,
+"have da : a \u2223 a ^ 3 := dvd_pow_self _ (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Signature34.lean",
+114,
+"decide"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Signature34.lean",
+117,
+"exact h.ab.symm.of_dvd (dvd_pow_self _ (by decide)) da"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Signature34.lean",
+126,
+"have : k \u2260 9 := by rintro rfl; revert prime; decide"
+],
+[
+"OAI/NumberTheory/Beal/NeutralSubstitution/Minkowski.lean",
+33,
+"hg.discrete.minimum_mono zero_le_one (by rw [hn]; decide)"
+],
+[
+"OAI/NumberTheory/Beal/NeutralSubstitution/Minkowski.lean",
+34,
+"obtain \u27e8x, -, hx, hx'\u27e9 := hg.discrete.exists_eq (i := 0) (by rw [hn]; decide)"
+],
+[
+"OAI/NumberTheory/Beal/Pair.lean",
+82,
+"exact (not_le_of_gt bound) ((Nat.pow_le_pow_right (by decide : 0 < 2) h).trans"
+],
+[
+"OAI/NumberTheory/Beal/Pair.lean",
+97,
+"have px := (pos h.a_pos (by decide)).ne'"
+],
+[
+"OAI/NumberTheory/Beal/Pair.lean",
+98,
+"have py := (pos h.b_pos (by decide)).ne'"
+],
+[
+"OAI/NumberTheory/Beal/Pair.lean",
+99,
+"have pz := (pos h.c_pos (by decide)).ne'"
+],
+[
+"OAI/NumberTheory/Beal/Pair.lean",
+120,
+"have m : ReducedExponent 73 := \u27e8by decide, .inl (by decide)\u27e9"
+],
+[
+"OAI/NumberTheory/Beal/Pair.lean",
+131,
+"have px := pos h.a_pos (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Pair.lean",
+132,
+"have py := pos h.b_pos (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Pair.lean",
+133,
+"have pz := pos h.c_pos (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Pair.lean",
+136,
+"have : y < 316000000000 := lt_of_pow_lt_pow_left' 5 (by5.trans_le (by decide))"
+],
+[
+"OAI/NumberTheory/Beal/Pair.lean",
+137,
+"have : z < 2^33 := lt_of_pow_lt_pow_left' 5 (bz5.trans_le (by decide))"
+],
+[
+"OAI/NumberTheory/Beal/Pair.lean",
+144,
+"rw [Nat.coprime_pow_left_iff (by decide), Nat.coprime_pow_right_iff (by decide)] at c"
+],
+[
+"OAI/NumberTheory/Beal/Pair.lean",
+166,
+"private theorem red103 : ReducedExponent 103 := \u27e8by decide, .inl (by decide)\u27e9"
+],
+[
+"OAI/NumberTheory/Beal/Pair.lean",
+171,
+"have fx := Full.pow (pos h.a_pos (by decide)) 3"
+],
+[
+"OAI/NumberTheory/Beal/Pair.lean",
+172,
+"have fy := Full.pow (pos h.b_pos (by decide)) 5"
+],
+[
+"OAI/NumberTheory/Beal/Pair.lean",
+184,
+"have f : ReducedExponent 5 := \u27e8by decide, .inl (by decide)\u27e9"
+],
+[
+"OAI/NumberTheory/Beal/Pair.lean",
+186,
+"\u00b7 exact liftPoint (rectFiveLarge kmem) (by decide) f (by omega) h (by omega) b.1 b.2"
+],
+[
+"OAI/NumberTheory/Beal/Pair.lean",
+187,
+"\u00b7 exact liftPoint (rectFiveSmall kmem) (by decide) f (by omega) h (by omega) b.1 b.2"
+],
+[
+"OAI/NumberTheory/Beal/Pair.lean",
+193,
+"have fx := Full.pow (pos h.a_pos (by decide)) 3"
+],
+[
+"OAI/NumberTheory/Beal/Pair.lean",
+200,
+"\u00b7 have := bound375 rb d6 h fx fy (fz.mono (by decide)) ord"
+],
+[
+"OAI/NumberTheory/Beal/Pair.lean",
+202,
+"\u00b7 have := bound375 rb d6 h.acb fx fz (fy.mono (by decide)) ord"
+],
+[
+"OAI/NumberTheory/Beal/Pair.lean",
+206,
+"refine liftPoint (rectSeven ?_ ?_) (by decide) (capReduced hj red103)"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Divisibility.lean",
+67,
+"x=0 \u2227 y=0 := by decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Divisibility.lean",
+96,
+"private theorem ck2 : Checked 2 := by unfold Checked; decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Divisibility.lean",
+97,
+"private theorem ck9 : Checked 9 := by unfold Checked; decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Divisibility.lean",
+99,
+"private theorem ck19 : Checked 19 := by unfold Checked; decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Divisibility.lean",
+103,
+"\u27e8apply_checked h 2 (by decide) (by decide) ck2,"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Divisibility.lean",
+104,
+"apply_checked h 9 (by decide) (by decide) ck9,"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Divisibility.lean",
+105,
+"apply_checked h 19 (by decide) (by decide) ck19\u27e9"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Fifth.lean",
+28,
+"exact Nat.le_mul_of_pos_left _ (pow_pos (by decide) _)"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Fifth.lean",
+36,
+"exact (lt_irrefl _) ((hxy.trans (Nat.mul_le_mul xle yle)).trans_lt (by decide))"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Fifth.lean",
+39,
+"IsCoprime.mul_dvd (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Fifth.lean",
+40,
+"(IsCoprime.mul_dvd (by decide) (IsCoprime.mul_dvd (by decide) h2 h3) h19)"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Fifth.lean",
+44,
+"\u00b7 exact big (le_trans (by decide) (div_le hb (split10 h)))"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthDescent.lean",
+43,
+"have p : Prime (5 : \u2124) := by decide"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthDescent.lean",
+100,
+"exact (dvd_pow_self _ (by decide : 2 \u2260 0)).trans this"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthDescent.lean",
+114,
+"(isCoprime_mul_unit_left_right (.of_pow_eq_one hr5 (by decide)) _ _).mpr h.intCast"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthDescent.lean",
+142,
+"exact (cyclotomic_eq_minpoly h\u03b6 (by decide)).symm"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthDescent.lean",
+161,
+"nrRealPlaces_eq_zero K (n := 5) (by decide),"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthDescent.lean",
+164,
+"rw [torsionOrder_eq (n := 5), ite_eq_right (by decide)]"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthDescent.lean",
+175,
+"rw [\u2190 pow_mul, show 7*3 = 10*2 + 1 by decide, pow_add, pow_mul, ht, one_pow,"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthDescent.lean",
+218,
+"obtain \u27e8f, hf\u27e9 := maps (2 : ZMod 31) (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthDescent.lean",
+220,
+"have : \u2200 i : ZMod 31, i^3 \u2260 1+2 := by decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthSplit.lean",
+40,
+"decide (q.Prime) && (3 * ((q-1)/3) == q-1) &&"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthSplit.lean",
+107,
+"check d u q r && decide (q.Coprime (l.map Prod.fst).prod) && bundle d u l"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthSplit.lean",
+126,
+"private theorem wheel_pass : bundle 0 0 wheel = true := by decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthSplit.lean",
+135,
+"check_ok (q := 61) (root := 9) h (by decide +kernel)"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthSplit.lean",
+139,
+"bundle_ok h [(31,2), (271,10)] (by decide +kernel)"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthSplit.lean",
+142,
+"have : (31 : \u2124) \u2223 1 := check_ok (q := 31) (root := 2) h (by decide +kernel)"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthSplit.lean",
+143,
+"(by decide : \u00ac(31 : \u2124) \u2223 1) this"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthSplit.lean",
+146,
+"have : (31 : \u2124) \u2223 1 := check_ok (q := 31) (root := 2) h (by decide +kernel)"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthSplit.lean",
+147,
+"(by decide : \u00ac(31 : \u2124) \u2223 1) this"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Height.lean",
+89,
+"linarith only [rb.c6 h fx fy (fz.mono (by decide)), ge, ln, arch, cx, h.logb_le]"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Height.lean",
+109,
+"linarith only [rb.c6 h.acb fx fz (fy.mono (by decide)), ln, arch, cx, cy, d]"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Height.lean",
+129,
+"have lim := d12.sharp h.acb fx (fz.mono (by decide)) (fy.mono (by decide))"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Rectangles.lean",
+123,
+"lt_of_pow_lt_pow_left' 5 (lt_of_lt_of_le hylt (by decide))"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Verify.lean",
+24,
+"| change _ = true; decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Pair/WheelProof.lean",
+74,
+"have : 0 < M/p * p := by rw [hm]; decide"
+],
+[
+"OAI/NumberTheory/Beal/Pair/WheelProof.lean",
+90,
+"obtain \u27e8d\u2081,hd\u2081,b\u2081,a\u2081,e\u2081\u27e9 := get_digit pt 13 1 (by decide) (by decide) (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Pair/WheelProof.lean",
+91,
+"obtain \u27e8d\u2082,hd\u2082,b\u2082,a\u2082,e\u2082\u27e9 := get_digit pt 9 1 (by decide) (by decide) (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Pair/WheelProof.lean",
+92,
+"obtain \u27e8d\u2083,hd\u2083,b\u2083,a\u2083,e\u2083\u27e9 := get_digit pt 7 2 (by decide) (by decide) (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Pair/WheelProof.lean",
+93,
+"obtain \u27e8d\u2084,hd\u2084,b\u2084,a\u2084,e\u2084\u27e9 := get_digit pt 19 (-9) (by decide) (by decide) (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Pair/WheelProof.lean",
+104,
+"decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Pair/WheelProof.lean",
+216,
+"apply hbit q hq 0 (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Common.lean",
+29,
+"interval_cases a % 3 <;> decide"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Common.lean",
+37,
+"interval_cases a % 8 <;> decide"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Common.lean",
+44,
+"interval_cases a % 8 <;> decide"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Common.lean",
+50,
+"interval_cases a % 3 <;> decide"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Common.lean",
+57,
+"interval_cases a % 4 <;> decide"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Descent.lean",
+42,
+"obtain \u27e8p, hp, hp'\u27e9 := extract_pow (by decide) ha hc h"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Descent.lean",
+44,
+"obtain \u27e8q, hq, hq'\u27e9 := extract_pow (by decide) hb hc.symm h"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Descent.lean",
+58,
+"apply mul_left_cancel\u2080 (show (4 : \u2124) \u2260 0 by decide)"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Descent.lean",
+81,
+"extract_scaled ha hb hc (by decide) (by decide) hd3 hb4 h"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Descent.lean",
+107,
+"extract_scaled ha hb hc' (by decide) (by decide) (one_dvd a) hd12 hprod"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Descent.lean",
+113,
+"rw [IsCoprime.pow_left_iff (by decide)] at this"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Descent.lean",
+123,
+"extract_scaled ha hb hc' (by decide) (by decide) (one_dvd a) hd hprod"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Descent.lean",
+125,
+"rw [IsCoprime.pow_left_iff (by decide), IsCoprime.mul_right_iff,"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Descent.lean",
+126,
+"IsCoprime.pow_right_iff (by decide)] at hc'"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Descent.lean",
+129,
+"simpa using pow_le_pow_right\u2080 (show 1 \u2264 r by omega) (show 1 \u2264 4 by decide)"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Gaussian.lean",
+19,
+"simpa [norm_def, sq] using (norm_eq_one_iff' (by decide : (-1 : \u2124) \u2264 0) _).mpr hu"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Gaussian.lean",
+22,
+"decide"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Gaussian.lean",
+25,
+"decide"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Gaussian.lean",
+30,
+"interval_cases a <;> interval_cases b <;> decide"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Minus.lean",
+25,
+"hc'.of_mul_right_right (by decide) h"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Minus.lean",
+26,
+"obtain \u27e8\u27e8a, rfl\u27e9, b, rfl\u27e9 := Int.eq_pow_of_mul_eq_pow_odd hc (by decide) hm"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Minus.lean",
+27,
+"rw [IsCoprime.pow_iff (by decide) (by decide)] at hc"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Minus.lean",
+45,
+"exact mul_ne_zero (by decide) (mul_ne_zero hx hy) this"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Minus.lean",
+75,
+"apply mul_left_cancel\u2080 (by decide : (8 : \u2124) \u2260 0)"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Minus.lean",
+82,
+"simp only [ne_eq, mul_eq_zero, not_or, pow_eq_zero_iff (by decide : 3 \u2260 0)] at hn"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Plus.lean",
+34,
+"obtain \u27e8u, hu, hu'\u27e9 := extract_pow (by decide) hp.1 hc he"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Plus.lean",
+67,
+"apply mul_left_cancel\u2080 (by decide : (9 : \u2124) \u2260 0)"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Plus.lean",
+78,
+"rw [IsCoprime.pow_left_iff (by decide)] at ha"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Plus.lean",
+79,
+"rw [IsCoprime.pow_iff (by decide) (by decide)] at hc"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Plus.lean",
+94,
+"obtain \u27e8a, b, hab, -, hc'\u27e9 := gaussian (by decide) hc.pow hpar h"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Progression.lean",
+57,
+"\u00b7 rw [(by decide : Odd 3).neg_pow, \u2190 hu, mul_neg_one, neg_neg]"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Progression.lean",
+77,
+"apply mul_left_cancel\u2080 (show (2 : \u2124) \u2260 0 by decide)"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Progression.lean",
+81,
+"hc\u03b1.of_mul_right_right (by decide) hp"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Progression.lean",
+88,
+"rw [hb', star_pow, IsCoprime.pow_iff (by decide) (by decide)] at hoc"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Progression.lean",
+100,
+"apply mul_left_cancel\u2080 (show (2 : \u2124) \u2260 0 by decide)"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Progression.lean",
+122,
+"(hplus.mul_right hminus) (by decide) (ht.symm.trans hs)"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Progression.lean",
+123,
+"obtain \u27e8\u27e8x, hx\u27e9, y, hy\u27e9 := Int.eq_pow_of_mul_eq_pow_odd hboth (by decide) hn"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Progression.lean",
+131,
+"rw [hx, hy, IsCoprime.pow_iff (by decide) (by decide)] at hboth"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Progression.lean",
+136,
+"(Int.natAbs_dvd_natAbs.mpr ((dvd_pow_self a (by decide : 3 \u2260 0)).trans ha))"
+],
+[
+"OAI/NumberTheory/Beal/Rate/Ladder.lean",
+14,
+"theorem cap_pos : 0 < cap := by decide"
+],
+[
+"OAI/NumberTheory/Beal/Rate/Ladder.lean",
+60,
+"rw [f_core s (by decide) (by decide), Int.cast_zero, zero_mul]"
+],
+[
+"OAI/NumberTheory/Beal/Rate/Ladder.lean",
+63,
+"rw [f_core s (by decide) (by decide), Int.cast_one, one_mul]"
+],
+[
+"OAI/NumberTheory/Beal/Rate/Ladder.lean",
+80,
+"rw [f_core s ((by decide : -cap \u2264 0).trans hi) h]"
+],
+[
+"OAI/NumberTheory/Beal/Rate/Ladder.lean",
+87,
+"rw [f_core s ((by decide : -cap \u2264 0).trans hi.le) h]"
+],
+[
+"OAI/NumberTheory/Beal/Rate/Ladder.lean",
+106,
+"\u00b7 rw [add_comm, f_add_cap s zero_lt_one, f_one, f_core s (by decide) le_rfl]"
+],
+[
+"OAI/NumberTheory/Beal/Rate/Ladder.lean",
+314,
+"rw [f_core s (by decide) le_rfl]"
+],
+[
+"OAI/NumberTheory/Beal/Rate/Pair.lean",
+333,
+"def homeOK (k : \u2124) : Bool := decide ((k * res).natAbs \u2264 cap.toNat)"
+],
+[
+"OAI/NumberTheory/Beal/Rate/Upper.lean",
+42,
+"| pos i, pos j => decide (i \u2264 j)"
+],
+[
+"OAI/NumberTheory/Beal/Rate/Upper.lean",
+47,
+"| neg i, neg j => decide (j \u2264 i)"
+],
+[
+"OAI/NumberTheory/Beal/Signatures.lean",
+10,
+"\u00b7 exact \u27e84, \u27e8by decide, Or.inr rfl\u27e9, h\u27e9"
+],
+[
+"OAI/NumberTheory/Beal/Signatures.lean",
+80,
+"\u00b7 exact ((by decide : \u00ac Nat.Prime 6) (hk.2.resolve_right (by decide))).elim"
+],
+[
+"OAI/NumberTheory/Beal/SmallSignatures.lean",
+20,
+"have ha := nz h.a_pos (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/SmallSignatures.lean",
+21,
+"have hb := nz h.b_pos (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/SmallSignatures.lean",
+22,
+"have hc := nz h.c_pos (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/SmallSignatures.lean",
+39,
+"have ha := (ipos h.a_pos (by decide)).ne'"
+],
+[
+"OAI/NumberTheory/Beal/SmallSignatures.lean",
+40,
+"have hb := (ipos h.b_pos (by decide)).ne'"
+],
+[
+"OAI/NumberTheory/Beal/SmallSignatures.lean",
+41,
+"have hc := ipos h.c_pos (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/SmallSignatures.lean",
+42,
+"have hab := cop h.ab (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/SmallSignatures.lean",
+52,
+"have ha := (ipos h.a_pos (by decide)).ne'"
+],
+[
+"OAI/NumberTheory/Beal/SmallSignatures.lean",
+53,
+"have hb := (ipos h.b_pos (by decide)).ne'"
+],
+[
+"OAI/NumberTheory/Beal/SmallSignatures.lean",
+54,
+"have hc := (ipos h.c_pos (by decide)).ne'"
+],
+[
+"OAI/NumberTheory/Beal/SmallSignatures.lean",
+55,
+"have hbc := cop h.bc (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/SpectralBound/GlobalEstimate.lean",
+61,
+"filter_upwards [(Rate.tendsto_atTop (k := 48000) (by decide)).eventually h,"
+],
+[
+"OAI/NumberTheory/Beal/SpectralBound/GlobalEstimate.lean",
+106,
+"((Rate.tendsto_zero (k := -500) (by decide)).const_mul z.penalty)"
+],
+[
+"OAI/NumberTheory/Beal/TwoCubes/Data.lean",
+93,
+"ne := mul_ne_zero (pow_ne_zero _ (by decide)) S.ne"
+],
+[
+"OAI/NumberTheory/Beal/TwoCubes/Data.lean",
+158,
+"interval_cases a <;> interval_cases b <;> revert h coord three ne <;> decide"
+],
+[
+"OAI/NumberTheory/Beal/TwoCubes/Factor.lean",
+97,
+"rcases S.case_e with e|e <;> rw [e] <;> decide"
+],
+[
+"OAI/NumberTheory/Beal/TwoCubes/Factor.lean",
+103,
+"exact_mod_cast show \u00ac S.n \u2223 3 from fun h => by have := Nat.le_of_dvd (by decide) h; omega"
+],
+[
+"OAI/NumberTheory/Beal/TwoCubes/Finite.lean",
+93,
+"exact Nat.sub_lt (by positivity) (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/TwoCubes/Finite.lean",
+145,
+"have a := le_of_pow_le_pow_left\u2080 (by decide) (Int.natCast_nonneg L) (a2.trans norm)"
+],
+[
+"OAI/NumberTheory/Beal/TwoCubes/Finite.lean",
+146,
+"have b := le_of_pow_le_pow_left\u2080 (by decide) (Int.natCast_nonneg L) (b2.trans norm)"
+],
+[
+"OAI/NumberTheory/Beal/TwoCubes/Finite.lean",
+184,
+"(pow_le_pow_right\u2080 (by decide) ge).trans"
+],
+[
+"OAI/NumberTheory/Beal/TwoCubes/Finite.lean",
+185,
+"((pow_le_pow_left\u2080 (by decide) S.big _).trans small)"
+],
+[
+"OAI/NumberTheory/Beal/TwoCubes/Finite.lean",
+186,
+"exact (by decide : \u00ac (7:\u2124)^64 \u2264 2^177) this"
+],
+[
+"OAI/NumberTheory/Beal/TwoCubes/Height.lean",
+56,
+"exact_mod_cast (mul_ne_zero (pow_ne_zero _ (by decide : (-1:\u2124) \u2260 0))"
+],
+[
+"OAI/NumberTheory/Beal/TwoCubes/Height.lean",
+190,
+"rw [show sqrtm3 = \u03c9 + (\u03c9 + 1) from by decide]"
+],
+[
+"OAI/NumberTheory/Beal/TwoCubes/Main.lean",
+28,
+"have odd3 : Odd 3 := by decide"
+],
+[
+"OAI/NumberTheory/Beal/TwoCubes/Sieve.lean",
+92,
+"!(decide (5 \u2264 n \u2227 n.Prime)) || check n (params n).1 (params n).2"
+],
+[
+"OAI/NumberTheory/Beal/TwoCubes/Sieve.lean",
+95,
+"theorem verified : checks = true := by decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Width/Low.lean",
+81,
+"(WithZero.exp_lt_exp.mpr (by decide))"
+],
+[
+"OAI/NumberTheory/Beal/Width/Reduction.lean",
+25,
+"exact g.r_strictMono.monotone (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Width/Reduction.lean",
+29,
+"exact g.r_strictMono.monotone (by decide))"
+],
+[
+"OAI/NumberTheory/Beal/Width/Reduction.lean",
+50,
+"exact g.r_strictMono.monotone (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Width/Reduction.lean",
+95,
+"exact g.r_strictMono.monotone (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Width/Reduction.lean",
+104,
+"exact g.r_strictMono.monotone (by decide))"
+],
+[
+"OAI/NumberTheory/Beal/Width/Reduction.lean",
+121,
+"add_le_add (g.r_strictMono.monotone (by decide))"
+],
+[
+"OAI/NumberTheory/Beal/Width/Reduction.lean",
+129,
+"exact g.r_strictMono.monotone (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Width/Reduction.lean",
+181,
+"(by rw [hd]; exact (q_hi P hs).trans (g.r_strictMono.monotone (by decide))) _)"
+],
+[
+"OAI/NumberTheory/Beal/Width/Reduction.lean",
+202,
+"(solo_bound hp P hs ha t ht (hh.trans (g.r_strictMono.monotone (by decide))) n)"
+],
+[
+"OAI/NumberTheory/Beal/Width/Reduction.lean",
+210,
+"(g.r_strictMono.monotone (by decide)))) h\u03c9).trans (total P hs ha r.nonneg le_rfl)"
+],
+[
+"OAI/NumberTheory/Beal/Width/Reduction.lean",
+220,
+"((g.r_strictMono.monotone (by decide)).trans hs)"
+],
+[
+"OAI/NumberTheory/Beal/Width/Setup.lean",
+224,
+"((le_self_pow\u2080 hR (by decide)).trans hc) (exp_pos _).le)"
+],
+[
+"OAI/NumberTheory/Beal/Width/Setup.lean",
+243,
+"rw [\u2190 g.r_add]; exact g.r_strictMono.monotone (by decide)))"
+],
+[
+"OAI/NumberTheory/Beal/Width/Setup.lean",
+259,
+"rw [\u2190 g.n_add]; exact g.n_strictMono.monotone (by decide))"
+],
+[
+"OAI/NumberTheory/Beal/Width/Setup.lean",
+260,
+"have hr : g.r 1 \u2264 g.r 100000000 := g.r_strictMono.monotone (by decide)"
+],
+[
+"OAI/NumberTheory/Beal/Width/Setup.lean",
+273,
+"exact hw.trans (g.r_strictMono.monotone (by decide))"
+],
+[
+"OAI/NumberTheory/Beal/Width/Setup.lean",
+275,
+"exact g.r_strictMono.monotone (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Arith/Gauge/Det.lean",
+399,
+"have : FiniteDimensional K V := .of_finrank_pos (by rw [hr]; decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/Cube/Displacement.lean",
+430,
+"lemma Batch.sq_le (r : Batch) : r.h^2 \u2264 r.h := pow_le_of_le_one r.hpos.le r.h_le (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/Cube/Displacement.lean",
+432,
+"lemma Batch.cube_le (r : Batch) : r.h^3 \u2264 r.h := pow_le_of_le_one r.hpos.le r.h_le (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/Cube/Scaffold.lean",
+242,
+"(pow_le_pow_of_le_one r.hpos.le r.h_le (by decide : 2 \u2264 3))"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Powers.lean",
+334,
+"\u00b7 exact \u27e81, by decide, by rw [hx, pow_one]; exact HasSpanBound.zero\u27e9"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean",
+242,
+"apply Nat.pow_lt_pow_right (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Shared/Batcher.lean",
+210,
+"def pulse (width shift ones i : \u2115) : Bool := decide ((i + shift) % width < ones)"
+],
+[
+"OAI/NumberTheory/Transcendence/Shared/Batcher.lean",
+259,
+"if i < n then decide (a \u2264 i) else decide (i - n < b) := by"
+],
+[
+"OAI/NumberTheory/Transcendence/Shared/Batcher.lean",
+291,
+"fun i \u21a6 if up then decide (2 ^ b - k \u2264 i.val) else decide (i.val < k)"
+],
+[
+"OAI/NumberTheory/Transcendence/Shared/Batcher.lean",
+301,
+"rw [min_bool, width_succ, pulse_and (Nat.pow_pos (by decide))]"
+],
+[
+"OAI/NumberTheory/Transcendence/Shared/Batcher.lean",
+309,
+"rw [max_bool, width_succ, pulse_or (Nat.pow_pos (by decide))]"
+],
+[
+"OAI/NumberTheory/Transcendence/Shared/Batcher.lean",
+353,
+"\u00b7 split <;> decide"
+],
+[
+"OAI/NumberTheory/Transcendence/Shared/Batcher.lean",
+366,
+"Monotone (fun x \u21a6 decide (a \u2264 x)) := by"
+],
+[
+"OAI/NumberTheory/Transcendence/Shared/Batcher.lean",
+374,
+"let cut := fun a : \u03b1 \u21a6 decide (sort b true x i \u2264 a)"
+],
+[
+"OAI/NumberTheory/Transcendence/Shared/Batcher.lean",
+387,
+"let cut := fun a : \u03b1 \u21a6 decide (sort b false x j \u2264 a)"
+],
+[
+"OAI/NumberTheory/Transcendence/Shared/Batcher.lean",
+422,
+"Nat.xor_lt_two_pow hx (Nat.pow_lt_pow_right (by decide) hj)"
+],
+[
+"OAI/NumberTheory/Transcendence/Shared/Batcher.lean",
+436,
+"have hstride : 2 ^ j < 2 ^ h := Nat.pow_lt_pow_right (by decide) hj"
+],
+[
+"OAI/NumberTheory/Transcendence/Shared/Batcher.lean",
+445,
+"simp [Nat.pow_div hj (by decide : 0 < (2 : \u2115)), hm, partner]"
+],
+[
+"OAI/NumberTheory/Transcendence/Shared/Batcher.lean",
+555,
+"def phaseDirection (a i : \u2115) : Bool := decide ((i / 2 ^ a) % 2 = 0)"
+],
+[
+"OAI/NumberTheory/Transcendence/Shared/Batcher.lean",
+558,
+"phaseDirection a (site * 2 ^ a + i) = decide (site % 2 = 0) := by"
+],
+[
+"OAI/NumberTheory/Transcendence/Shared/Batcher.lean",
+570,
+"block a site (runPhases a x) = sort a (decide (site % 2 = 0)) (block a site x) := by"
+],
+[
+"OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Extraction.lean",
+201,
+"rw [Matrix.det_isEmpty, Nat.choose_eq_zero_of_lt (by decide : 0 < 2), pow_zero, mul_one]"
+],
+[
+"OAI/NumberTheory/Transcendence/Shared/ZariskiCurve.lean",
+161,
+"obtain \u27e8x, rfl\u27e9 := IsAlgClosed.exists_pow_nat_eq y (show 0 < 2 by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Shared/ZariskiCurve.lean",
+162,
+"exact \u27e8\u27e8x, IsOfFinOrder.of_pow hy (by decide)\u27e9, rfl\u27e9"
+],
+[
+"OAI/NumberTheory/Transcendence/Shared/ZariskiCurve.lean",
+164,
+"isOfFinOrder_iff_pow_eq_one.mpr \u27e82, by decide, by simp\u27e9"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/BoundCore.lean",
+22,
+"decide (a.c = 0 \u2227 b.c > 0 \u2228"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/BoundCore.lean",
+150,
+"cases up <;> exact Nat.pow_le_pow_right (by decide) h"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/BoundCore.lean",
+162,
+"have pos : 0 < 2^v s a := Nat.pow_pos (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/BoundCore.lean",
+188,
+"(h : decide (2^z \u2264 x) = true) : 2^(v s \u27e80,0,0,z\u27e9) \u2264 x := by"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/BoundCore.lean",
+193,
+"(h : decide (x \u2264 2^z) = true) : x \u2264 2^(v s \u27e80,0,0,z\u27e9) := by"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/BoundCore.lean",
+204,
+"theorem two_lt {a b : \u2115} : a < b \u2192 2^a < (2:\u2115)^b := Nat.pow_lt_pow_right (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSL.lean",
+57,
+"Bit w S k (fun x => decide (P x))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSL.lean",
+158,
+"Nat.testBit_lt_two_pow (x.isLt.trans_le ((Nat.clog_le_iff_le_pow (by decide)).mp hi))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSL.lean",
+177,
+"x.testBit i = decide (x < 0) := by"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSL.lean",
+178,
+"have h := hx.trans_lt (Nat.pow_lt_pow_right (by decide) hi)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSL.lean",
+343,
+"Bit w S k (fun s => decide (P s)) :="
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLArithmetic.lean",
+486,
+"(Nat.mod_eq_of_lt (x.isLt.trans_le (Nat.le_pow_clog (by decide) m)))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLArithmetic.lean",
+500,
+"(fun _ => Nat.le_pow_clog (by decide) m)).congr (fun u => (range_fin u).symm)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLArithmetic.lean",
+510,
+"(fun s => (x s).isLt.le.trans (Nat.le_pow_clog (by decide) m))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLArithmetic.lean",
+511,
+"(fun s => (y s).isLt.le.trans (Nat.le_pow_clog (by decide) m))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLArithmetic.lean",
+517,
+"(fun s => (x s).isLt.le.trans (Nat.le_pow_clog (by decide) m))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLArithmetic.lean",
+518,
+"(fun s => (y s).isLt.le.trans (Nat.le_pow_clog (by decide) m))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLArithmetic.lean",
+525,
+"have h : (2:\u2115)^n < 2^(n+2) := Nat.pow_lt_pow_right (by decide) (by omega)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLArithmetic.lean",
+551,
+"have h : (2:\u2115)^n \u2264 2^(n+2) := Nat.pow_le_pow_right (by decide) (by omega)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLArithmetic.lean",
+632,
+"have hm' := Nat.le_pow_clog (b:=2) (by decide) m"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLGrid.lean",
+134,
+"have left := hu.zero ((i,0),3) (off _ _ (by decide)) (by simp)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLGrid.lean",
+135,
+"have right := hu.zero ((i,Fin.last m),1) (off _ _ (by decide)) (by simp)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLGrid.lean",
+140,
+"(fun j => by simpa using hu.neg ((i,j.castSucc),1) (off _ _ (by decide))) right"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLGrid.lean",
+149,
+"simpa using hu.neg ((i.castSucc,j),2) (off _ _ (by decide))))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLGrid.lean",
+153,
+"hu.zero _ (off _ _ (by decide)) (by simp))]"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLGrid.lean",
+324,
+"\u00b7 exact (name_lt _).trans_le (h.trans (Nat.pow_le_pow_right (by decide) (by omega)))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLGrid.lean",
+326,
+"have := Nat.pow_le_pow_right (by decide : 0 < 2) (show 1 \u2264 w+1 by omega)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLLift.lean",
+276,
+"let allow (r) := decide (\u2203 (x : \u03c3) (i : Fin (count c k)), R x \u2227 request hn x (H x) i = r)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLLogic.lean",
+98,
+"(h.bit.map (fun b => decide (f (b = true)))).test.congr (by simp)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLLogic.lean",
+102,
+"(h.bit.map\u2082 g.bit (fun b c => decide (f (b = true) (c = true)))).test.congr (by simp)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLLogic.lean",
+412,
+"h.gate hw (fun a => decide (P a))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLLogic.lean",
+426,
+"(fun u => decide (u \u2208 Set.range c.val))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLRealize.lean",
+171,
+"(\u00b7.elim (decide (u \u2208 Set.range c.val)) (fun j => v j u))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLRealize.lean",
+294,
+"\u00b7 decide"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLRealize.lean",
+295,
+"split <;> decide"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLRealize.lean",
+302,
+"rcases this with (rfl|rfl|rfl) <;> decide"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLRealize.lean",
+318,
+"exact Nat.pow_le_pow_right (by decide) (by omega)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskPanel.lean",
+201,
+"exact Nat.pow_le_pow_right (by omega) (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskPanel.lean",
+205,
+"def root (t : Option (Fin b)) := decide (t = some 0)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskPanel.lean",
+247,
+"(fun _ => (count_le _).trans (by decide))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarExpand.lean",
+83,
+"Nat.mul_pos (Nat.mul_pos (by decide) p.apos) (Nat.succ_pos _)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarExpand.lean",
+86,
+"Nat.mul_pos (by decide) (Nat.mul_pos"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarExpand.lean",
+87,
+"(Nat.mul_pos (Nat.mul_pos (by decide) p.apos) p.kpos)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarExpand.lean",
+90,
+"theorem rate_pos : 0 < p.rate := Nat.mul_pos (by decide) p.apos"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarExpand.lean",
+96,
+"theorem LH : p.L \u2264 p.H := Nat.le_mul_of_pos_left _ (Nat.mul_pos (by decide) p.bpos)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarExpand.lean",
+135,
+"show Fintype.card Field4 = 4 from by decide]"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarExpand.lean",
+171,
+"(Nat.le_mul_of_pos_left _ (by decide : 0 < 2)))) hd"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarExpand.lean",
+173,
+"(Nat.le_mul_of_pos_left _ (Nat.mul_pos p.lpos (Nat.mul_pos (by decide) hw))).trans hL"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarExpand.lean",
+239,
+"(Nat.le_mul_of_pos_left _ (by decide : 0 < 1000)))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarExpand.lean",
+298,
+"size := d.card.trans_le (Nat.le_mul_of_pos_left _ (by decide))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarExpand.lean",
+302,
+"refine (h.states (d.row v)).trans (Nat.pow_le_pow_right (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarExpand.lean",
+303,
+"(Nat.mul_le_mul ?_ (Nat.le_mul_of_pos_left _ (by decide : 0 < 2))))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarExpand.lean",
+399,
+"\u00b7 refine \u27e81, fun _ => cooled p d, Nat.one_le_pow _ _ (by decide),"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarExpand.lean",
+462,
+"exact Nat.pow_le_pow_right (by decide) (by unfold patchBits; omega)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarExpand.lean",
+485,
+"((h.alt r.1.1 r.1.2).states r.2).trans (Nat.pow_le_pow_right (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarExpand.lean",
+489,
+"exact Nat.pow_le_pow_right (by decide) (by unfold patchBits; ring_nf; omega)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarExpand.lean",
+561,
+"apply pow_le_pow_right\u2080 (by decide : (1:\u2124) \u2264 2)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarExpand.lean",
+575,
+"exact (h.count d).trans (Nat.pow_le_pow_right (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarExpand.lean",
+614,
+"(fun i => (x y i : \u211d)) p.bpos (Nat.mul_pos (by decide) hw) (le_max_left ..)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarExpand.lean",
+638,
+"have hi := hclip.high_bound he hc p.lpos (Nat.mul_pos (by decide) hw)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarReset.lean",
+294,
+"exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul (by omega) (by omega)))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarReset.lean",
+301,
+"rw [h]; exact Nat.pow_le_pow_right (by decide) (by omega))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarReset.lean",
+328,
+"rw [show 16 = 2^4 by decide, \u2190 pow_add]"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarReset.lean",
+329,
+"apply Nat.pow_le_pow_right (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarReset.lean",
+336,
+"rw [show 8 = 2^3 by decide, \u2190 pow_add]"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarReset.lean",
+337,
+"exact Nat.pow_le_pow_right (by decide) (by omega)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarReset.lean",
+523,
+"_ \u2264 _ := Nat.pow_le_pow_right (by decide) (Nat.le_mul_of_pos_left _ (by omega))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarReset.lean",
+635,
+"refine count.trans (Nat.pow_le_pow_right (by decide) ?_)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarReset.lean",
+643,
+"records := h.card.trans (Nat.pow_le_pow_right (by decide) (by omega))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarReset.lean",
+649,
+"_ \u2264 _ := Nat.pow_le_pow_right (by decide) hr"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean",
+92,
+"apply Nat.pow_le_pow_right (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean",
+375,
+"(\u03c0.labels.trans (Nat.pow_le_pow_right (by decide) (start_width _ _ _)))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean",
+476,
+"(Nat.le_mul_of_pos_left _ (Nat.mul_pos (Nat.mul_pos (by decide) p.apos) p.kpos)).trans ht"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean",
+558,
+"exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_right _ h)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean",
+565,
+"simpa using Nat.pow_le_pow_right (show 0 < 2 by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean",
+567,
+"have hx' : x s \u2264 2^m := h\u2081.trans (Nat.pow_le_pow_right (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean",
+569,
+"have hy' : y s \u2264 2^m := h\u2082.trans (Nat.pow_le_pow_right (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean",
+579,
+"exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _ hs)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean",
+593,
+"exact (Nat.pow_le_pow_left h\u2081 _).trans (Nat.pow_le_pow_right (Nat.pow_pos (by decide)) h\u2082)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean",
+607,
+"exact Nat.pow_le_pow_right (by decide) (by decide)).trans s.far_large)))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean",
+612,
+"hx.mono fun s h' => h'.trans (Nat.pow_le_pow_right (by decide) (below s h).le)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean",
+639,
+"(Cost.below s (by decide))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean",
+640,
+"apply Nat.pow_le_pow_right (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean",
+663,
+"exact (((label.mul ((label.mul (Cost.const 4)).pow 4)).add two).pow p.K).close (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean",
+670,
+"filter_upwards [(x.mul y).close (by decide)] with s h"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean",
+672,
+"Nat.pow_le_pow_right (by decide) (s.B_mono (by decide))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean",
+685,
+"(cap_cost p t).close (by decide)]"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean",
+689,
+"hl.trans (Nat.pow_le_pow_right (by decide) hb),?_,"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean",
+690,
+"hdim.trans (Cost.below s (by decide)).le,?_,hcap\u27e9"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean",
+709,
+"let p : Grammar.Params := \u27e82^(m+1), K, M, Nat.pow_pos (by decide), hK\u27e9"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean",
+85,
+"cases threshold d <;> decide"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean",
+372,
+"rw [show Nat.clog 2 3 = 2 by decide]"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean",
+453,
+"(Nat.pow_le_pow_right (by decide) (Nat.le_add_left ..))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean",
+459,
+"(Nat.pow_le_pow_right (by decide) (Nat.le_succ _))) hbd"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCodec.lean",
+28,
+"rw [pinCodec, len_fin, Nat.clog_le_iff_le_pow (by decide)]"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCodec.lean",
+30,
+"exact Nat.pow_lt_pow_right (by decide) (Nat.lt_succ_self _)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostNetwork.lean",
+50,
+"Nat.testBit_lt_two_pow (i.isLt.trans_le <| Nat.pow_le_pow_right (by decide) hj)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostNetwork.lean",
+68,
+"(xorBit j i).val.testBit t = (i.val.testBit t ^^ decide (j.val = t)) := by"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostNetwork.lean",
+352,
+"(x-1).testBit j = (x.testBit j ^^ decide (Owe x j)) := by"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostNetwork.lean",
+373,
+"(bitEquiv b).symm fun j => i.val.testBit j.val ^^ decide (j.val < t \u2227 Owe i j.val)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostNetwork.lean",
+376,
+"(source t i).val.testBit j = (i.val.testBit j ^^ decide (j < t \u2227 Owe i j)) :="
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostPacket.lean",
+127,
+"rw [Nat.clog_le_iff_le_pow (by decide)]"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostSimulate.lean",
+64,
+"(Nat.pow_le_pow_right (by decide) (by diag_bound s))\u27e9)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostSimulate.lean",
+111,
+"\u27e8A.exp r, (S.data.exp_small r).trans (Nat.pow_le_pow_right (by decide) (by diag_bound s))\u27e9"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostVerify.lean",
+56,
+"\u00b7 decide"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostVerify.lean",
+272,
+"\u00b7 rw [table_hot]; split <;> decide"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Jobs.lean",
+426,
+"split <;> decide"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Jobs.lean",
+429,
+"split <;> decide"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/MesoSpec.lean",
+37,
+"decide"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchCut.lean",
+55,
+"pow_le_pow_iff_right\u2080 (by decide : 1 < (2:\u2115))] at h"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchCut.lean",
+81,
+"nlinarith only [show 0 < (2:\u2124)^b by positivity, one_le_pow\u2080 (n := d) (show 1 \u2264 (2:\u2124) by decide)]"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchDecoder.lean",
+46,
+"let e := Nat.pow_le_pow_right (by decide : 0 < 2) hd"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchDecoder.lean",
+171,
+"good _ _ (by decide : 2 \u2264 4), small _ _ ?_ ?_ (fun _ => hg _ _),"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchDecoder.lean",
+174,
+"exact Nat.pow_le_pow_right (by decide) (by omega)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchDecoder.lean",
+180,
+"\u00b7 exact eval _ _ (by decide : 2 \u2264 4) (fun _ => rfl) inj (x k,i)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchDecoder.lean",
+196,
+"\u27e8good _ _ (by decide : 3 \u2264 4), hb\u27e9"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchDecoder.lean",
+202,
+"exact Nat.pow_le_pow_right (by decide) (by omega)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchDecoder.lean",
+228,
+"exact eval _ _ (by decide : 3 \u2264 4) (fun _ => rfl) inj (k,i,j)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchDecoder.lean",
+238,
+"let J : C.Joint A [] (port 0) [] p t := \u27e8good _ _ (by decide : 1 \u2264 4), ha\u27e9"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchDecoder.lean",
+242,
+"exact Nat.pow_le_pow_right (by decide) (by omega)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchDecoder.lean",
+256,
+"exact eval _ _ (by decide : 1 \u2264 4) (fun _ => rfl)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchFinish.lean",
+123,
+"(hp.eval_bound x).trans (pow_le_pow_right\u2080 (by decide) (Nat.mul_le_mul_right _ (by omega)))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchFinish.lean",
+127,
+"refine (Map.abs_partition_le _ _ _ _ (ht i)).trans (pow_le_pow_right\u2080 (by decide) ?_)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchFinish.lean",
+239,
+"eventually_exp (2*M) 2 1 (by decide)] with w straighten hw grow"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchFinish.lean",
+254,
+"_ \u2264 _ := Nat.pow_le_pow_right (by decide) (by omega)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchInitial.lean",
+142,
+"refine (LocalRule.card_states hr).trans (Nat.pow_le_pow_right (by decide) ?_)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchInitial.lean",
+146,
+"exact (LocalRule.abs_prod_wt hr z.2).trans (one_le_pow\u2080 (by decide))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchLocal.lean",
+43,
+"let hle := Nat.pow_le_pow_right (by decide : 0 < 2) hw"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchPolygon.lean",
+267,
+"def band (a b : \u2115) : Slice := fun i => decide (a \u2264 i \u2227 i < b)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchPolygon.lean",
+379,
+"\u00b7 rw [abs_zero]; exact pow_nonneg (by decide) _"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchPolygon.lean",
+382,
+"exact mul_le_mul_of_nonneg_right (by exact_mod_cast h.card) (pow_nonneg (by decide) _)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchPolygon.lean",
+417,
+"refine Nat.pow_le_pow_right (by decide) ((thin_cut_bound _ hall).trans ?_)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchStraighten.lean",
+154,
+"have hd : 0 < d := Nat.mul_pos hD (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchStraighten.lean",
+170,
+"refine Nat.pow_le_pow_right (by decide) ?_"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchStraighten.lean",
+220,
+"exact Nat.pow_le_pow_right (by decide) hd"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchStraighten.lean",
+283,
+"have save := grows.trans (Nat.pow_le_pow_right (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchStraighten.lean",
+322,
+"C A 1 (by decide), eventually_ge_atTop J] with w h hw"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchUncross.lean",
+214,
+"exact Nat.pow_le_pow_right (by decide) (by have := t.width; omega)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchUncross.lean",
+287,
+"exact Nat.pow_le_pow_right (by decide) (by omega)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchUncross.lean",
+295,
+"exact pow_le_pow_right\u2080 (by decide) (by omega)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseABus.lean",
+132,
+"decide (B.kit.terminal t = some B.root)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseALoomHost.lean",
+59,
+"rw [len_tiny, Nat.clog_le_iff_le_pow (by decide)]"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseASpeed.lean",
+76,
+"have bound (i) : (v i).natAbs \u2264 2^(k+1) := (hv i).trans (Nat.one_le_pow _ _ (by decide))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseASpeed.lean",
+85,
+"rw [len_tiny, Nat.clog_le_iff_le_pow (by decide)]"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseASpeed.lean",
+114,
+"exp_small := fun r => (h.exp_small _).trans (Nat.pow_le_pow_right (by decide) kc)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseASpeed.lean",
+120,
+"(Nat.clog_le_iff_le_pow (by decide)).mpr le_rfl"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseASpeed.lean",
+128,
+"(fun b => if b then 1 else 0) (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseASpeed.lean",
+133,
+"((self.self.prod (.const i)).prod (self.nbr i)).mono (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseASpeed.lean",
+135,
+"\u00b7 exact ((ticket_easy (.const true) (.id _) (fun _ => -1) (by decide)).inl _).mono"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseASpeed.lean",
+141,
+"Nat.pow_le_pow_right (by decide) h.row_fast.len_le"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseBOutput.lean",
+306,
+"(Nat.clog_le_iff_le_pow (by decide)).mpr h"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseBOutput.lean",
+419,
+"\u00b7 exact Nat.one_le_pow _ _ (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseBOutput.lean",
+431,
+"split <;> decide"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseBOutput.lean",
+445,
+"refine le_trans ?_ (Nat.one_le_pow _ _ (by decide))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseBOutput.lean",
+447,
+"split_ifs <;> decide"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseBOutput.lean",
+515,
+"obtain \u27e8he, hs\u27e9 := E.mix_fast E.gate.\u03c4 (a := 1) (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseBProfile.lean",
+500,
+"exact this.trans (Nat.pow_le_pow_right (by decide) h.len_le)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseBRows.lean",
+270,
+"unfold root; split <;> decide"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseBSlabs.lean",
+125,
+"\u00b7 exact Nat.one_le_pow _ _ (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseBSlabs.lean",
+240,
+"obtain \u27e8T, hT\u27e9 := h (10^1400) recutIndex 10000 (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Scale.lean",
+64,
+"apply Nat.pow_lt_pow_right (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Scale.lean",
+80,
+"theorem B_pos (i : \u2115) : 0 < s.B i := s.B_eq i \u25b8 Nat.pow_pos (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Scale.lean",
+92,
+"exact Nat.pow_lt_pow_right (by decide) ((Nat.mul_lt_mul_right s.T_pos).mpr h)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Scale.lean",
+100,
+"theorem N_pos : 0 < s.N := Nat.pow_pos (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Scale.lean",
+104,
+"apply Nat.pow_lt_pow_right (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Scale.lean",
+109,
+"_ \u2264 s.L := by rw [\u2190 s.B_add]; exact s.B_mono (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorBlock.lean",
+52,
+"\u2203! y : {v // p v = i}, decide (n y = p y) = true := by"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorBlock.lean",
+63,
+"\u2200 v, S.test (mask (G.env (fun v => (p v, a v)) v)) (decide (n v = p v)) (w v)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorBlock.lean",
+67,
+"\u2200 x, S.test ((G.induce (p \u00b7 = i)).env b x) (decide (n x = p x)) (w x)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorBlock.lean",
+133,
+"(decide (e.self.1 = head.self.1)) (R.weight head s)) \u2227"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean",
+100,
+"exact Nat.mul_pos (Nat.pow_pos (by decide)) (Nat.succ_pos _)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorFast.lean",
+31,
+"rw [Nat.card_fin]; exact le_trans (by decide) (b.big _)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorFast.lean",
+34,
+"rw [Nat.card_fin]; exact le_trans (by decide) (b.big _)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorFast.lean",
+37,
+"rw [Round.stat_card]; exact le_trans (by decide) (b.big _)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorFast.lean",
+40,
+"le_trans (le_trans (by decide) (b.big _)) Nat.lt_two_pow_self.le"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorFast.lean",
+109,
+"exact (all.and (atRoot.and (notRoot.imp (chosen'.and tie)))).mono (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorFast.lean",
+136,
+"exact \u27e8h.self.snd.mono (by decide), fun i => (next i).fst, fun i => (next i).snd\u27e9"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorFast.lean",
+151,
+"\u00b7 exact (Query.const True).mono (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorFast.lean",
+152,
+"\u00b7 exact (hj.val.lt (target.get k).val).mono (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorFast.lean",
+153,
+"\u00b7 exact (hj.eq (target.get k)).mono (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorFast.lean",
+164,
+"| none => exact (Amount.tiny 1).mono (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorFast.lean",
+177,
+"le_trans (le_trans (by decide) (S.b.big 0)) Nat.lt_two_pow_self.le"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorFast.lean",
+207,
+"fun t => (h.side t).mono (by decide)\u27e9"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorFast.lean",
+214,
+"fun t => (h.side t).mono (by decide)\u27e9"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorFast.lean",
+218,
+"have root : Query S 14 (fun u => decide ((e u).self.1 = (e u).self.2.1) = true) :="
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorFast.lean",
+219,
+"((h.self.fst.eq h.self.snd.fst).mono (by decide)).congr (by simp)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorFast.lean",
+236,
+"fun j => (h.side j).mono (by decide)\u27e9"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorGraded.lean",
+55,
+"_ \u2264 _ := b.pow' n (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorGraded.lean",
+90,
+"_ \u2264 _ := b.pow' n (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorGraded.lean",
+210,
+"theorem tiny (k : \u2115) (hk : k \u2264 4096 := by decide) : Amount S 0 (fun _ => k) :="
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorGraded.lean",
+214,
+"\u27e8fun s => (h.bound s).trans (Nat.pow_le_pow_right (by decide) (S.b.mono le)),"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorMeso.lean",
+33,
+"refine \u27e8abc.fast.mono ((b.mono (by decide)).trans fuel), ?_, ?_\u27e9"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorMeso.lean",
+40,
+"have short := ((Numeric.fin b 4 four).mono (by decide : 1 \u2264 9)).fast.len_le"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorMeso.lean",
+54,
+"Nat.le_mul_of_pos_right _ (Nat.pow_pos (by decide))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorNumeric.lean",
+23,
+"exact b.pow' n (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorNumeric.lean",
+30,
+"have := (Nat.clog_le_iff_le_pow (by decide)).mpr hk"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorNumeric.lean",
+36,
+"rw [Codec.len_fin, Nat.clog_le_iff_le_pow (by decide)] at len"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorNumeric.lean",
+45,
+"exact \u27e8fun s => (bd s).trans (Nat.pow_le_pow_right (by decide) (by omega)),"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorNumeric.lean",
+51,
+"(hk.trans (Nat.pow_le_pow_right (by decide) (S.b.base n))) (h.bound s)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorNumeric.lean",
+54,
+"exact \u27e8fun s => (bd s).trans (Nat.pow_le_pow_right (by decide) (by omega)),"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorProgress.lean",
+408,
+"(Nat.pow_le_pow_right (by decide) ht)).trans hK)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorRound.lean",
+64,
+"| none => exact (by decide : 1 \u2264 4)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorTree.lean",
+314,
+"simp +decide only [\u2193reduceIte] at h0 h1 h2 h3"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorTree.lean",
+378,
+"_ \u2264 X^10 := Nat.pow_le_pow_right (by omega) (by decide)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SocketCharge.lean",
+30,
+"split_ifs <;> decide"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SocketCharge.lean",
+62,
+"(.single hf (.const 1) (fun _ => Nat.one_le_pow _ _ (by decide)) hk)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SocketCharge.lean",
+63,
+"(.single (hf.snd.prod hf.fst) (.const (-1)) (fun _ => Nat.one_le_pow _ _ (by decide)) hk)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean",
+151,
+"small i x := (r.small i x).trans (Nat.pow_le_pow_right (by decide) h)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean",
+444,
+"split <;> decide"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean",
+467,
+"\u00b7 split <;> decide"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean",
+505,
+"exp_small := fun r => (d.exp_small r).trans (Nat.pow_le_pow_right (by decide) hk)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Flat/Defs.lean",
+46,
+"instance : NeZero l.size := \u27e8(lt_of_lt_of_le (by decide) l.two).ne'\u27e9"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Robust/Grid.lean",
+59,
+"complete x := by cases x <;> decide"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/SensorTwo/Spec.lean",
+88,
+"I.val.nonempty_coe_sort.mpr (Finset.card_pos.mp (lt_of_lt_of_le (by decide) I.property))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Tropical/Crossing.lean",
+188,
+"simp +decide [diag, same, cross, boundary, horiz, vert, pair, Raw.edge, Raw.prod, Raw.of,"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Tropical/Crossing.lean",
+243,
+"exact Nat.pow_le_pow_right (by decide) (by omega)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Tropical/Object.lean",
+231,
+"card := h.card.trans (Nat.pow_le_pow_right (by decide) hkl)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Tropical/Object.lean",
+249,
+"Nat.lt_two_pow_self.le.trans (Nat.pow_le_pow_right (by decide) (by omega)),"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Tropical/Simulation.lean",
+270,
+"\u27e8Unit, inferInstance, fun _ => T, by rw [Nat.card_unique]; exact Nat.one_le_pow _ _ (by decide),"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Tropical/Simulation.lean",
+285,
+"refine \u27e8I, inst, G, hc.trans (Nat.pow_le_pow_right (by decide) hh), fun i => ?_,"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean",
+79,
+"have hh := pow_lt_pow_left\u2080 hlt (abs_nonneg _) (show (2:\u2115) \u2260 0 by decide)"
+]
+],
+"decide_true": [],
+"kernel_decide": [
+[
+"OAI/NumberTheory/Beal/Edwards/Verify.lean",
+18,
+"theorem zero_verified : loop 300 (fun i => zeroCase (i+1)) = true := by decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Verify.lean",
+20,
+"theorem nonzero_verified : loop 768 (fun i => nonzeroCase (i+1)) = true := by decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Box.lean",
+38,
+"private theorem all_ok : boxes.all ok = true := by decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Klein/InitialRun.lean",
+21,
+"decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Klein/PhysicalBounds.lean",
+207,
+"| none => decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Klein/PhysicalBounds.lean",
+208,
+"| some d => cases d <;> decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveVerifyBoxes.lean",
+17,
+"| decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveVerifySyzygy.lean",
+17,
+"| decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Verify.lean",
+330,
+"decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Divisibility.lean",
+67,
+"x=0 \u2227 y=0 := by decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Divisibility.lean",
+96,
+"private theorem ck2 : Checked 2 := by unfold Checked; decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Divisibility.lean",
+97,
+"private theorem ck9 : Checked 9 := by unfold Checked; decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Divisibility.lean",
+99,
+"private theorem ck19 : Checked 19 := by unfold Checked; decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthDescent.lean",
+220,
+"have : \u2200 i : ZMod 31, i^3 \u2260 1+2 := by decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthSplit.lean",
+126,
+"private theorem wheel_pass : bundle 0 0 wheel = true := by decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthSplit.lean",
+135,
+"check_ok (q := 61) (root := 9) h (by decide +kernel)"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthSplit.lean",
+139,
+"bundle_ok h [(31,2), (271,10)] (by decide +kernel)"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthSplit.lean",
+142,
+"have : (31 : \u2124) \u2223 1 := check_ok (q := 31) (root := 2) h (by decide +kernel)"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthSplit.lean",
+146,
+"have : (31 : \u2124) \u2223 1 := check_ok (q := 31) (root := 2) h (by decide +kernel)"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Verify.lean",
+24,
+"| change _ = true; decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/Pair/WheelProof.lean",
+104,
+"decide +kernel"
+],
+[
+"OAI/NumberTheory/Beal/TwoCubes/Sieve.lean",
+95,
+"theorem verified : checks = true := by decide +kernel"
+]
+],
+"implemented_by": [],
+"extern": [],
+"unsafe": [],
+"opaque": [
+[
+"OAI/NumberTheory/ABC/Witt/Vec.lean",
+45,
+"opaque setup : { _c : CommRing (W p s R) //"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/BoundCore.lean",
+37,
+"opaque evalBundle : {f : G \u2192 \u2115 // \u2200 g, f g = g.c * s.T^g.t * s.B g.b * s.N^g.n} :="
+]
+],
+"#eval": [],
+"run_cmd": [],
+"initialize": [],
+"IO": [],
+"maxHeartbeats0": [
+[
+"OAI/NumberTheory/Beal/Klein/SieveVerifyBoxes.lean",
+10,
+"set_option maxHeartbeats 0"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveVerifySyzygy.lean",
+10,
+"set_option maxHeartbeats 0"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Verify.lean",
+324,
+"set_option maxHeartbeats 0 in"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Verify.lean",
+17,
+"set_option maxHeartbeats 0"
+],
+[
+"OAI/NumberTheory/Beal/TwoCubes/Sieve.lean",
+94,
+"set_option maxHeartbeats 0 in"
+]
+],
+"maxHeartbeats": [
+[
+"OAI/NumberTheory/Beal/Edwards/Verify.lean",
+16,
+"set_option maxHeartbeats 3000000"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Box.lean",
+37,
+"set_option maxHeartbeats 5000000 in"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryChart.lean",
+78,
+"set_option maxHeartbeats 1000000 in"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryChart.lean",
+84,
+"set_option maxHeartbeats 1000000 in"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryChart.lean",
+95,
+"set_option maxHeartbeats 1000000 in"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryChart.lean",
+107,
+"set_option maxHeartbeats 1000000 in"
+],
+[
+"OAI/NumberTheory/Beal/Klein/InitialRun.lean",
+17,
+"set_option maxHeartbeats 100000000 in"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Linear.lean",
+310,
+"set_option maxHeartbeats 600000 in"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Params.lean",
+120,
+"set_option maxHeartbeats 1000000 in"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveVerifyBoxes.lean",
+10,
+"set_option maxHeartbeats 0"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveVerifySyzygy.lean",
+10,
+"set_option maxHeartbeats 0"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Verify.lean",
+94,
+"set_option maxHeartbeats 1000000 in"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Verify.lean",
+324,
+"set_option maxHeartbeats 0 in"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Divisibility.lean",
+98,
+"set_option maxHeartbeats 2000000 in"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthSplit.lean",
+125,
+"set_option maxHeartbeats 4000000 in"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthSplit.lean",
+137,
+"set_option maxHeartbeats 800000 in"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Verify.lean",
+17,
+"set_option maxHeartbeats 0"
+],
+[
+"OAI/NumberTheory/Beal/TwoCubes/Sieve.lean",
+94,
+"set_option maxHeartbeats 0 in"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Amplification.lean",
+23,
+"set_option maxHeartbeats 50000"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Boundary.lean",
+22,
+"set_option maxHeartbeats 50000"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Comparison.lean",
+17,
+"set_option maxHeartbeats 50000"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Defect.lean",
+16,
+"set_option maxHeartbeats 50000"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Expansion.lean",
+24,
+"set_option maxHeartbeats 50000"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Plane.lean",
+19,
+"set_option maxHeartbeats 50000"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Powers.lean",
+18,
+"set_option maxHeartbeats 50000"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Span.lean",
+17,
+"set_option maxHeartbeats 50000"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/UniformBounds.lean",
+17,
+"set_option maxHeartbeats 50000"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Weights.lean",
+19,
+"set_option maxHeartbeats 50000"
+]
+],
+"maxRecDepth": [
+[
+"OAI/NumberTheory/Beal/Mordell/Fast.lean",
+35,
+"set_option maxRecDepth 2000 in"
+]
+],
+"skipKernelTC": [],
+"macro": [
+[
+"OAI/NumberTheory/Beal/Edwards/Form.lean",
+18,
+"local notation:73 n:74 \" \u2b1d \" x:73 => (n : \u2115) \u2022 x"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Klein.lean",
+115,
+"local macro \"klein_ident\" : tactic => `(tactic|"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Klein.lean",
+168,
+"local macro \"form_ident\" : tactic => `(tactic|"
+],
+[
+"OAI/NumberTheory/Beal/Jets/Base.lean",
+20,
+"local notation \"p\" => v.resPrime.val"
+],
+[
+"OAI/NumberTheory/Beal/Jets/Lower.lean",
+20,
+"local notation \"p\" => v.resPrime.val"
+],
+[
+"OAI/NumberTheory/Beal/Jets/Lower.lean",
+45,
+"local notation \"F\" => mainProbe Z h\u03ba b"
+],
+[
+"OAI/NumberTheory/Beal/Jets/Lower.lean",
+46,
+"local notation \"G\" => ghost Z h\u03ba b"
+],
+[
+"OAI/NumberTheory/Beal/Jets/Main.lean",
+19,
+"local notation \"p\" => v.resPrime.val"
+],
+[
+"OAI/NumberTheory/Beal/Jets/Main.lean",
+47,
+"local notation \"F\" => mainProbe Z h\u03ba b"
+],
+[
+"OAI/NumberTheory/Beal/Jets/Main.lean",
+48,
+"local notation \"B\" => base Z h\u03ba b"
+],
+[
+"OAI/NumberTheory/Beal/Jets/Main.lean",
+49,
+"local notation \"M\" => deep Z h\u03ba b le_rfl"
+],
+[
+"OAI/NumberTheory/Beal/Jets/Place.lean",
+19,
+"local notation \"p\" => v.resPrime.val"
+],
+[
+"OAI/NumberTheory/Beal/Jets/Place.lean",
+20,
+"local notation \"u\" => Z.U.toFilter"
+],
+[
+"OAI/NumberTheory/Beal/Jets/Place.lean",
+21,
+"local notation \"G\" => GermRing u"
+],
+[
+"OAI/NumberTheory/Beal/Jets/Place.lean",
+22,
+"local notation \"mk\" => GermRing.mk u"
+],
+[
+"OAI/NumberTheory/Beal/Jets/StageRings.lean",
+19,
+"local notation \"p\" => v.resPrime.val"
+],
+[
+"OAI/NumberTheory/Beal/Jets/Tap.lean",
+18,
+"local notation \"p\" => v.resPrime.val"
+],
+[
+"OAI/NumberTheory/Beal/Jets/WittScale.lean",
+19,
+"local notation \"p\" => v.resPrime.val"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryLocalBound.lean",
+38,
+"local notation \"\u03bd\" => V.valuation"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryVal.lean",
+21,
+"local notation \"\u03bd\" => V.valuation"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryValInteger.lean",
+37,
+"local notation \"\u03bd\" => V.valuation"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Params.lean",
+116,
+"local elab \"candidate_table\" s:str : term => do"
+],
+[
+"OAI/NumberTheory/Beal/Klein/PhysicalPackTactic.lean",
+108,
+"elab \"quartic_pack \" xs:term:max p:term:max : tactic =>"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Verify.lean",
+89,
+"local elab \"cert_table\" s:str : term => do"
+],
+[
+"OAI/NumberTheory/Beal/NeutralSubstitution/Minkowski.lean",
+81,
+"local notation \"stdBasis\" => Pi.basisFun K (Fin 2)"
+],
+[
+"OAI/NumberTheory/Beal/Numerics.lean",
+203,
+"elab \"beal_num\" : tactic => liftMetaTactic fun g => g.withContext do"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Residue.lean",
+16,
+"local notation \"Res\" I:arg => Probe L I (fun _ => ModO K N)"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Residue.lean",
+17,
+"local notation \"OVal\" W:arg => World.Val W (fun _ => \ud835\udcde K)"
+],
+[
+"OAI/NumberTheory/Beal/Profile/ProductFrobenius.lean",
+20,
+"local notation \"T\" => (Probe.tap (up a) : L.Screen I Shape.id)"
+],
+[
+"OAI/NumberTheory/Beal/Profile/ProductFrobenius.lean",
+21,
+"local notation \"P\" => L.raster I Shape.id a f"
+],
+[
+"OAI/NumberTheory/Beal/Profile/ProductTransfer.lean",
+31,
+"local notation \"P\" => L.raster I S"
+],
+[
+"OAI/NumberTheory/Beal/Profile/ProductUnary.lean",
+24,
+"local notation \"P\" => L.raster I S"
+],
+[
+"OAI/NumberTheory/Beal/Profile/ProductUnary.lean",
+25,
+"local notation \"Q\" => L.raster I T"
+],
+[
+"OAI/NumberTheory/Beal/Profile/RasterBasic.lean",
+211,
+"local notation \"Q\" => q L I S"
+],
+[
+"OAI/NumberTheory/Beal/Profile/RasterComplete.lean",
+15,
+"local notation \"C\" => Asymptotic.const (U B)"
+],
+[
+"OAI/NumberTheory/Beal/Profile/RasterComplete.lean",
+16,
+"local notation \"\u03bd\" => L.\u03bcShape I S 1"
+],
+[
+"OAI/NumberTheory/Beal/Profile/RasterDensity.lean",
+15,
+"local notation \"\u03bd\" => L.\u03bcShape I S 1"
+],
+[
+"OAI/NumberTheory/Beal/Profile/RasterExpression.lean",
+15,
+"local notation \"Q\" => q L I S"
+],
+[
+"OAI/NumberTheory/Beal/Profile/RasterExpression.lean",
+16,
+"local notation \"C\" => Asymptotic.const (U B)"
+],
+[
+"OAI/NumberTheory/Beal/Profile/RasterExpression.lean",
+17,
+"local notation \"\u03bd\" => L.\u03bcShape I S 1"
+],
+[
+"OAI/NumberTheory/Beal/Profile/RasterInverse.lean",
+15,
+"local notation \"Q\" => q L I S"
+],
+[
+"OAI/NumberTheory/Beal/Profile/RasterInverse.lean",
+16,
+"local notation \"C\" => Asymptotic.const (U B)"
+],
+[
+"OAI/NumberTheory/Beal/Profile/RasterInverse.lean",
+17,
+"local notation \"\u03bd\" => L.\u03bcShape I S 1"
+],
+[
+"OAI/NumberTheory/Beal/Profile/RasterLaws.lean",
+22,
+"local notation \"P\" => L.raster I S"
+],
+[
+"OAI/NumberTheory/Beal/Profile/RasterLaws.lean",
+23,
+"local notation \"\u03bd\" => L.\u03bcShape I S 1"
+],
+[
+"OAI/NumberTheory/Beal/Profile/RasterLaws.lean",
+24,
+"local notation \"V\" => L.layer D S"
+],
+[
+"OAI/NumberTheory/Beal/Profile/Saturation.lean",
+23,
+"local notation \"X\" => code L l"
+],
+[
+"OAI/NumberTheory/Beal/Profile/Saturation.lean",
+89,
+"local notation \"P\" => L.raster I Shape.id"
+],
+[
+"OAI/NumberTheory/Beal/Profile/Saturation.lean",
+184,
+"local notation \"R\" => Read L.series (fun _ => Env.atom I F)"
+],
+[
+"OAI/NumberTheory/Beal/Profile/Saturation.lean",
+185,
+"local notation \"T(\" a \")\" => (Read.tap (up a) (fun _ => id) : R)"
+],
+[
+"OAI/NumberTheory/Beal/Profile/Saturation.lean",
+186,
+"local notation \"S\" => (Probe.read (P 0 (rise 0 t s)) X : R)"
+],
+[
+"OAI/NumberTheory/Beal/Profile/Saturation.lean",
+187,
+"local notation \"\u03bc\" => L.\u03bcShape I Shape.id 1"
+],
+[
+"OAI/NumberTheory/Beal/Profile/Saturation.lean",
+211,
+"local notation \"tail\" => (Measure.real \u03bc (Ici D))"
+],
+[
+"OAI/NumberTheory/Beal/Profile/Saturation.lean",
+212,
+"local notation \"fee\" => (((Nat.card F : \u211d) - 1) * A)"
+],
+[
+"OAI/NumberTheory/Beal/Profile/Saturation.lean",
+213,
+"local notation \"C\" => Asymptotic.const (U B)"
+],
+[
+"OAI/NumberTheory/Beal/Rate/Tactic.lean",
+559,
+"syntax rate_hints := \" [\" term,* \"]\""
+],
+[
+"OAI/NumberTheory/Beal/Rate/Tactic.lean",
+619,
+"elab (name := rates) verb:(&\"rates\" <|> &\"rates?\") only:(&\" only\")?"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/InlineNat.lean",
+90,
+"elab \"inline_nat \" \"[\" cs:ident,* \"] \" e:term : term <= ty => do"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/InlineNat.lean",
+103,
+"elab \"inline_nat_rfl\" : tactic => withMainContext do"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/PackedRing.lean",
+238,
+"elab \"packed_ring\" : tactic =>"
+],
+[
+"OAI/NumberTheory/Beal/Width/Reduction.lean",
+63,
+"local notation \"eK\" => finrank \u211a K"
+],
+[
+"OAI/NumberTheory/Beal/Width/Setup.lean",
+24,
+"local notation \"eK\" => finrank \u211a K"
+],
+[
+"OAI/NumberTheory/Beal/Width/Shape.lean",
+130,
+"local notation \"eK\" => finrank \u211a K"
+],
+[
+"OAI/NumberTheory/Beal/Width/Shape.lean",
+131,
+"local notation \"\u03a3K\" => K \u2192+* \u2102"
+],
+[
+"OAI/NumberTheory/Beal/Width/Sphere.lean",
+108,
+"local notation \"\u03a3K\" => K \u2192+* \u2102"
+],
+[
+"OAI/NumberTheory/Beal/Width/Sphere.lean",
+226,
+"local notation \"eK\" => finrank \u211a K"
+],
+[
+"OAI/NumberTheory/Beal/WindowPrice/CostReduction.lean",
+101,
+"elab \"reduce_test_cost \" l:term : tactic => withMainContext do"
+],
+[
+"OAI/NumberTheory/Beal/WindowPrice/Transfer.lean",
+69,
+"elab \"pf_affine\" : tactic => liftMetaFinishingTactic fun g => solveAffine g 256"
+],
+[
+"OAI/NumberTheory/Beal/WindowPrice/Transfer.lean",
+86,
+"elab \"transfer_price \" ht:term : tactic => withMainContext do"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean",
+394,
+"syntax (name := diagBound) \"diag_bound \" term:max (\" [\" term,* \"]\" (\" [\" term,* \"]\")?)? : tactic"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean",
+396,
+"elab_rules : tactic"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean",
+288,
+"local notation \"J\" => join G stub hinj hfix \u03c6 hinv"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskPanel.lean",
+51,
+"local notation \"R\" => runs G t name hi"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskPanel.lean",
+136,
+"local notation \"R\" => runs G t name hi"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskPanel.lean",
+137,
+"local notation \"E\" => view G t name"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskPanel.lean",
+207,
+"local notation \"Local\" => Env (Option (Fin b) \u00d7 alphabet N S b)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskPanel.lean",
+234,
+"local notation \"L\" => loc N S G t"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseALoomHost.lean",
+52,
+"local notation \"W\" => s.mesoWidth"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseALoomHost.lean",
+53,
+"local notation \"K\" => s.loomBudget"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseALoomHost.lean",
+54,
+"local notation \"Q\" => s.B (10^9)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseALoomHost.lean",
+55,
+"local notation \"R\" => s.B (10^10)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseALoomHost.lean",
+56,
+"local notation \"Z\" => s.B (10^12)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseASpeed.lean",
+32,
+"local notation \"w\" => s.mesoWidth"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseASpeed.lean",
+33,
+"local notation \"k\" => s.loomBudget"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseASpeed.lean",
+34,
+"local notation \"cap\" => s.B (10^200)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseASpeed.lean",
+50,
+"local notation \"receipt\" => bool.prod (Soup.inputCodec s)"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseASpeed.lean",
+51,
+"local notation \"names\" => Codec.fin s.mesoNames"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Tropical/Crossing.lean",
+91,
+"local notation \"gi\" => GaussianInt.toComplex"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Tropical/Simulation.lean",
+11,
+"local notation \"gi\" => GaussianInt.toComplex"
+]
+],
+"set_option": [
+[
+"OAI/NumberTheory/Beal/Asymptotic/Iteration.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Bose.lean",
+12,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Bose/Angular.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Bose/Branch.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Bose/Conservation.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Bose/Coordinate.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Bose/Existence.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Bose/Floor.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Bose/Gauss.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Bose/Laws.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Bose/Measure.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Bose/Newton.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Bose/Query.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Bose/RadialBounds.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Bose/Recovery.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Bose/Regular.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Bose/ResidueLabels.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Bose/SeedTest.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Bose/Shears.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Bose/Slice.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Bose/Slot.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Bose/Universality.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Bose/Weak.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Bose/WeightedPowers.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Bose/Zoom.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/Calibrate.lean",
+18,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/Calibrated.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/Fee.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/LatticeApproximation.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/MarkerBounds.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/Move.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/MoveBounds.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/MoveCosts.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/Polar.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/PolarProof.lean",
+12,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/PolarRow.lean",
+13,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/Primed.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/PrimedEval.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/State.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/StateBounds.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/StateIdentities.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/Sweep.lean",
+12,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/SweepDither.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/SweepInstantiate.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/SweepNoise.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/SweepProtocol.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/SweepReduction.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/SweepTag.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/Taper.lean",
+13,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TaperAuxPlace.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TaperCollect.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TaperCrop.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TaperHarvest.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TaperReadings.lean",
+13,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TaperReserve.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TaperThermal.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeClose.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeDefinitions.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeFrame.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeMove.lean",
+16,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreePrice.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeSelect.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeValidity.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/Bridge.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/BridgeBounds.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/BridgeCyclicFrame.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/BridgeFrame.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/BridgeInterpolate.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/BridgeMetric.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/BridgeStability.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/Cover.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/DegreeSix.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/DegreeSixBound.lean",
+15,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/DegreeTwelve.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/DegreeTwelveBound.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/DegreeTwelveEstimate.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/DegreeTwelveLocal.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/Directions.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/FiberGlobal.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/FiberLocal.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/FiberNumbers.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/Gain.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/Global.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/Local.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/LocalBridge.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/LocalEstimate.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/LocalInactive.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/LocalNearest.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/LocalRoot.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/LocalWitness.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/PrimeSum.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/Rational.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/RationalBounds.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/Score.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/Shape.lean",
+13,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Degree/Tensor.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Bounds.lean",
+29,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Bounds.lean",
+168,
+"set_option exponentiation.threshold 300 in"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Bridge.lean",
+21,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Bridge.lean",
+37,
+"set_option exponentiation.threshold 300"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Descent.lean",
+27,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Descent.lean",
+200,
+"set_option exponentiation.threshold 300 in"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Form.lean",
+14,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Klein.lean",
+18,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Lift.lean",
+18,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Main.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Search.lean",
+21,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Sound.lean",
+15,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Spec.lean",
+21,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Verify.lean",
+15,
+"set_option Elab.async false"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Verify.lean",
+16,
+"set_option maxHeartbeats 3000000"
+],
+[
+"OAI/NumberTheory/Beal/Frobenius.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/Arch.lean",
+5,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/BatchArch.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/Box.lean",
+16,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/Calm.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/Coefficients.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/ConstantTensors.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/Core.lean",
+12,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/Descent.lean",
+18,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/Diagonal.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/Dominance.lean",
+14,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/Existence.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/Extend.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/Generic.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/Interpolate.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/Lift.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/Limit.lean",
+13,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/LocalModel.lean",
+12,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/MeanFormula.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/Mirror.lean",
+12,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/Monomial.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/PolynomialFormula.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/Scale.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/Sign.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/System.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/TensorTrials.lean",
+16,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/Trial.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/Valid.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/Zoom.lean",
+14,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/IntegerDifference.lean",
+18,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Aligned.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Bridge.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Clear.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Coefficients.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Cover.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Curved.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Descent.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Envelope.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Extraction.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/FlagOverlap.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Folding.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Frame.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Frobenius.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/FullRank.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Gate.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Jet.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/JetLaws.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Leaf.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/LocalJets.lean",
+12,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Lower.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Lowering.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Mark.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/MarkerReadings.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Optimization.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/OverlapDescent.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/OverlapMeet.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Requests.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Savings.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Separation.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Strip.lean",
+15,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Sweep.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Taper.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Tile.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Jets.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Jets/Algebra.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Jets/Base.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Jets/BuildProfile.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Jets/Cast.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Jets/FontaineBase.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Jets/FontaineDual.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Jets/FontaineWitt.lean",
+12,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Jets/LateGhost.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Jets/Lower.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Jets/Main.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Jets/Over.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Jets/Peel.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Jets/Place.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Jets/PrismConstruction.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Jets/PrismSeparation.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Jets/PrismTensor.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Jets/Project.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Jets/StageRings.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Jets/Tap.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Jets/Valuation.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Jets/WittGerm.lean",
+15,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Jets/WittScale.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Box.lean",
+19,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Box.lean",
+37,
+"set_option maxHeartbeats 5000000 in"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Certificate.lean",
+20,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Conclude.lean",
+28,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Definitions.lean",
+16,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Frame.lean",
+18,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryCanonical.lean",
+27,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryChart.lean",
+24,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryChart.lean",
+78,
+"set_option maxHeartbeats 1000000 in"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryChart.lean",
+84,
+"set_option maxHeartbeats 1000000 in"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryChart.lean",
+95,
+"set_option maxHeartbeats 1000000 in"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryChart.lean",
+107,
+"set_option maxHeartbeats 1000000 in"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryFibre.lean",
+16,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryLift.lean",
+20,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryLocalBound.lean",
+25,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometrySaturation.lean",
+14,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryVal.lean",
+15,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryValInteger.lean",
+16,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Initial.lean",
+13,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/InitialGlobal.lean",
+14,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/InitialLocal.lean",
+17,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/InitialRun.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/InitialRun.lean",
+17,
+"set_option maxHeartbeats 100000000 in"
+],
+[
+"OAI/NumberTheory/Beal/Klein/InitialScan.lean",
+17,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Lattice.lean",
+15,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/LatticeConditions.lean",
+24,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Linear.lean",
+27,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Linear.lean",
+310,
+"set_option maxHeartbeats 600000 in"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Map.lean",
+15,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Params.lean",
+20,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Params.lean",
+120,
+"set_option maxHeartbeats 1000000 in"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Physical.lean",
+15,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/PhysicalBounds.lean",
+17,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/PhysicalCovariance.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/PhysicalFrames.lean",
+13,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/PhysicalPackPositive.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/PhysicalPackSurd.lean",
+18,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/PhysicalPackTactic.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/RealGeometry.lean",
+21,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveBoxes.lean",
+16,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveBoxesProof.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveCommon.lean",
+22,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveCommonProof.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveSyzygy.lean",
+20,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveSyzygyProof.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveVerifyBoxes.lean",
+9,
+"set_option Elab.async false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveVerifyBoxes.lean",
+10,
+"set_option maxHeartbeats 0"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveVerifySyzygy.lean",
+9,
+"set_option Elab.async false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveVerifySyzygy.lean",
+10,
+"set_option maxHeartbeats 0"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Theory.lean",
+15,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Verify.lean",
+12,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Verify.lean",
+94,
+"set_option maxHeartbeats 1000000 in"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Verify.lean",
+323,
+"set_option Elab.async false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Verify.lean",
+324,
+"set_option maxHeartbeats 0 in"
+],
+[
+"OAI/NumberTheory/Beal/Mean/Basic.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Mean/Refine.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Mean/Regular.lean",
+15,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Mean/Solve.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Axis.lean",
+15,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Bounds.lean",
+29,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Certificate.lean",
+303,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Checker.lean",
+19,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Congruence.lean",
+23,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Cubic.lean",
+15,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Descent.lean",
+22,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Equations.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Fast.lean",
+18,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Fast.lean",
+35,
+"set_option maxRecDepth 2000 in"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Key.lean",
+20,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Reduction.lean",
+23,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Signature34.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Sound.lean",
+13,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Mordell/Tape.lean",
+16,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/NeutralSubstitution.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/NeutralSubstitution/Auxiliary.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/NeutralSubstitution/Balance.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/NeutralSubstitution/Coercive.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/NeutralSubstitution/Cooling.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/NeutralSubstitution/DenominatorCost.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/NeutralSubstitution/Denominators.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/NeutralSubstitution/Gap.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/NeutralSubstitution/LocalBoxes.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/NeutralSubstitution/Minkowski.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/NeutralSubstitution/Periods.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/NeutralSubstitution/RowRealization.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/NeutralSubstitution/Rule.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/NeutralSubstitution/Star.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/NeutralSubstitution/Syntax.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/NeutralSubstitution/Tile.lean",
+12,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/NeutralSubstitution/Transmission.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Numerics.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Numerics/Exp.lean",
+15,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Numerics/Interval.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Numerics/Raw.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Packet/Bounds.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Packet/Full.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Packet/Sees.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Pair.lean",
+14,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Divisibility.lean",
+19,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Divisibility.lean",
+98,
+"set_option maxHeartbeats 2000000 in"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Fifth.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthBase.lean",
+5,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthDescent.lean",
+15,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthSplit.lean",
+22,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthSplit.lean",
+125,
+"set_option maxHeartbeats 4000000 in"
+],
+[
+"OAI/NumberTheory/Beal/Pair/FifthSplit.lean",
+137,
+"set_option maxHeartbeats 800000 in"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Height.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Rectangles.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Pair/SieveProof.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Verify.lean",
+16,
+"set_option Elab.async false"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Verify.lean",
+17,
+"set_option maxHeartbeats 0"
+],
+[
+"OAI/NumberTheory/Beal/Pair/WheelProof.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/PowerPrice/Cost.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/PowerPrice/Empirical.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/PowerPrice/Loss.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/PowerPrice/Torus.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/PowerPrice/Trial.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/PowerPrice/Zoom.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/PrimitiveSum.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Attachment.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Constructors.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Context.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Decoupling.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Definitions.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Frames.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/FreeProbes.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Identities.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Occurrence.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Pack.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Partition.lean",
+20,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ProbeAngular.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ProbeBasic.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ProbeComplete.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ProbeDefect.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ProbeDisplacement.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ProbeElementary.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ProbeFocus.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ProbeLattice.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ProbeLinear.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ProbeMasks.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ProbePack.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ProbePort.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ProbeProducts.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ProbePull.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ProbeRestriction.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ProbeShift.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ProbeSplice.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ProbeTap.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ProbeValuation.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/RawProbes.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/RawProducts.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ReadBounds.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ReadBridge.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ReadComap.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ReadEvaluation.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ReadFresh.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ReadInterpolation.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ReadLogic.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ReadModel.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ReadPack.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ReadProduct.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ReadRaise.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ReadRealization.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ReadSplit.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ReadTap.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ReadTapBounds.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ReadingLaws.lean",
+17,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Residue.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ResidueBound.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/SaturationAssignments.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/SaturationChart.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/SaturationDiamond.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/SaturationSamples.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/SaturationSupplies.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/SaturationTransport.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/SaturationTyping.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/SaturationWorld.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Sector.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Series.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/SeriesProducts.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Shift.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/TapMatrix.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/TensorAction.lean",
+16,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Tuples.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Validity.lean",
+15,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Common.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Descent.lean",
+15,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Gaussian.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Minus.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Plus.lean",
+21,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/QuarticCube/Progression.lean",
+17,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Rate/Tactic.lean",
+28,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ReducedPowers.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/ScaledModel/Rate.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Segre.lean",
+20,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Segre/Bonus.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Segre/Comparison.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Segre/Grid.lean",
+5,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Segre/Labels.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Segre/Laws.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Segre/Mesh.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Segre/Period.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Segre/Read.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Segre/Roof.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Segre/Thermal.lean",
+13,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Segre/Trial.lean",
+12,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Segre/Twin.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Account.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/BaseReading.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Baseline.lean",
+14,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Bounded.lean",
+13,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Bracket.lean",
+17,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Combine.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Curve.lean",
+17,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Depth.lean",
+18,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Formula.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/FormulaLimit.lean",
+18,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Lift.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Listening.lean",
+17,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Main.lean",
+13,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Measure.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Multiplexing.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/NoiseCost.lean",
+12,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/NoiseProfile.lean",
+17,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Noises.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/PageCost.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Parts.lean",
+17,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Phase.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Port.lean",
+13,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/PowerSensors.lean",
+19,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Raise.lean",
+12,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Read.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Readings.lean",
+21,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Reduction.lean",
+21,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Regions.lean",
+17,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Seed.lean",
+16,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Send.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Signals.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Slots.lean",
+15,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/TapList.lean",
+13,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/TapRead.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Toll.lean",
+12,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Trajectory.lean",
+17,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Signatures.lean",
+3,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/SmallSignatures.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Spectral.lean",
+14,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Spectral/Basic.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/SpectralBound/Comparison.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/SpectralBound/CostBounds.lean",
+12,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/SpectralBound/Discriminant.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/SpectralBound/Evaluation.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/SpectralBound/Exchange.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/SpectralBound/GlobalEstimate.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/SpectralBound/Inequality.lean",
+18,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/SpectralBound/Local.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/SpectralBound/MarkerError.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/SpectralBound/Markers.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/SpectralBound/PrimeErrors.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/SpectralBound/Reserve.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/SpectralBound/Setup.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/SpectralBound/ShallowMarkers.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/SpectralBound/Test.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/SpectralBound/TotalCost.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/SpectralBound/WarmComparisons.lean",
+14,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/PackedRing.lean",
+30,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/PackedRingCore.lean",
+19,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/TwoCubes/Data.lean",
+13,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/TwoCubes/Factor.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/TwoCubes/Finite.lean",
+14,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/TwoCubes/Height.lean",
+12,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/TwoCubes/Main.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/TwoCubes/Sieve.lean",
+94,
+"set_option maxHeartbeats 0 in"
+],
+[
+"OAI/NumberTheory/Beal/Weighted.lean",
+12,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/WeightedSum.lean",
+12,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Width/Algebra.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Width/Core.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Width/Cross.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Width/Gradient.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Width/Low.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Width/Prefixes.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Width/Pure.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Width/Reduction.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Width/Result.lean",
+14,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Width/Setup.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Width/Shape.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Width/Sphere.lean",
+15,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/Width/Step.lean",
+10,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/WindowPrice/Candidate.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/WindowPrice/Existence.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/WindowPrice/Factors.lean",
+23,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/WindowPrice/Frame.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/WindowPrice/Grid.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/WindowPrice/ProtocolBounds.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/WindowPrice/Reduce.lean",
+20,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/WindowPrice/Solo.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/WindowPrice/Unmask.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/WindowProtocol/Balance.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/WindowProtocol/Fee.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/WindowProtocol/Main.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/WindowProtocol/Near.lean",
+9,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/WindowProtocol/Page.lean",
+7,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/WindowProtocol/Quote.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/WindowProtocol/RMS.lean",
+6,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Beal/WindowProtocol/Transmit.lean",
+8,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Transcendence/Arith/Place/FixedEmbedding.lean",
+11,
+"set_option autoImplicit false"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Amplification.lean",
+23,
+"set_option maxHeartbeats 50000"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Boundary.lean",
+22,
+"set_option maxHeartbeats 50000"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Comparison.lean",
+17,
+"set_option maxHeartbeats 50000"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Defect.lean",
+16,
+"set_option maxHeartbeats 50000"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Expansion.lean",
+24,
+"set_option maxHeartbeats 50000"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Plane.lean",
+19,
+"set_option maxHeartbeats 50000"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Powers.lean",
+18,
+"set_option maxHeartbeats 50000"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Span.lean",
+17,
+"set_option maxHeartbeats 50000"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/UniformBounds.lean",
+17,
+"set_option maxHeartbeats 50000"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Weights.lean",
+19,
+"set_option maxHeartbeats 50000"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskPanel.lean",
+184,
+"set_option exponentiation.threshold 1100 in"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean",
+601,
+"set_option exponentiation.threshold 5000 in"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean",
+33,
+"set_option exponentiation.threshold 6000"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCodec.lean",
+21,
+"set_option exponentiation.threshold 6000"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostPacket.lean",
+40,
+"set_option exponentiation.threshold 6000"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostSimulate.lean",
+33,
+"set_option exponentiation.threshold 6000"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostVerify.lean",
+21,
+"set_option exponentiation.threshold 6000"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseA.lean",
+33,
+"set_option exponentiation.threshold 6000"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseALoom.lean",
+400,
+"set_option exponentiation.threshold 6000"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseALoomHost.lean",
+45,
+"set_option exponentiation.threshold 6000"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseASpeed.lean",
+24,
+"set_option exponentiation.threshold 6000"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseBOutput.lean",
+34,
+"set_option exponentiation.threshold 6000"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseBProfile.lean",
+43,
+"set_option exponentiation.threshold 6000"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseBRows.lean",
+32,
+"set_option exponentiation.threshold 6000"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseBSlabs.lean",
+17,
+"set_option exponentiation.threshold 6000"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorMeso.lean",
+20,
+"set_option exponentiation.threshold 6000"
+]
+],
+"meta": [
+[
+"OAI/NumberTheory/Beal/Edwards/Search.lean",
+6,
+"meta import OAI.NumberTheory.Beal.Tactic.InlineNat"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Params.lean",
+4,
+"meta import Lean.Elab.Term"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Params.lean",
+96,
+"private meta def readTree (xs : Array String) : Nat \u2192 Nat \u2192 Nat \u2192 CoreM Expr"
+],
+[
+"OAI/NumberTheory/Beal/Klein/PhysicalPackTactic.lean",
+3,
+"public meta import Lean.Elab.Tactic.ElabTerm"
+],
+[
+"OAI/NumberTheory/Beal/Klein/PhysicalPackTactic.lean",
+39,
+"meta section"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Verify.lean",
+4,
+"meta import Lean.Elab.Term"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Verify.lean",
+54,
+"private meta def readToken (s : String) : Option Expr := do"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Verify.lean",
+78,
+"private meta def parse (xs : Array String) : Nat \u2192 Nat \u2192 Nat \u2192 Option Expr"
+],
+[
+"OAI/NumberTheory/Beal/Numerics.lean",
+4,
+"public meta import OAI.NumberTheory.Beal.Numerics.Exp"
+],
+[
+"OAI/NumberTheory/Beal/Numerics.lean",
+10,
+"public meta section"
+],
+[
+"OAI/NumberTheory/Beal/Rate.lean",
+163,
+"meta def evalRate : PositivityExt where"
+],
+[
+"OAI/NumberTheory/Beal/Rate/Tactic.lean",
+12,
+"public meta import OAI.NumberTheory.Beal.Rate.Pair"
+],
+[
+"OAI/NumberTheory/Beal/Rate/Tactic.lean",
+13,
+"public meta import Lean.Elab.Tactic.ElabTerm"
+],
+[
+"OAI/NumberTheory/Beal/Rate/Tactic.lean",
+32,
+"meta section"
+],
+[
+"OAI/NumberTheory/Beal/Rate/Tactic.lean",
+210,
+"match_expr (meta := false) e with"
+],
+[
+"OAI/NumberTheory/Beal/Rate/Tactic.lean",
+277,
+"match_expr (meta := false) e with"
+],
+[
+"OAI/NumberTheory/Beal/Rate/Tactic.lean",
+310,
+"match_expr (meta := false) e with"
+],
+[
+"OAI/NumberTheory/Beal/Rate/Tactic.lean",
+556,
+"public meta section"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/InlineNat.lean",
+2,
+"public meta import Lean.Elab.Tactic.ElabTerm"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/InlineNat.lean",
+40,
+"private meta def boundaries : Array Name := #["
+],
+[
+"OAI/NumberTheory/Beal/Tactic/InlineNat.lean",
+46,
+"private meta abbrev M := StateT (Std.HashMap Expr Expr) CoreM"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/InlineNat.lean",
+48,
+"private meta def visit (stop : Array Name) : Nat \u2192 Expr \u2192 M Expr"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/InlineNat.lean",
+86,
+"public meta section"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/PackedRing.lean",
+20,
+"public meta import Lean.Elab.Tactic.ElabTerm"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/PackedRing.lean",
+21,
+"public meta import Mathlib.Algebra.Ring.Int.Defs"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/PackedRing.lean",
+36,
+"meta section"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/PackedRing.lean",
+182,
+"meta section"
+],
+[
+"OAI/NumberTheory/Beal/WindowPrice/CostReduction.lean",
+53,
+"meta section"
+],
+[
+"OAI/NumberTheory/Beal/WindowPrice/Transfer.lean",
+24,
+"meta section"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean",
+4,
+"public meta import OAI.NumberTheory.Transcendence.Tensor.Diagonal.BoundCore"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean",
+5,
+"public meta import Lean.Elab.Tactic.ElabTerm"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean",
+23,
+"public meta section"
+]
+],
+"instance_prio": [
+[
+"OAI/NumberTheory/Beal/Bose/ResidueLabels.lean",
+193,
+"attribute [instance] Extn.group Extn.finite Extn.finiteY Extn.nonemptyY"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/SweepProtocol.lean",
+27,
+"attribute [instance] Noise.fin Noise.ne"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/SweepProtocol.lean",
+105,
+"attribute [instance] Tags.ne"
+],
+[
+"OAI/NumberTheory/Beal/Cone/Environment.lean",
+16,
+"attribute [instance] Rows.fintype"
+],
+[
+"OAI/NumberTheory/Beal/Cone/Family.lean",
+22,
+"attribute [instance] Fam.finite"
+],
+[
+"OAI/NumberTheory/Beal/Cone/PriceModel.lean",
+20,
+"attribute [instance] PriceModel.field"
+],
+[
+"OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean",
+133,
+"attribute [instance] Report.nz"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/Box.lean",
+37,
+"attribute [instance] Box.top Box.compact"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/MeanFormula.lean",
+29,
+"attribute [instance] Test.fin"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/System.lean",
+80,
+"attribute [instance] System.field System.charZero"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/Trial.lean",
+33,
+"attribute [instance] finS finIdx"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/Frame.lean",
+149,
+"attribute [instance] Frame.ring Frame.finite"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/JetLaws.lean",
+100,
+"attribute [instance] SweepPack.ne"
+],
+[
+"OAI/NumberTheory/Beal/JetBounds/JetLaws.lean",
+121,
+"attribute [instance] LeafPack.ne"
+],
+[
+"OAI/NumberTheory/Beal/Jets/FontaineBase.lean",
+40,
+"attribute [instance] ring domain"
+],
+[
+"OAI/NumberTheory/Beal/Jets/Prism.lean",
+78,
+"attribute [instance] Prism.ring"
+],
+[
+"OAI/NumberTheory/Beal/LocalModel.lean",
+65,
+"attribute [instance] LocalModel.commRing LocalModel.finite"
+],
+[
+"OAI/NumberTheory/Beal/Packet.lean",
+48,
+"attribute [instance] Leaf.fin Leaf.ne"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ProbeDisplacement.lean",
+30,
+"attribute [instance] Entry.fin Entry.grp"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/RawProbes.lean",
+97,
+"attribute [instance] Raw.fin Raw.grp"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ReadInterpolation.lean",
+58,
+"attribute [instance] Blend.fin Blend.ne"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ReadLogic.lean",
+27,
+"attribute [instance] ProbeRequest.fin ProbeRequest.grp"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/SaturationChart.lean",
+27,
+"attribute [instance] Tag.fin Tag.grp"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/SaturationChart.lean",
+45,
+"attribute [instance] Chart.fin Chart.ne"
+],
+[
+"OAI/NumberTheory/Beal/Profile/Rules.lean",
+124,
+"attribute [instance] Profiles.laws"
+],
+[
+"OAI/NumberTheory/Beal/Profile/Shape.lean",
+27,
+"attribute [instance] Shape.group Shape.finite"
+],
+[
+"OAI/NumberTheory/Beal/ScaledModel.lean",
+38,
+"attribute [instance] ScaledModel.field ScaledModel.charZero"
+],
+[
+"OAI/NumberTheory/Beal/Segre/Mesh.lean",
+32,
+"attribute [instance] Mesh.fin Mesh.ne"
+],
+[
+"OAI/NumberTheory/Beal/Sensor/Bracket.lean",
+94,
+"attribute [instance] Run.field Run.charZero Run.isAlgClosed"
+],
+[
+"OAI/NumberTheory/Beal/Width/Low.lean",
+24,
+"attribute [instance] Low.fin"
+],
+[
+"OAI/NumberTheory/Beal/Width/Shape.lean",
+285,
+"attribute [instance] Candidates.fin"
+],
+[
+"OAI/NumberTheory/Transcendence/Curves/Cover/Defs.lean",
+134,
+"attribute [instance] ring alg poly base towerPoly tower finite etale"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/Cube/Basic.lean",
+35,
+"attribute [instance] Outline.fintype Outline.nonempty"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/Cube/Basic.lean",
+56,
+"attribute [instance] Device.tiles Device.hidden"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/TensorPrice/Tensor.lean",
+24,
+"attribute [instance] Raw.finite"
+],
+[
+"OAI/NumberTheory/Transcendence/Schanuel/ThermalPrice/Defs.lean",
+63,
+"attribute [instance] Coord.fin Coord.ne"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSL.lean",
+69,
+"attribute [instance] Codec.finite"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLRealize.lean",
+228,
+"attribute [instance] RealizationLoom.finite"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskSpec.lean",
+50,
+"attribute [instance] PanelCert.finite"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskWindow.lean",
+34,
+"attribute [instance] finite nonempty"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarKnit.lean",
+48,
+"attribute [instance] Knit.finite"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarReplace.lean",
+362,
+"attribute [instance] Exhibit.finite"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarSpec.lean",
+44,
+"attribute [instance] Slab.finite"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarSpec.lean",
+104,
+"attribute [instance] Compression.finite"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean",
+413,
+"attribute [instance] Stage.finite"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchLocal.lean",
+31,
+"attribute [instance] LocalRule.finite"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchPolygon.lean",
+33,
+"attribute [instance] Space.finite"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseABus.lean",
+121,
+"attribute [instance] finite"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseALoom.lean",
+55,
+"attribute [instance] finite finiteD"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseAWeave.lean",
+55,
+"attribute [instance] finite"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseAWeave.lean",
+204,
+"attribute [instance] finite"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorSpec.lean",
+87,
+"attribute [instance] SepScheme.finite"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorSpec.lean",
+114,
+"attribute [instance] NameScheme.finite"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorSpec.lean",
+133,
+"attribute [instance] SumScheme.finite"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Soup.lean",
+91,
+"attribute [instance] row_fin coord_fin coord_ne key_fin"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Flat/Upgrade.lean",
+42,
+"attribute [instance] Reso.fin Reso.ne"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Price.lean",
+47,
+"attribute [instance] Wires.finE Wires.finA Wires.nonempty"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Robust/AmplifierSpec.lean",
+108,
+"attribute [instance] Amplifier.finU Amplifier.finH Amplifier.nonemptyH"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Robust/BlockSpec.lean",
+52,
+"attribute [instance] BlockDiscount.finH BlockDiscount.nonemptyH"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Robust/Labels.lean",
+85,
+"attribute [instance] Label.fin Label.add"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Robust/Labels.lean",
+106,
+"attribute [instance] Book.fin"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/SensorTwo/Spec.lean",
+242,
+"attribute [instance] Family.finite"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Tropical/Object.lean",
+22,
+"attribute [instance] Raw.finite"
+]
+],
+"Decidable": [
+[
+"OAI/NumberTheory/Beal/Calibration/TreeFrame.lean",
+194,
+"have l (p : Prop) [Decidable p] (b f : \u211d) :"
+],
+[
+"OAI/NumberTheory/Beal/Calibration/TreeFrame.lean",
+198,
+"have r (p : Prop) [Decidable p] (b f : \u211d) :"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Clip.lean",
+132,
+"instance (B L w N : \u2115) (d : \u2124) (e : I \u2192 \u2124) : Decidable (Clip B L w N d e) :="
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Clip.lean",
+133,
+"inferInstanceAs (Decidable (_ \u2227 _ \u2227 _))"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorGraded.lean",
+224,
+"(fun s => by cases Decidable.em (P s) <;> simp [*])"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorTree.lean",
+175,
+"instance {v : V} {i : Port} : Decidable (child G p v i) := by unfold child; infer_instance"
+]
+],
+"csimp": [],
+"irreducible_def": [],
+"ofNat_kernel": [
+[
+"OAI/NumberTheory/Beal/Edwards/Sound.lean",
+107,
+"Bool.not_eq_true', Bool.eq_false_iff, ne_eq, Nat.ble_eq, not_le, Diff.mag_eq, hd] at h"
+],
+[
+"OAI/NumberTheory/Beal/Edwards/Sound.lean",
+240,
+"Nat.ble_eq] at hh"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Rectangles.lean",
+36,
+"rw [Bool.or_eq_true, Nat.ble_eq] at h"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Rectangles.lean",
+44,
+"rw [Bool.or_eq_true, Nat.ble_eq, Bool.and_eq_true] at h"
+],
+[
+"OAI/NumberTheory/Beal/Pair/SieveProof.lean",
+188,
+"rw [\u2190 Bool.not_eq_true, Nat.beq_eq]"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/InlineNat.lean",
+41,
+"``Nat.add, ``Nat.sub, ``Nat.mul, ``Nat.pow, ``Nat.div, ``Nat.mod, ``Nat.beq, ``Nat.ble,"
+]
+],
+"local_instance_override": [
+[
+"OAI/NumberTheory/Beal/Calibration/SweepNoise.lean",
+49,
+"attribute [local instance] resPrime_ne"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/Bridge.lean",
+16,
+"attribute [local instance] Bridge.qbar_alg Bridge.qbar_algClosure"
+],
+[
+"OAI/NumberTheory/Beal/Cyclic/BridgeCyclicFrame.lean",
+172,
+"attribute [local instance] qbar_alg"
+],
+[
+"OAI/NumberTheory/Beal/Klein/GeometryFibre.lean",
+43,
+"attribute [local simp] map_ofNat"
+],
+[
+"OAI/NumberTheory/Beal/Klein/PhysicalPackSurd.lean",
+143,
+"attribute [local simp] Signed.eval_z Signed.eval_num Signed.eval_opposite"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Definitions.lean",
+14,
+"attribute [local instance] Cone.costs"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Identities.lean",
+12,
+"attribute [local instance] Cone.costs"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Pack.lean",
+13,
+"attribute [local instance] Cone.costs"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ReadingLaws.lean",
+21,
+"attribute [local instance] Cone.costs"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Shift.lean",
+15,
+"attribute [local instance] Cone.costs"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/TensorAction.lean",
+20,
+"attribute [local instance] Cone.costs"
+],
+[
+"OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Descent.lean",
+267,
+"attribute [local instance] Stage.fd"
+],
+[
+"OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Soft.lean",
+116,
+"attribute [local simp] scaleBot_coe"
+],
+[
+"OAI/NumberTheory/Transcendence/Arith/Adelic/Defs.lean",
+35,
+"attribute [local instance] primes_fact"
+],
+[
+"OAI/NumberTheory/Transcendence/Arith/Place/Product.lean",
+124,
+"attribute [local instance] primes_fact"
+]
+],
+"export_or_open_private": [
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Identities.lean",
+3,
+"import all OAI.NumberTheory.Beal.ProbeCalculus.Definitions"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Identities.lean",
+4,
+"import all OAI.NumberTheory.Beal.ProbeCalculus.TensorAction"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Pack.lean",
+4,
+"import all OAI.NumberTheory.Beal.ProbeCalculus.Definitions"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Pack.lean",
+5,
+"import all OAI.NumberTheory.Beal.ProbeCalculus.TensorAction"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/ReadingLaws.lean",
+4,
+"import all OAI.NumberTheory.Beal.ProbeCalculus.Definitions"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Shift.lean",
+3,
+"import all OAI.NumberTheory.Beal.ProbeCalculus.Definitions"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/TensorAction.lean",
+4,
+"import all OAI.NumberTheory.Beal.ProbeCalculus.Definitions"
+]
+],
+"reduceBool_option": [
+[
+"OAI/NumberTheory/Beal/Edwards/Verify.lean",
+15,
+"set_option Elab.async false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/PhysicalPackTactic.lean",
+120,
+"withOptions (Elab.async.set \u00b7 false) do"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveVerifyBoxes.lean",
+9,
+"set_option Elab.async false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/SieveVerifySyzygy.lean",
+9,
+"set_option Elab.async false"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Verify.lean",
+323,
+"set_option Elab.async false"
+],
+[
+"OAI/NumberTheory/Beal/Pair/Verify.lean",
+16,
+"set_option Elab.async false"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/PackedRing.lean",
+226,
+"withOptions (Elab.async.set \u00b7 false) do"
+]
+],
+"Lean.Expr": [
+[
+"OAI/NumberTheory/Beal/Klein/Params.lean",
+4,
+"meta import Lean.Elab.Term"
+],
+[
+"OAI/NumberTheory/Beal/Klein/PhysicalPackTactic.lean",
+3,
+"public meta import Lean.Elab.Tactic.ElabTerm"
+],
+[
+"OAI/NumberTheory/Beal/Klein/PhysicalPackTactic.lean",
+41,
+"private def toAtoms : Nat \u2192 Expr \u2192 MetaM (List Expr)"
+],
+[
+"OAI/NumberTheory/Beal/Klein/PhysicalPackTactic.lean",
+49,
+"private abbrev M := StateT (Std.HashMap Expr Expr) MetaM"
+],
+[
+"OAI/NumberTheory/Beal/Klein/Verify.lean",
+4,
+"meta import Lean.Elab.Term"
+],
+[
+"OAI/NumberTheory/Beal/Numerics.lean",
+37,
+"private def precision (size : Nat) : MetaM Nat := do"
+],
+[
+"OAI/NumberTheory/Beal/Numerics.lean",
+45,
+"private def doExp (x : Expr) (r : Res) : MetaM Res := do"
+],
+[
+"OAI/NumberTheory/Beal/Numerics.lean",
+61,
+"private def doLog (x : Expr) (r : Res) : MetaM Res := do"
+],
+[
+"OAI/NumberTheory/Beal/Numerics.lean",
+81,
+"private def doSqrt (x : Expr) (r : Res) : MetaM Res := do"
+],
+[
+"OAI/NumberTheory/Beal/Numerics.lean",
+93,
+"private def doRpow (x y : Expr) (r s : Res) : MetaM Res := do"
+],
+[
+"OAI/NumberTheory/Beal/Numerics.lean",
+101,
+"private def natLit (e : Expr) : MetaM Nat := do"
+],
+[
+"OAI/NumberTheory/Beal/Numerics.lean",
+109,
+"private def synthNode (recCall : Expr \u2192 MetaM Res) (e : Expr) : MetaM Res := do"
+],
+[
+"OAI/NumberTheory/Beal/Numerics.lean",
+181,
+"private def synth : Nat \u2192 Expr \u2192 MetaM Res"
+],
+[
+"OAI/NumberTheory/Beal/Numerics.lean",
+190,
+"open Lean.Elab Tactic"
+],
+[
+"OAI/NumberTheory/Beal/Rate/Tactic.lean",
+13,
+"public meta import Lean.Elab.Tactic.ElabTerm"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/InlineNat.lean",
+2,
+"public meta import Lean.Elab.Tactic.ElabTerm"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/PackedRing.lean",
+20,
+"public meta import Lean.Elab.Tactic.ElabTerm"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/PackedRing.lean",
+51,
+"atoms : Array Lean.Expr := #[]"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/PackedRing.lean",
+52,
+"cache : Std.HashMap Lean.Expr Nat := \u2205"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/PackedRing.lean",
+54,
+"private def asAtom (e : Lean.Expr) : StateT SyntaxGraph MetaM Node := do"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/PackedRing.lean",
+59,
+"private def reify : Nat \u2192 Lean.Expr \u2192 StateT SyntaxGraph MetaM Nat"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/PackedRing.lean",
+152,
+"private def guardSize (g : SyntaxGraph) (p : Plan) : MetaM Unit := do"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/PackedRing.lean",
+164,
+"private def pretest (g : SyntaxGraph) (p : Plan) : MetaM Unit := do"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/PackedRing.lean",
+184,
+"private def reflectNodes (g : SyntaxGraph) (order : Array Nat) : MetaM (Array Lean.Expr) := do"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/PackedRing.lean",
+204,
+"private def prove (goal : Lean.Expr) : MetaM Lean.Expr := do"
+],
+[
+"OAI/NumberTheory/Beal/WindowPrice/CostReduction.lean",
+56,
+"private def fill (u x : Expr) (c : Option Expr) : MetaM Expr := do"
+],
+[
+"OAI/NumberTheory/Beal/WindowPrice/CostReduction.lean",
+65,
+"private def cert (L u testPrice : Expr) (e : Expr) : \u2115 \u2192 MetaM (Option Expr)"
+],
+[
+"OAI/NumberTheory/Beal/WindowPrice/CostReduction.lean",
+69,
+"let bin (n : Name) (x y : Expr) : MetaM (Option Expr) := do"
+],
+[
+"OAI/NumberTheory/Beal/WindowPrice/Transfer.lean",
+40,
+"private def step (b : FVarId) (e : Expr) : \u2115 \u2192 MetaM (Expr \u00d7 Name)"
+],
+[
+"OAI/NumberTheory/Beal/WindowPrice/Transfer.lean",
+50,
+"private def solveAffine (g : MVarId) : \u2115 \u2192 MetaM Unit"
+],
+[
+"OAI/NumberTheory/Beal/WindowPrice/Transfer.lean",
+100,
+"let abstractSide (e : Expr) : MetaM Expr := do"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean",
+5,
+"public meta import Lean.Elab.Tactic.ElabTerm"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean",
+72,
+"private def cmp (s : Expr) (log strict : Bool) (a b : G) : MetaM Expr := do"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean",
+94,
+"private def changeGrade (m : Mode) (a : Cert) (g : G) : MetaM Cert := do"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean",
+102,
+"private def unitCoef (m : Mode) (a : Cert) : MetaM Cert :="
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean",
+107,
+"private def trim (m : Mode) (a : Cert) : MetaM Cert :="
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean",
+110,
+"private def align (m : Mode) (a b : Cert) : MetaM (Cert \u00d7 Cert) := do"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean",
+124,
+"private def litCert (m : Mode) (x : Expr) (c : Nat) : MetaM Cert := do"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean",
+136,
+"private def addGrades (m : Mode) (x : Expr) (a b : Cert) : MetaM Cert := do"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean",
+158,
+"private def step? (e : Expr) : MetaM (Option Expr) := e.withApp fun f as => do"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean",
+168,
+"private def view (x : Expr) : MetaM View := do"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean",
+191,
+"private partial def num? (x : Expr) : MetaM (Option Nat) := withIncRecDepth do"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean",
+196,
+"let f (op : Nat \u2192 Nat \u2192 Nat) (a b : Expr) : MetaM (Option Nat) := do"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean",
+216,
+"private def num (x : Expr) : MetaM Nat := do"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean",
+221,
+"private def topPair (m : Mode) (a b : Cert) : MetaM (Cert \u00d7 Cert) := do"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean",
+225,
+"private def logAdd (m : Mode) (x : Expr) (a b : Cert) : MetaM Cert := do"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean",
+235,
+"private abbrev M := StateRefT (Std.HashMap (Bool \u00d7 Bool \u00d7 Expr) (Option Cert)) MetaM"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean",
+262,
+"private def checkScale (m : Mode) (s : Expr) : MetaM Unit := do"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean",
+343,
+"private def ineq (e : Expr) : MetaM (Bool \u00d7 Expr \u00d7 Expr) := do"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean",
+357,
+"MetaM Expr := do"
+],
+[
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean",
+405,
+"let elabHints (up : Bool) (ts : Array Term) : TacticM (Array Hint) :="
+]
+],
+"addDecl": [
+[
+"OAI/NumberTheory/Beal/Cone/Price.lean",
+2,
+"public import OAI.NumberTheory.Beal.Cone.Environment"
+],
+[
+"OAI/NumberTheory/Beal/Gauss/Trial.lean",
+4,
+"public import OAI.NumberTheory.Beal.Cone.Environment"
+],
+[
+"OAI/NumberTheory/Beal/Klein/PhysicalPackTactic.lean",
+121,
+"commitIfNoEx do mkAuxTheorem goal proof (zetaDelta := true)"
+],
+[
+"OAI/NumberTheory/Beal/PowerPrice/PowerSensors.lean",
+3,
+"public import OAI.NumberTheory.Beal.Cone.Environment"
+],
+[
+"OAI/NumberTheory/Beal/ProbeCalculus/Series.lean",
+3,
+"public import OAI.NumberTheory.Beal.Cone.Environment"
+],
+[
+"OAI/NumberTheory/Beal/Tactic/PackedRing.lean",
+230,
+"mkAuxTheorem goal proof (zetaDelta := true)"
+],
+[
+"OAI/NumberTheory/Beal/WindowPrice/Test.lean",
+5,
+"public import OAI.NumberTheory.Beal.Cone.Environment"
+]
+]
+}

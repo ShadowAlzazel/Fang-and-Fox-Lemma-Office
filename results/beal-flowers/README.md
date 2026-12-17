@@ -3,7 +3,8 @@ title: Beal flower journey
 subject: Arithmetic dynamics
 kind: research
 lean: none
-summary: Stages 00–06: Belyi–Newton dynamics, an exact period-four and seed-capture certificate, height controls, audited gaps, and an elliptic doubling family that keeps prime orders. Not a Beal proof.
+summary: Stages 00–08: Belyi–Newton dynamics, height controls, an elliptic family that keeps prime orders, and its Lattès entry census. Stage 08 audits OpenAI's December 2026 Lean proof of Beal and writes it as a paper proof; the proof is theirs, not the Office's.
+lean_note: OpenAI's Lean proof (openai/math, 2026-12-14) is audited in Stage 08, not rebuilt here.
 proof: PROOF.md
 story: index.html
 review: OFFICE_REVIEW.md
@@ -15,7 +16,7 @@ added: 2026-11-29
 
 This is the collected Beal work for [Fang & Fox Lemma Office](https://github.com/ShadowAlzazel/Fang-and-Fox-Lemma-Office). It preserves the original ideas, both interactive explorers, every supplied program, the later corrections, exact certificates, result data, formulas, and figures. Its mathematical lineage comes from Fleurdelys and Black Swan; its destination is the Office.
 
-**Status:** exploratory arithmetic dynamics, with written lemmas and exact Python certificates. No Lean receipt is included, and this is not a proof of Beal. Numerical observations, exact calculations, established results, and proposed bridges are distinguished in the catalogs.
+**Status:** exploratory arithmetic dynamics, with written lemmas and exact Python certificates. No Lean receipt is included, and this collection is not a proof of Beal. On December 14, 2026 OpenAI released a Lean proof of Beal, reported as kernel-checked, and [Stage 08](08_resolution_audit/README.md) audits it. Numerical observations, exact calculations, established results, and proposed bridges are distinguished in the catalogs.
 
 ## Start here
 
@@ -30,6 +31,16 @@ This is the collected Beal work for [Fang & Fox Lemma Office](https://github.com
 | [Stage 03 report](03_arithmetic_audit/README.md) | The complete audited experiment and reproduction instructions |
 | [Office integration](docs/INTEGRATION.md) | How to add this folder, with optional tracker snippets and a Lean handoff map |
 | [Source filename crosswalk](docs/SOURCE_MAP.md) | The original companion names and the actual files supplied |
+
+## Later stages
+
+| Stage | What it adds |
+|---|---|
+| [04 Arithmetic lift](04_arithmetic_lift/README.md) | Prime orders on the three rays of a reduced parameter |
+| [05 Transport and pullback](05_transport_pullback/README.md) | Arithmetic transport through covers and an exact two-cube descent |
+| [06 Prime orders](06_prime_orders/README.md) | An elliptic doubling family in which primes of order three persist |
+| [07 Lattès entry](07_lattes_transport/README.md) | Which primes enter that family, through 10⁶ |
+| [08 Resolution audit](08_resolution_audit/README.md) | OpenAI's Lean proof of Beal, audited, and a [paper proof](08_resolution_audit/PROOF.md) that follows it |
 
 ## What is included
 

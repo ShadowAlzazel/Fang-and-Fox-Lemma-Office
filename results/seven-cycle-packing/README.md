@@ -1,3 +1,12 @@
+---
+title: The seven-cycle as a boundary packing problem
+subject: Combinatorics
+kind: research
+lean: none
+summary: Recreates α(C₅⊠C₅)=5, α(C₇⊠C₇)=10 and α(C₇^⊠3)=33 with exact boundary checks, and shows two layers with the same number of permitted anchors that glue differently. Known values; the method is the point.
+review: OFFICE_REVIEW.md
+added: 2026-12-17
+---
 # The seven-cycle as a boundary packing problem
 
 For the cycle \(C_q\) with vertices \(\mathbb Z/q\), two distinct words in a strong product are confusable if every coordinate differs by \(0\) or \(\pm1\) modulo \(q\). A word \(x\) can therefore be drawn as the anchor of the tile \(x+\{0,1\}^k\) in the discrete torus \((\mathbb Z/q)^k\). Two words are nonconfusable exactly when the tiles are disjoint.
