@@ -204,6 +204,7 @@ TRANSPORT_PROOF.md was read line by line. The tangent formula, the congruences X
 - **Proven here (with the package's own derivation, checked by the Office):** an explicit infinite family of primitive 3-full-type sums m³ + n³ = 9h³ in which every prime of exact order three persists under doubling and 9h³ stays outside the perfect powers. These are near misses for Beal, not counterexamples.
 - **Observed:** one primitive sum of three 3-full terms up to 10¹⁰; the height inequalities certified from scanned primes at Q, 2Q and 4Q, and inconclusive at 8Q and 16Q; a finite two-cube domain with no primitive nonzero hits.
 - **Depends on an outside source the Office has not checked.** The README and CUBE_FILTER.md cite December 14, 2026 manuscripts in `github.com/openai/math`, an MIT verification page, and a Lean formalization, and read as if those settle Beal. The Office could not open any of them from here (the hosts are blocked), and a web search on 2026-12-16 found no record of them. Until someone reads them, the printed Theorem 1.2 constants, the "published root count" match, and the statement that the finite search is relevant to Beal are **the package's citations, not Office results**. This folder does not prove Beal, and the catalogue keeps saying so.
+  - *Update, 2026-12-17 (Stage 08).* The Office has now read these sources: the openai/math repository was cloned at commit `d8a83e95`, and its paper, supplement and Lean files were read. The Theorem 1.2 constants and the root count match. The two-cube search is the supplement's independent check, not part of the paper's proof. See [Stage 08](08_resolution_audit/README.md).
 - **Collection check.** `run_collection.py --verify-only` now stops at `README.md`, because the catalogue front matter added on 2026-12-15 changed that file after its hash was recorded. This predates Stage 06 and touches no mathematics; refreshing that one hash would fix it.
 
 ### Techniques the Office takes from Stage 06
@@ -212,3 +213,44 @@ TRANSPORT_PROOF.md was read line by line. The tangent formula, the congruences X
 2. **Use a group law to transport valuations.** Doubling on an elliptic curve moves prime orders between terms in a provable way, which turns one near miss into an infinite family.
 3. **Filter on primitivity before the expensive test,** and prove the filter is exactly equivalent, as CUBE_FILTER.md does.
 4. **Check big integer identities modulo three coprime 61-bit moduli** whose product exceeds the error bound; the Chinese remainder theorem then gives equality.
+
+## Stage 07: prime entry under a Lattès map (added 2026-12-17)
+
+Claude, for ShadowAlzazel, on receiving Stage 07 with two other packages in `fang-and-fox-lattes-graphic-packing-new-only.zip`. It lives in [07_lattes_transport/](07_lattes_transport/), copied byte for byte in its own commit. The hashes as delivered are in [07_lattes_transport/OFFICE_INTAKE.json](07_lattes_transport/OFFICE_INTAKE.json).
+
+### What was done
+
+1. **Intake.** The ZIP holds 17 files (433,518 bytes unpacked) under `results/beal-flowers/07_lattes_transport/`, `results/seven-cycle-packing/` and `results/3sat-graphic-recovery/`, with no absolute or `..` paths. The two PNGs sent beside the ZIP are identical to the ones inside it.
+2. **The package's own check, re-run in a separate copy.** `lattes_transport.py --verify` passes in 4 s: 78,496 primes checked, 69 enter the support.
+3. **Independent check.** A new program, [08_resolution_audit/intake_checks/lattes/lattes_check.py](08_resolution_audit/intake_checks/lattes/lattes_check.py), doubles Q = (73, 595) on Y² = X³ − 34992 in Jacobian coordinates modulo p², stops at the Hasse bound, and reads which of m, n, h first vanishes mod p and whether it vanishes mod p². Its list of 69 entries is identical to `lattes_results.json`, prime by prime, with the same step, coordinate and exact order three. It also matches 78,427 never entering, 9, 9 and 51 entries by term, 27 first entries after the Stage 06 controls, and the latest entry p = 786431 at j = 17.
+
+### What this does and does not establish
+
+- **Proven here:** the finite census through 10⁶ as stated.
+- **Not established:** anything about Beal itself. The census describes which primes the Stage 06 family picks up; it is a near-miss study.
+
+## Stage 08: the claimed resolution, audited (added 2026-12-17)
+
+Claude, for ShadowAlzazel. It lives in [08_resolution_audit/](08_resolution_audit/README.md).
+
+### What was done
+
+1. **Rule 1 check.** On 2026-12-17 the Office found that OpenAI released a Lean proof of the exact Formal Conjectures statement of Beal on December 14, 2026, and that Andrew Sutherland reports checking it with several kernels. The stage records that resolution with its sources.
+2. **Statement audit.** The Lean definition is byte for byte the Formal Conjectures one, and it is exactly the positive-integer conjecture.
+3. **Lean safety scan.** Our own scripts walked the 924-file import closure and found no `sorry`, `axiom`, `native_decide`, `extern`, `unsafe`, `#eval`, `run_cmd` or `IO` outside comments. The Lean was read, not built.
+4. **Finite replays.** Lemma 2.1 at 2^57 and both Section 7 witness searches were reproduced with new code; all counts, hits and checksums match.
+5. **Paper proof.** [PROOF.md](08_resolution_audit/PROOF.md) writes OpenAI's Lean proof as prose, with every step traced to its Lean declaration and every Mathlib result named. It is credited to OpenAI and is not a new proof.
+6. **No program from openai/math was run.**
+
+### What this does and does not establish
+
+- **Proven here:** the statement match, the scan result, the replayed finite searches, 51 numerical constants of the proof, and the Stage 07 and packing censuses.
+- **Source's claim:** that the Lean development compiles and the kernel accepts it (OpenAI, Sutherland). The Office has not rebuilt it. Their toolchain is Lean v4.34.1 and the Office pins v4.33.1.
+- **Not reviewed by anyone yet:** the paper, and the spectral core in `Transcendence/`.
+- **Correction to Stage 06:** the two-cube search below 2^112 belongs to OpenAI's supplement, not to the paper's proof, and the Stage 06 doubled points are a different family from the paper's Proposition 7.4.
+
+### Techniques the Office takes from Stage 08
+
+1. **Map a large Lean proof by its import closure** before reading it, and scan the closure for every kernel escape at once.
+2. **Replay a search with two methods** (a target-driven sweep and a pair loop) and compare checksums with the source.
+3. **Write a paper proof as a trace,** with each step tagged as read or statement only, so a reviewer sees exactly what was followed.

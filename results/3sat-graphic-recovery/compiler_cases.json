@@ -1,0 +1,32 @@
+[
+  {
+    "active_edges": 6,
+    "certified_graph_optimum": 2,
+    "clauses": 12,
+    "cuts_equal_syndrome_kernel": 8,
+    "cycle_rank": 3,
+    "graph": "K4",
+    "optimum_by_exhaustion": 2,
+    "recognized": "GRAPHIC"
+  },
+  {
+    "active_edges": 9,
+    "certified_graph_optimum": null,
+    "clauses": 18,
+    "cuts_equal_syndrome_kernel": 32,
+    "cycle_rank": 4,
+    "graph": "K3,3",
+    "optimum_by_exhaustion": 2,
+    "recognized": "UNKNOWN"
+  },
+  {
+    "active_edges": 10,
+    "certified_graph_optimum": null,
+    "clauses": 20,
+    "cuts_equal_syndrome_kernel": 16,
+    "cycle_rank": 6,
+    "graph": "K5",
+    "optimum_by_exhaustion": 6,
+    "recognized": "UNKNOWN"
+  }
+]

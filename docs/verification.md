@@ -74,4 +74,10 @@ Review: [OFFICE_REVIEW.md](../results/3sat-affine-boundary/OFFICE_REVIEW.md).
 No standalone checker yet. See the [result page](../results/3sat-planar-holomorphic/) for what exists.
 
 Review: [OFFICE_REVIEW.md](../results/3sat-planar-holomorphic/OFFICE_REVIEW.md).
+
+## Recover a graph after the check coordinates have been scrambled
+
+No standalone checker yet. See the [result page](../results/3sat-graphic-recovery/) for what exists.
+
+Review: [OFFICE_REVIEW.md](../results/3sat-graphic-recovery/OFFICE_REVIEW.md).
 <!-- catalogue:verification:end -->

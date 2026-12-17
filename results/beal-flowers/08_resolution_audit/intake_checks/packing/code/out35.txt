@@ -1,0 +1,7 @@
+N=35: 1 profiles, 1 up to rotation/reversal
+profile 5 5 5 5 5 5 5 : none  visited: 756 5340 30017 196263 1198690 0
+RESULT N=35: no packing in any profile
+
+real	0m0.393s
+user	0m0.375s
+sys	0m0.004s

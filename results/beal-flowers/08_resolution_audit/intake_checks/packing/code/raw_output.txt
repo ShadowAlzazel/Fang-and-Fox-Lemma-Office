@@ -1,0 +1,81 @@
+$ ./sq 5 5
+q=5 alpha=5
+  #independent sets of size 0: 1
+  #independent sets of size 1: 25
+  #independent sets of size 2: 200
+  #independent sets of size 3: 600
+  #independent sets of size 4: 575
+  #independent sets of size 5: 10
+$ ./sq 7 10
+q=7 alpha=10
+  #independent sets of size 0: 1
+  #independent sets of size 1: 49
+  #independent sets of size 2: 980
+  #independent sets of size 3: 10388
+  #independent sets of size 4: 63553
+  #independent sets of size 5: 229908
+  #independent sets of size 6: 486668
+  #independent sets of size 7: 576856
+  #independent sets of size 8: 346381
+  #independent sets of size 9: 81095
+  #independent sets of size 10: 980
+$ ./layers
+five-tile layers: 229908
+distinct permitted sets: 176302
+layers admitting a five-tile neighbour: 60760
+permitted-count : [#layers without nb, #with nb]
+   7 : 0 392
+   8 : 4361 490  <- both outcomes
+   9 : 10192 1176  <- both outcomes
+  10 : 20090 784  <- both outcomes
+  11 : 22344 6272  <- both outcomes
+  12 : 29302 7154  <- both outcomes
+  13 : 31360 12152  <- both outcomes
+  14 : 24696 11760  <- both outcomes
+  15 : 15876 10192  <- both outcomes
+  16 : 9555 6468  <- both outcomes
+  17 : 0 3528
+  18 : 1372 392  <- both outcomes
+A: independent=1 permitted=18 maxIndInPermitted=4 admits5=0  permitted cells: (2,4) (2,5) (3,4) (3,5) (4,0) (4,1) (4,2) (4,3) (4,4) (4,5) (4,6) (5,0) (5,1) (5,2) (5,3) (5,4) (5,5) (5,6)
+B: independent=1 permitted=18 maxIndInPermitted=5 admits5=1  permitted cells: (3,4) (3,5) (4,0) (4,1) (4,2) (4,3) (4,4) (4,5) (4,6) (5,0) (5,1) (5,2) (5,3) (5,4) (5,5) (5,6) (6,4) (6,5)
+neighbour for B: independent=1 subset_of_permitted(B)=1 size=5
+$ python3 -I orbits.py max_q7.txt
+translations only (order 49): |G|=49 orbit sizes=[49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49]
+translations + coordinate reflections (order 196): |G|=196 orbit sizes=[196, 196, 196, 196, 98, 98]
+translations + swap (order 98): |G|=98 orbit sizes=[98, 98, 98, 98, 98, 98, 98, 98, 98, 98]
+translations + reflections + swap = Aut(C7)wrS2 (order 392): |G|=392 orbit sizes=[392, 392, 196]
+total maximum sets: 980
+$ ./cube reps.txt 33
+N=33: 210 profiles, 20 up to rotation/reversal
+profile 3 7 3 7 3 7 3 : none  visited: 360 1095 21536 62569 1335376 0
+profile 3 7 3 7 3 6 4 : FOUND  visited: 2 12 225 773 678674 1
+packing: (0,0,0) (0,2,0) (2,0,0) (1,4,1) (2,2,1) (3,4,1) (4,1,1) (4,6,1) (5,3,1) (6,5,1) (0,2,2) (1,6,2) (6,0,2) (0,4,3) (2,1,3) (2,3,3) (3,5,3) (4,0,3) (4,2,3) (5,4,3) (1,6,4) (6,1,4) (6,6,4) (0,3,5) (1,1,5) (2,3,5) (3,1,5) (3,6,5) (4,4,5) (1,5,6) (5,0,6) (5,2,6) (6,5,6)
+RESULT N=33: exists
+$ ./cube reps.txt 34
+N=34: 28 profiles, 4 up to rotation/reversal
+profile 4 6 4 6 4 6 4 : none  visited: 630 2871 27401 115604 1213445 0
+profile 4 6 4 6 4 5 5 : none  visited: 630 2871 27401 115604 27013368 0
+profile 4 6 4 5 5 5 5 : none  visited: 630 2871 628980 1391875 9681077 0
+profile 5 5 5 5 5 5 4 : none  visited: 756 5340 30017 196263 1198690 0
+RESULT N=34: no packing in any profile
+$ ./cube reps.txt 35
+N=35: 1 profiles, 1 up to rotation/reversal
+profile 5 5 5 5 5 5 5 : none  visited: 756 5340 30017 196263 1198690 0
+RESULT N=35: no packing in any profile
+$ ./cubeq reps5.txt 11 5 5 1  /  12  (method self-test on C5^3)
+RESULT N=11: no packing in any profile
+RESULT N=12: no packing in any profile
+$ ./cubeq_exist reps5.txt 10 5 5 1 | grep -v skipped
+N=10: 126 profiles, 15 up to rotation/reversal
+profile 0 5 0 5 0 : FOUND  visited: 1 1 1 1
+packing: (0,0,1) (1,2,1) (2,4,1) (3,1,1) (4,3,1) (0,0,3) (1,2,3) (2,4,3) (3,1,3) (4,3,3)
+RESULT N=10: exists
+$ python3 -I verify.py witness33.txt packing_results.json
+my 33-witness: size, pairwise-nonconfusable, distinct occupied cells, max multiplicity = (33, True, 264, 1)
+README/JSON 33-witness (data only): (33, True, 264, 1)
+C5^3 10-witness: (10, True, 80, 1)
+|Aut(C7 strong C7)| by brute force = 392
+$ cat reps.txt
+0 2 11 14 16 25 29 34 38 47
+0 2 11 14 23 25 34 36 38 47
+0 2 11 15 20 24 28 33 37 46

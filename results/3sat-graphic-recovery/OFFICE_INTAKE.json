@@ -1,0 +1,37 @@
+{
+  "package": "fang-and-fox-lattes-graphic-packing-new-only.zip",
+  "received": "2026-12-17",
+  "note": "Office intake record. The package came without a manifest; these hashes were taken from the ZIP as delivered (17 entries, no unsafe paths). This file is an Office addition and lists itself out.",
+  "files": [
+    {
+      "path": "results/3sat-graphic-recovery/README.md",
+      "bytes": 7943,
+      "sha256": "50f26e4210da21e2c00eac8277e718ba376b22966efc44bb8f88ab14543e9dce"
+    },
+    {
+      "path": "results/3sat-graphic-recovery/compiler_cases.json",
+      "bytes": 680,
+      "sha256": "ce11d9f6d4cbb098b63f9b426936e0c4946c5fe340e7331b372146e318bed4ee"
+    },
+    {
+      "path": "results/3sat-graphic-recovery/compiler_smoke.py",
+      "bytes": 2626,
+      "sha256": "b141dc80e8ae5c238c4c88c6727e4681dd75518aef61d8c72da94e0d4daa3dcc"
+    },
+    {
+      "path": "results/3sat-graphic-recovery/graphic_recovery.py",
+      "bytes": 10971,
+      "sha256": "9c0198a66ea481c49037fac995907fde3011181b9729149a0f2d5e6234b9e27c"
+    },
+    {
+      "path": "results/3sat-graphic-recovery/graphic_results.json",
+      "bytes": 16268,
+      "sha256": "ebefd96bc3953ba35c33ef93127bf483b053397c032a6e77e9389c831fafe0d2"
+    },
+    {
+      "path": "results/3sat-graphic-recovery/run_graphic_recovery.py",
+      "bytes": 8561,
+      "sha256": "eaf93e10f5c0c106e154a91099d6be0269bc79d225b9af1eaceba4e81c2f35db"
+    }
+  ]
+}

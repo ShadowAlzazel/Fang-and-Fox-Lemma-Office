@@ -68,4 +68,8 @@ Files: [`LiCriterion.lean`](../results/li-criterion/LiCriterion.lean), [`LiCondi
 ## Planar tilings, signed costs and holomorphic dynamics
 
 ⬜ **Lean: not formalized.**
+
+## Recover a graph after the check coordinates have been scrambled
+
+⬜ **Lean: not formalized.**
 <!-- catalogue:lean:end -->

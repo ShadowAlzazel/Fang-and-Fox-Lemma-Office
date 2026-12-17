@@ -1,0 +1,32 @@
+{
+  "package": "fang-and-fox-lattes-graphic-packing-new-only.zip",
+  "received": "2026-12-17",
+  "note": "Office intake record. The package came without a manifest; these hashes were taken from the ZIP as delivered (17 entries, no unsafe paths). This file is an Office addition and lists itself out.",
+  "files": [
+    {
+      "path": "results/beal-flowers/07_lattes_transport/README.md",
+      "bytes": 9226,
+      "sha256": "9cbfb5169c692915de469d9b4521bf0a7dd471e7bd594da19b9f872fae7ecba0"
+    },
+    {
+      "path": "results/beal-flowers/07_lattes_transport/lattes_entries.png",
+      "bytes": 225923,
+      "sha256": "220c06161b476796cab47d1b629c721710cdb40ff413f7f36b091d351cc1fb04"
+    },
+    {
+      "path": "results/beal-flowers/07_lattes_transport/lattes_results.json",
+      "bytes": 9736,
+      "sha256": "e565b386e9de703799aca3da7797d48c95c5a76841859e0eb5d8e01da3883c8b"
+    },
+    {
+      "path": "results/beal-flowers/07_lattes_transport/lattes_transport.py",
+      "bytes": 12470,
+      "sha256": "61f20782c5388a1a8a41768bb5b5da774f608d5543b5ee0a8e6f54bb033e2868"
+    },
+    {
+      "path": "results/beal-flowers/07_lattes_transport/plot_lattes_entries.py",
+      "bytes": 10632,
+      "sha256": "40ed1f5dbf132f719dd8d3e37ec570399c47d2dd5b52f9f2dbd202105b9b4366"
+    }
+  ]
+}
