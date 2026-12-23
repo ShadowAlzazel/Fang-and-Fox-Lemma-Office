@@ -41,9 +41,23 @@ DOC_PAGES = {  # repository Markdown -> site page
     "AGENTS.md": ("rules/index.html", "Rules for adding a result"),
     "docs/verification.md": ("docs/verification/index.html", "Verification"),
     "docs/lean-status.md": ("docs/lean-status/index.html", "Lean status"),
+    "ml-ai/README.md": ("ml-ai/index.html", "ML/AI desk"),
+    "ml-ai/notes/README.md": ("ml-ai/notes/index.html", "ML/AI notes"),
+    "ml-ai/notes/complementary-learning-systems.md": ("ml-ai/notes/complementary-learning-systems/index.html", "Complementary Learning Systems"),
+    "ml-ai/notes/sparse-reward-subsystem.md": ("ml-ai/notes/sparse-reward-subsystem/index.html", "Sparse Reward Subsystem"),
+    "ml-ai/notes/llm-jepa.md": ("ml-ai/notes/llm-jepa/index.html", "LLM-JEPA"),
+    "ml-ai/notes/hopfield-networks.md": ("ml-ai/notes/hopfield-networks/index.html", "Hopfield Networks is All You Need"),
+    "ml-ai/research/README.md": ("ml-ai/research/index.html", "ML research"),
+    "ml-ai/research/IDEAS.md": ("ml-ai/research/ideas/index.html", "ShadowAlzazel's ideas"),
+    "ml-ai/research/jepa.md": ("ml-ai/research/jepa/index.html", "JEPA, as we talked it through"),
+    "ml-ai/research/lucid-dreamer.md": ("ml-ai/research/lucid-dreamer/index.html", "The lucid dreamer"),
+    "ml-ai/research/attracting-cycles-toy.md": ("ml-ai/research/attracting-cycles-toy/index.html", "Memories as attracting cycles"),
+    "ml-ai/research/complex-attractor-memory.md": ("ml-ai/research/complex-attractor-memory/index.html", "Complex attractor memory"),
+    "ml-ai/research/JOURNAL.md": ("ml-ai/research/journal/index.html", "The Abbey journal"),
 }
 NAV = [("Results", "index.html"), ("Partial results", "index.html#partial"), ("Research desk", "index.html#research"),
-       ("Verification", "docs/verification/index.html"), ("Lean status", "docs/lean-status/index.html")]
+       ("ML/AI", "ml-ai/index.html"), ("Verification", "docs/verification/index.html"),
+       ("Lean status", "docs/lean-status/index.html")]
 CURRENT = ' aria-current="page"'
 KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist"
 
@@ -430,6 +444,8 @@ def build_doc(src: str, dest: str, title: str, r: Renderer) -> str:
     text = re.sub(r"\A\s*#[^\n]*\n", "", text)
     content, heads = r.markdown(text, posixpath.dirname(src), dest)
     current = {"Verification": "Verification", "Lean status": "Lean status"}.get(title, "")
+    if src.startswith("ml-ai/"):
+        current = "ML/AI"
     body = f"""<nav class="crumb" aria-label="Breadcrumb"><a href="{rel('index.html', dest)}">All results</a> / {esc(title)}</nav>
 <h1 style="margin-top:18px">{esc(title)}</h1>
 <div class="layout">{'<aside class="side"><nav aria-label="On this page"><h2>On this page</h2><ul>' + ''.join(f'<li><a href="#{esc(i)}">{esc(n)}</a></li>' for i, n in heads) + '</ul></nav></aside>' if heads else ''}
