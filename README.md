@@ -86,7 +86,8 @@ A proof that checks but cannot be followed is only half done. A story that reads
 | [METHOD.md](METHOD.md) | Workflow, roles, the honesty checklist and how submission works |
 | [Seams and shadows](results/methods/) | What is new in our methods, drawn for working mathematicians: Spectre star triples born on seams (Lucas closed forms, boundary substitution) and Fuglede in ℤ_N as a finite shadow census |
 | [CLAIMING.md](CLAIMING.md) | How we prepare a Left to Solve claim. Arbiter opens every upstream pull request himself. |
-| [ML/AI desk](ml-ai/) | Papers, posts and projects in machine learning and AI that we have seen, each marked Read, Explored or Continued, with longer notes in `ml-ai/notes/` |
+| [ML/AI desk](ml-ai/) | Papers, posts and projects in machine learning and AI that we have seen, with who brought each and how far we went, plus longer notes in `ml-ai/notes/` |
+| [ML research](ml-ai/research/) | Our own ML research: latent dynamics on ℂ^d learned by joint-embedding prediction, memories as attracting cycles, the lucid dreamer, the master journal, and ShadowAlzazel's ideas in their own words. Research only; the code lives in seraphim-nursery |
 | `results/<id>/` | One folder per result: `README.md` (front matter and overview), the proof, Lean, checks, `figures/` and the story page |
 
 ## Who does what

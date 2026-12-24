@@ -195,3 +195,11 @@ Arbiter's packages [3sat-boundary-tilings](results/3sat-boundary-tilings/) and [
   - *Planar is solvable, and a twist costs one factor (**proven**, classical):* after pair costs are aggregated, a planar NAE instance is a planar Ising problem (Barahona; Moret 1988). On Penrose patches one changed literal turns SAT into UNSAT and costs exactly one factor, by the perimeter parity.
   - *Parity rank is the real parameter (**proven**):* 2-SAT plus parity rows of rank r is decidable in n^{O(r)} through unions of implication closures, and the clique-selection construction makes it W[1]-hard in r. The dependence on r cannot improve to f(r)·poly(n) unless FPT = W[1].
   - *Dynamics as a negative control (**proven**):* the ring's two sectors give one rational map R = P₁/P₀, conjugate to w ↦ w^m. The SAT answer sits in which sector is selected, not in the Julia set.
+
+## 23. Memories as attracting cycles: Fatou's count in a learned map (ML research, added 2026-12-23)
+
+The [ML research](ml-ai/research/) stores a model's memories as attracting cycles of a holomorphic map, so the dynamics we use for zeta flowers (§7) and Beal flowers (§21) now do work inside a learning system.
+
+- *The count (**proven**, Fatou):* every attracting cycle of a polynomial attracts a critical point, so degree d holds at most d − 1 attracting cycles; a rational map of degree n holds at most 2n − 2.
+- *The toy (**observed**, [attracting-cycles-toy.md](ml-ai/research/attracting-cycles-toy.md)):* trained basins each ended up holding a critical point without being asked to. Randomly placed memories fit about (d + 1)/2, because each costs two complex conditions; the symmetric map z − z(z⁶ − 1)/6 reaches d − 1 = 6 with superattracting sixth roots of unity. Storing is easy and recall is hard: Hermite interpolation makes every memory superattracting, yet recall from noise 0.05 is only 0.53, against 1.00 after basin training.
+- *Bridge:* the same lesson as the Beal flowers' certificates and Black Swan's negative control (§22): an attractor tells you where orbits go, not what they mean. In ℂ^256 there is no Fatou count, so capacity is measured instead ([complex-attractor-memory.md](ml-ai/research/complex-attractor-memory.md)); whether a usable high-dimensional analogue of the critical-point bound exists is **open**.
