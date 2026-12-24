@@ -12,14 +12,12 @@ Like the rest of the Office, claims are tagged **proven** (a theorem we quote, o
 
 ## Read in this order
 
-| Document | What it holds | Status |
-| --- | --- | --- |
-| [IDEAS.md](IDEAS.md) | ShadowAlzazel's ideas and rulings, in their own words, with dates | Ideas |
-| [jepa.md](jepa.md) | JEPA as we talked it through: where the loss lives, collapse, LLM-JEPA in the daughter, the first tie and why, the world view, and what was new in December 2026 | Run once, a tie |
-| [lucid-dreamer.md](lucid-dreamer.md) | Memory on both sides of the predictor, the gradient, dreams as orbits, the reality monitor, and a dreamer that can only end its own dream | Designed, not built |
-| [attracting-cycles-toy.md](attracting-cycles-toy.md) | Memories as attracting cycles of a complex polynomial, against Fatou's bound, with the basin pictures | Run (observed) |
-| [complex-attractor-memory.md](complex-attractor-memory.md) | The same idea in \(\mathbb{C}^{256}\) inside the daughter's JEPA: a holomorphic Hopfield map, the energy \(\lvert g(z) - z\rvert^2\), the first 3080 run and its fix | Run once; fix awaiting v2 runs |
-| [JOURNAL.md](JOURNAL.md) | The master journal: everything above, hour by hour, with every equation and number | Kept to December 22 |
+1. [IDEAS.md](IDEAS.md): ShadowAlzazel's ideas and rulings, in their own words, with dates. *Ideas.*
+1. [jepa.md](jepa.md): JEPA as we talked it through: where the loss lives, collapse, LLM-JEPA in the daughter, the first tie and why, the world view, and what was new in December 2026. *Run once, a tie.*
+1. [lucid-dreamer.md](lucid-dreamer.md): memory on both sides of the predictor, the gradient, dreams as orbits, the reality monitor, and a dreamer that can only end its own dream. *Designed, not built.*
+1. [attracting-cycles-toy.md](attracting-cycles-toy.md): memories as attracting cycles of a complex polynomial, against Fatou's bound, with the basin pictures. *Run (observed).*
+1. [complex-attractor-memory.md](complex-attractor-memory.md): the same idea in \(\mathbb{C}^{256}\) inside the daughter's JEPA: a holomorphic Hopfield map, the energy \(\lvert g(z) - z\rvert^2\), the first 3080 run and its fix. *Run once; fix awaiting v2 runs.*
+1. [JOURNAL.md](JOURNAL.md): the master journal: everything above, hour by hour, with every equation and number. *Kept to December 22.*
 
 Pictures are in [figures/](figures/), drawn by the toy.
 

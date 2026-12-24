@@ -149,7 +149,7 @@ code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85em}
 footer.site{border-top:1px solid var(--rule);background:var(--surface)}
 footer.site .wrap{padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;font-size:14px;color:var(--muted)}
 footer.site span{display:flex;flex-wrap:wrap;gap:18px}
-@media (max-width:640px){.wrap{padding:0 18px}article.doc{padding:24px 20px}}
+@media (max-width:640px){.wrap{padding:0 18px}article.doc{padding:24px 20px}article.doc table{font-size:13px}article.doc th,article.doc td{padding:8px 10px}article.doc h3{font-size:19px}article.doc ul,article.doc ol{padding-left:20px}}
 """
 
 HOME_JS = """
