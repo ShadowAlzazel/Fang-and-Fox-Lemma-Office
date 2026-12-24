@@ -144,6 +144,7 @@ article.doc h1{font-weight:400;font-size:34px;margin:0 0 12px}
 article.doc h3{font-weight:600;font-size:21px;margin:28px 0 0}
 article.doc table{font-family:"Instrument Sans",sans-serif;font-size:14px;display:block;overflow-x:auto}
 article.doc img{max-width:100%;height:auto}
+article.doc .katex-display{overflow-x:auto;overflow-y:hidden}
 article.doc pre{padding:14px 16px;background:var(--code);color:var(--code-ink);border-radius:6px;overflow-x:auto;font-size:14px;line-height:1.5}
 code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85em}
 footer.site{border-top:1px solid var(--rule);background:var(--surface)}
@@ -259,6 +260,8 @@ class Renderer:
         repo_path = posixpath.normpath(repo_path)
         if repo_path in self.md_map:
             return self.md_map[repo_path]
+        if repo_path + "/README.md" in self.md_map:
+            return self.md_map[repo_path + "/README.md"]
         if repo_path == "index.html":
             return "board.html"
         parts = repo_path.split("/")
